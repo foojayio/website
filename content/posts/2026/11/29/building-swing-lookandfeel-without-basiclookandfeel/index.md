@@ -36,7 +36,9 @@ what can be achieved if you do.
 Here is an example of what a JButton looks like with a custom "NebulaSoftwareLookAndFeel" class controlling Java
 Swing's JButton instead of a BasicLookAndFeel derived class.
 
-![Custom JButton with snipped corners](JButton.png)
+{{< gallery cols="1" >}}
+JButton.png | Custom JButton with snipped corners
+{{< /gallery >}}
 
 Notice its unique "snipped corner rectangle" image.
 
@@ -58,7 +60,9 @@ The possibilities of what you can do quickly grow as you create the base UI comp
 LookAndFeel replaces JLabel with its own that allows for vertical text.  Thus, our JButton can get vertical text by using
  that JLabel.
 
-![Custom JButton displaying vertical text](VerticalJButton.png)
+{{< gallery cols="1" >}}
+VerticalJButton.png | Custom JButton displaying vertical text
+{{< /gallery >}}
 
 Don't stop there.  Do whatever you can dream up.
 
@@ -67,21 +71,29 @@ when moused over.  The left shows a vertical JLabel that, when clicked, shows al
 JTextArea has clipped text due to its size.  Text appears to the right or bottom to indicate to the user that there is
 text in that direction that isn't visible.
 
-![Custom JTextArea with clear and text overflow controls](JTextArea.png)
+{{< gallery cols="1" >}}
+JTextArea.png | Custom JTextArea with clear and text overflow controls
+{{< /gallery >}}
 
 Define your own JToolTip that optionally includes buttons to open a help document or video.
 
-![Custom tooltip with help document and video controls](JToolTip.png)
+{{< gallery cols="1" >}}
+JToolTip.png | Custom tooltip with help document and video controls
+{{< /gallery >}}
 
 Create a unique ProgressMonitor that fills in the progress area with randomly placed pixels until all pixels are filled
  at 100%.
 
-![Custom progress monitor with a pixel fill progress display](ProgressMonitor.png)
+{{< gallery cols="1" >}}
+ProgressMonitor.png | Custom progress monitor with a pixel fill progress display
+{{< /gallery >}}
 
 Keep going.  What about a new look for JFrame?  No problem.  This JFrame has an animated background and snipped corners, can be resized and moved from any edge, and replaces
 the traditional close, expand, and minimize buttons.
 
-![Custom application window with snipped corners and window controls](JFrame.jpg)
+{{< gallery cols="1" >}}
+JFrame.jpg | Custom application window with snipped corners and window controls
+{{< /gallery >}}
 
 Now you have seen the possibilities, but how much work does it take, and is it worth the effort?  A single developer spent about 3
 months replacing all the UI with very advanced look and interactivity features.  Less effort could be spent to get a

@@ -84,9 +84,15 @@
         {{- end -}}
       {{- end -}}
     {{- end -}}
+    {{- /* Natural width caps the stretch, so a small screenshot is not upscaled
+           to its cell. Rasters only: .Width halts the build on an SVG. */ -}}
+    {{- $w := 0 -}}
+    {{- with $.Page.Resources.GetMatch $file -}}
+      {{- if and (eq .ResourceType "image") (ne .MediaType.SubType "svg") }}{{ $w = .Width }}{{ end -}}
+    {{- end -}}
     <figure class="gallery__item">
       {{- with $full }}<a href="{{ . }}">{{ end -}}
-      <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy" class="is-zoomable">
+      <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy" class="is-zoomable"{{ with $w }} style="max-width: {{ . }}px"{{ end }}>
       {{- with $full }}</a>{{ end -}}
       {{- with $caption }}<figcaption class="wp-element-caption">{{ . }}</figcaption>{{ end -}}
     </figure>
