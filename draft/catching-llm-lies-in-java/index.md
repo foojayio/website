@@ -44,7 +44,7 @@ graph LR
 ```
 
 1. **Detect.** Production evals judge every model call as traces arrive in Dash0. The groundedness eval fails on refund answers while everything else looks fine.
-2. **Bridge.** You export the failing spans and their verdicts into DuckDB, write the correct answer for each case, and those reviewed cases become a golden dataset in the repo.
+2. **Bridge.** You export the failing spans and their verdicts into DuckDB, review and sanitize every field in each case (the original question, the reviewed expected answer, and any other PII such as customer names), write the correct answer for each case, and those reviewed cases become a golden dataset in the repo.
 3. **Gate.** On every pull request, the CI gate runs the dataset against your agent and fails if the lie comes back.
 4. **Verify.** After the deploy, SQL compares the fail rate before and after on real traffic.
 
@@ -102,7 +102,9 @@ The loop has steps that take days: a person reviews failing cases, a PR waits fo
 
 ### One jar
 
-Everything except the agent lives in one shaded jar, `still-lies.jar`, with a subcommand per step: export, report, cases, dataset, eval, gate, verify, temporal. It also has a stand-in OpenAI endpoint on the JDK's built-in HTTP server so the whole demo can run without network access.
+Everything except the agent lives in one shaded jar, `evals-gate.jar`, with a subcommand per step: export, report, cases, dataset, eval, gate, verify, temporal. 
+
+The local rehearsal phase uses a stand-in OpenAI endpoint on the JDK's built-in HTTP server so it can run without network access. The production export step queries Dash0, and the first run of `uvx` may download harness-evals. Any other external dependencies must already be available.
 
 ## Expect to debug the eval
 
@@ -118,8 +120,9 @@ You need Java 21, Maven, uv, and an OpenAI API key on an account with credit.
 git clone https://github.com/geertjanw/still-lies
 cd still-lies
 cp .env.example .env
+# Replace OPENAI_API_KEY in .env with your actual OpenAI API key
 mvn -q package -DskipTests
-alias still-lies='java -jar cli/target/still-lies.jar'
+alias still-lies='java -jar cli/target/evals-gate.jar'
 still-lies check
 ```
 
@@ -135,7 +138,9 @@ Then run the gate in another:
 still-lies gate
 ```
 
-It exits 1. Restart the agent without `--agent.variant=broken` and it exits 0. No Dash0 account needed for that part, and bundled samples let you run the DuckDB steps without one too. The repo README covers the full loop.
+It exits 1. Restart the agent without `--agent.variant=broken` and it exits 0. 
+
+The gate itself requires no Dash0 account—it runs against your local agent with bundled sample data. For the full production loop (exporting real traffic), you'll need Dash0 credentials and the Dash0 CLI.
 
 ## The takeaway
 
