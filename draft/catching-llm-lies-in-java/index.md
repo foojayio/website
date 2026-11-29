@@ -89,7 +89,7 @@ The bridge between production and CI is data work: export the failing spans, joi
 
 ### harness-evals, from Java
 
-The CI gate is harness-evals, an open-source eval runner that reads a YAML config, calls your agent over HTTP, and scores each case. It's a Python tool, but your repository has no Python: the CLI jar starts it with `uvx`, which downloads and runs a pinned version without a virtualenv.
+The CI gate is harness-evals, an open-source eval runner that reads a YAML config, calls your agent over HTTP, and scores each case. It's a Python tool, but your repository has no Python: the CLI JAR starts it with `uvx`, which downloads and runs a pinned version without a virtualenv.
 
 ```java
 List<String> cmd = List.of("uvx", "--from", "harness-evals[llm,harness]==0.29.1",
@@ -98,9 +98,13 @@ List<String> cmd = List.of("uvx", "--from", "harness-evals[llm,harness]==0.29.1"
 
 ### Temporal for orchestration
 
-The loop has steps that take days: a person reviews failing cases, a PR waits for CI, a fix needs 24 hours of traffic before judgment. A Temporal workflow using the Java SDK runs the same steps as the CLI commands, with durable timers and signals for the human parts. If billing hasn't recovered after the fix, it restarts, up to three times.
+The loop has steps that take days: a person reviews failing cases, a PR waits for CI, a fix needs 24 hours of traffic before judgment. 
 
-### One jar
+A Temporal Workflow using the Java SDK runs the same steps as the CLI commands, with Durable Timers and Signals for the human parts. 
+
+If billing hasn't recovered after the fix, it Retries, up to three times.
+
+### One JAR
 
 Everything except the agent lives in one shaded jar, `evals-gate.jar`, with a subcommand per step: export, report, cases, dataset, eval, gate, verify, temporal. 
 
@@ -108,11 +112,19 @@ The local rehearsal phase uses a stand-in OpenAI endpoint on the JDK's built-in 
 
 ## Expect to debug the eval
 
-A gate is a model of what "correct" means. When the first run goes red, you're testing the rubric as much as the agent. Expect to find bugs in both. The gate failed several times against the fixed agent before the rubric was right—and that matters. A bad eval that passes green is worse than no eval at all.
+A gate is a model of what "correct" means. 
+
+When the first run goes red, you're testing the rubric as much as the agent. Expect to find bugs in both. 
+
+The gate failed several times against the fixed agent before the rubric was right. 
+
+A bad eval that passes green is worse than no eval at all.
 
 ## Try it yourself
 
-The working code is in the `geertjanw/still-lies` repository, built to demonstrate the full loop. It's also the sample repository that goes with the talk "When Your LLM Passes Every Check And Still Lies."
+The working code is in the `geertjanw/still-lies` repository, built to demonstrate the full loop. 
+
+It's also the sample repository that goes with the talk "When Your LLM Passes Every Check And Still Lies."
 
 You need Java 21, Maven, uv, and an OpenAI API key on an account with credit.
 
