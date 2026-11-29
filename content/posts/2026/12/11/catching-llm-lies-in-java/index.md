@@ -1,10 +1,10 @@
 ---
 title: "Catching LLM Lies in Java: When Your Model Passes Every Check"
-date: "2026-11-22"
+date: "2026-12-11"
 description: "How to build production evals that catch hallucinations your status checks miss. A Java walkthrough using Spring Boot, Dash0, DuckDB, and Temporal."
 authors:
   - "geertjan-wielenga"
-image: "catching-llm-lies.png"
+image: "catching-llm-lies.jpg"
 categories:
   - "Java"
   - "Spring"
@@ -14,6 +14,9 @@ categories:
 related_posts:
   - "summarizingtokenwindowchatmemory-enhancing-llms-conversations-with-efficient-summarization"
   - "building-local-llm-ai-powered-applications-with-quarkus-ollama-and-testcontainers"
+  - "from-zero-to-full-observability-with-dash0"
+  - "one-tip-for-successful-opentelemetry-projects"
+  - "spring-ai-amazon-bedrock-sdk-guide"
 ---
 
 Your support agent calls a tool, gets a valid response with a 200 status, and reads the latency fine. Then it tells a customer they're within a 30-day refund window when the policy clearly says 14 days.
