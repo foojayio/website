@@ -122,25 +122,28 @@ cd still-lies
 cp .env.example .env
 # Replace OPENAI_API_KEY in .env with your actual OpenAI API key
 mvn -q package -DskipTests
-alias still-lies='java -jar cli/target/evals-gate.jar'
-still-lies check
+java -jar cli/target/evals-gate.jar check
 ```
+
+The check command requires no Dash0 account; it runs with bundled sample data.
 
 The fastest way to see the point is the gate on its own. Start the broken agent in one terminal:
 
 ```bash
+cd still-lies
 java -jar agent/target/support-agent.jar --agent.variant=broken
 ```
 
-Then run the gate in another:
+Then run the gate in another, from the still-lies directory:
 
 ```bash
-still-lies gate
+cd still-lies
+java -jar cli/target/evals-gate.jar gate
 ```
 
-It exits 1. Restart the agent without `--agent.variant=broken` and it exits 0. 
+It exits 1 on the broken agent. Restart the agent without `--agent.variant=broken` and the gate typically exits 0, though it can still fail on other grounds (latency, policy selection). Check the failure output for details.
 
-The gate itself requires no Dash0 account—it runs against your local agent with bundled sample data. For the full production loop (exporting real traffic), you'll need Dash0 credentials and the Dash0 CLI.
+The gate itself requires no Dash0 account. For the full production loop (exporting real traffic), you'll need Dash0 credentials and the Dash0 CLI.
 
 ## The takeaway
 
