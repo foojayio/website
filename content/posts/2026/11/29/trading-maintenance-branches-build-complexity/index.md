@@ -1,6 +1,6 @@
 ---
 title: "Trading maintenance branches for build complexity"
-date: "2026-11-29"
+date: "2026-12-03"
 description: "Too many maintenance branches made every dependency upgrade a chore. Kotlin and a more complex Gradle build collapsed five branches into one."
 canonical: "https://blog.frankel.ch/trading-maintenance-branches-build-complexity/"
 authors:
