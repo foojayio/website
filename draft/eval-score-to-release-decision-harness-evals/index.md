@@ -4,6 +4,7 @@ date: "2026-01-01"
 description: "How to build production evals into a release pipeline. Scoring in CI, baselines tied to production, continuous verification after deploy, and rollback on groundedness."
 authors:
   - "geertjan-wielenga"
+image: "eval-score-release-decision.jpg"
 categories:
   - "Testing"
   - "CI/CD"
