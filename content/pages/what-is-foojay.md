@@ -32,7 +32,7 @@ Java developers shouldn't have to piece together useful information from many di
 
 Azul started the Foojay project in 2020 and the maintainers of the site work for Azul. [Sponsors](/our-sponsors/) add to that and get visibility in return: a profile page, a logo and homepage banners. They do not commission or approve articles, and a sponsor never decides what gets published.
 
-Articles come from across the ecosystem, including from companies that compete with Azul. Each one is the opinion of its named author, not a position of Foojay, Azul or a sponsor. Paid banners are always marked "Sponsored Content".
+Articles come from across the ecosystem, including from companies that compete with Azul. Each one is the opinion of its named author, not a position of Foojay, Azul or a sponsor. Authors are real people with a verifiable profile. They may use AI tools, but they answer for what they publish. Paid banners are always marked "Sponsored Content".
 
 ## Join in
 

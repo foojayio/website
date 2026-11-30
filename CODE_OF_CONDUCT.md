@@ -15,6 +15,8 @@ post:
   or person behind it.
 - Assume good faith. Blunt technical feedback and code review are normal and
   welcome; personal attacks and harassment are not.
+- Be a real person: your own name, photo and a verifiable link. AI tools are
+  fine, but you are accountable for everything you publish.
 - Credit your sources, and don't submit plagiarised or fabricated content.
 - Be friendly and respectful: welcome newcomers, listen to other opinions, and
   keep feedback constructive and kind.

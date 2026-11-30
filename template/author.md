@@ -14,8 +14,9 @@
 #  and it is also the URL: /today/author/<folder>/
 #
 #  An author is a REAL PERSON: your own name, a real photo of yourself (no
-#  logo) and at least one link below that lets us verify you. Company or team
-#  profiles are not accepted; writing for your employer is fine, say so in `bio`.
+#  logo, no AI-generated or stock image) and at least one link below that lets
+#  us verify you. Company or team profiles are not accepted; writing for your
+#  employer is fine, say so in `bio`.
 #
 #  Include this in the same pull request as your first article.
 # ============================================================================

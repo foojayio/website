@@ -63,6 +63,10 @@ images, and delivering it (pull request, fork, or zip).
   person**: a real photo of yourself as the avatar (no logos) and at least one
   link we can verify you by (GitHub, LinkedIn, Bluesky, Mastodon, website).
   Company or team profiles are not accepted.
+- **AI tools are fine, but you are the author.** Check every claim, run every
+  line of code, and publish only what you would stand behind under your own
+  name. Readers can see who wrote an article and verify that person. See the
+  [Code of Conduct](CODE_OF_CONDUCT.md).
 - **Leave `date:` as it is in the template.** A maintainer sets it and moves
   your folder to match when the article is published. Only set it yourself if
   you need the article out on a particular day: it's a plain day

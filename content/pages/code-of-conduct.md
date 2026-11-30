@@ -26,6 +26,12 @@ and what happens if that expectation isn't met.
 - **No harassment.** This includes unwelcome sexual attention, deliberate
   intimidation, stalking, sustained disruption of discussions, and publishing
   others' private information without consent.
+- **Be a real person, and answer for what you publish.** Foojay is written by
+  real people. Publish under your own name, with a real photo of yourself and a
+  link that lets readers verify you. You may use AI tools to research, write or
+  code, but you are the author: you have checked every claim and run every line
+  of code, and you are accountable for it. Fake, anonymous, company or
+  AI-generated profiles, and submissions nobody has reviewed, are not accepted.
 - **Credit sources and tell the truth about content.** Don't submit plagiarised
   writing, fabricated benchmarks, or an article whose main purpose is
   advertising rather than teaching something.
