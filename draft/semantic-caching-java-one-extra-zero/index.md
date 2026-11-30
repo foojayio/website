@@ -1,7 +1,7 @@
 ---
 title: "Semantic caching in Java: when one extra zero changes the answer"
 date: "2026-01-01"
-description: "A runnable walkthrough of Pointsman's text cache verifier: preserving numbers, signs and identifiers before reusing a similar prompt's answer."
+description: "A runnable walkthrough of Pointsman's text cache verifier: preserving numbers, attached signs and identifiers before reusing a similar prompt's answer."
 authors:
   - "srinivas-reddy-gouru"
 image: "semantic-cache.png"
@@ -69,7 +69,7 @@ private static List<String> numericTokens(String text) {
 }
 ```
 
-The list equality check compares the full token strings, their order, and their repetitions. That is why `-100` remains different from `100`, `1/2` remains different from `2/1`, and `AB123` remains different from `AB124`. It also distinguishes “10 minus 20” from “20 minus 10.” Turning the extracted values into a set would throw away that ordering information.
+The list equality check compares the full token strings, their order, and their repetitions. Signs are preserved when attached to a digit-bearing token: `balance - 100` and `balance + 100` instead produce the same digit-token list, and the later word tokenizer drops those standalone signs. A separate check against the same verifier confirmed that this spaced-sign pair passes, while `balance -100` versus `balance +100` is rejected. That is why `-100` remains different from `100`, `1/2` remains different from `2/1`, and `AB123` remains different from `AB124`. It also distinguishes “10 minus 20” from “20 minus 10.” Turning the extracted values into a set would throw away that ordering information.
 
 There is a cost to keeping the full token. `100` and `100,` are different strings, so a punctuation change beside a number can reject a perfectly reasonable paraphrase. This is a conservative choice in the current implementation, not a general parser for numeric meaning.
 
@@ -137,6 +137,6 @@ All 11 results matched the harness expectations. That includes the last row, whi
 
 For a workload that cannot tolerate an approximately matched answer, I would use exact caching or no-store. Exact caching still needs an appropriate key, authorization checks, and a freshness policy; it simply avoids this particular approximate-match decision.
 
-What this implementation gives me is a specific, inspectable rejection rule for changes to quantities, signs, ratios, and digit-bearing identifiers. It is useful because those details survive before the word-overlap calculation can erase them. The same exercise is worth doing in any semantic cache: write down which details must agree, then keep examples that demonstrate both the protection and its boundary.
+What this implementation gives me is a specific, inspectable rejection rule for changes to quantities, attached signs, ratios, and digit-bearing identifiers. It is useful because those details survive before the word-overlap calculation can erase them. The same exercise is worth doing in any semantic cache: write down which details must agree, then keep examples that demonstrate both the protection and its boundary.
 
 The [pinned verifier source](https://github.com/srinivas-reddy-gouru/pointsman/blob/b9ce94daa8940f691a0885f3dd267019962ccb84/gateway/src/main/java/dev/pointsman/gateway/cache/verify/LexicalOverlapHitVerifier.java) and [Pointsman cache design](https://pointsman.dev/docs/design/cache/) provide the implementation context. The demonstration measures only the verifier's decisions; it does not measure cache-hit rate, provider savings, or full gateway reliability.
