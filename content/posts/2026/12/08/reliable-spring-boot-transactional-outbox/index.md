@@ -1,15 +1,20 @@
 ---
 title: "Reliable Event-Driven Applications with Spring Boot and Namastack Outbox 2.0"
-date: "2026-01-01"
+date: "2026-12-08"
 description: "Use a transactional outbox to commit an order and its event together in PostgreSQL, then process shipments and cancellations in order with Spring Boot."
 authors:
   - "roland-beisel"
 image: "cover.jpg"
 categories:
-  - "Java"
+  - "Java Core"
   - "Spring"
   - "Design Patterns"
   - "Tutorials"
+related_posts:
+  - "spring-boot-4-2"
+  - "spring-boot-4-http-interface-clients"
+  - "spring-boot-slow-but-not-down-reading-hikaricp-in-a-thread-dump"
+  - "when-the-producer-is-gone"
 ---
 
 A customer places an order for a book and cancels it a moment later. Both requests succeed. The warehouse has to process those two events in order. Until it creates the shipment, there's nothing to cancel. Yet fulfillment can miss the placement altogether if the order service stops after saving the order and before telling the warehouse.
