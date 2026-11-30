@@ -1,7 +1,7 @@
 ---
 title: "Jon Clausen"
 avatar: "jon-clausen.jpg"
-avatarFull: "jon-clausen-full.jpg"
+avatarFull: "jon-clausen-full.png"
 bio: "Senior Software Developer at Ortus Solutions with extensive experience in full-stack development, containerization, DevOps, database technologies, and the ColdBox and CommandBox ecosystems."
 bluesky: ""
 mastodon: ""
