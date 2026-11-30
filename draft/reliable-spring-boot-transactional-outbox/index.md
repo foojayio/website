@@ -181,7 +181,7 @@ When several application instances share the outbox, they need to agree on which
 
 ![Instance A handles placement before cancellation for order A in partition 3. Instance B handles the same sequence for order B in partition 7. The orders can progress concurrently.](ordering.png)
 
-Within a key, Outbox processes visible records by creation time, then record ID. That distinction matters if two transactions write concurrently. One can commit after a worker has already processed the other's record. In this example a customer can cancel only an order that has already been placed. Applications with several independent writers need to enforce their own business sequence. Micrometer metrics and distributed tracing can help you investigate a growing backlog or a slow handler. The library also provides a MongoDB starter. [Delivery and ordering guarantees](https://www.namastack.io/outbox/reference/guarantees/)
+Within a key, Outbox processes visible records by creation time, then record ID. Each instance timestamps the events it schedules, so if their clocks differ, a cancellation recorded on one instance can sort ahead of a still-pending placement recorded on another. Even with synchronized clocks, one transaction can commit after a worker has already processed the other transaction's record. In this example a customer can cancel only an order that has already been placed. Applications with several independent writers need to enforce their own business sequence. Micrometer metrics and distributed tracing can help you investigate a growing backlog or a slow handler. The library also provides a MongoDB starter. [Delivery and ordering guarantees](https://www.namastack.io/outbox/reference/guarantees/)
 
 ## What 2.0 changes for the worker
 
