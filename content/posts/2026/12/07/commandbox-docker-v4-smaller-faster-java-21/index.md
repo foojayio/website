@@ -1,19 +1,22 @@
 ---
 title: "CommandBox Docker Images v4: Smaller Images, Faster Startups, Java 21"
-date: "2026-11-24"
+date: "2026-12-07"
 description: "A preview of CommandBox Docker Images v4, with Java 21 across all bases, FHS-aligned paths, non-root runtime conventions, a BoxLang-backed CLI, smaller images, and faster container startup."
 authors:
   - "luis-majano"
   - "jon-clausen"
 image: "cover.jpg"
 categories:
-  - "Java"
-  - "Docker"
+  - "BoxLang"
   - "DevOps"
-  - "Containers"
   - "Developer Tools"
+  - "JDK21"
 canonical: "https://www.ortussolutions.com/blog/coming-soon-version-4-docker-commandbox-images-with-enhanced-performance"
-related_posts: []
+related_posts:
+  - "introducing-cbgenesis-ai-native-coldbox-starter-for-boxlang"
+  - "boxlang-1-18-0-released-every-cloud-every-node-every-agent"
+  - "rulebox-20-business-rules-without-the-business-logic-mess"
+  - "tryboxlang"
 ---
 
 CommandBox Docker images were the first CFML docker images and have nearly 2 million pulls, since their introduction. 
@@ -59,6 +62,7 @@ Runtime paths now follow the FHS: application data lives in `/srv`, and image-ma
 | Build scripts (`BUILD_DIR`) | `/usr/local/lib/build` | `/opt/build` |
 | Server home (default) | `/usr/local/lib/serverHome` (most builds); `/usr/lib/serverHome` on Alpine | `/opt/lib/serverHome` |
 | Generated startup (`STARTUP_DIR`) | `/usr/local/bin` | `/opt/commandbox/run` |
+
 There are no compatibility aliases for the old paths. Update your volume mounts and any derived-image `COPY`/`WORKDIR` paths before upgrading.  Examples of the differences in simple `docker run` commands are shown below:
 
 ```bash
