@@ -1,6 +1,6 @@
 ---
 title: "Semantic caching in Java: when one extra zero changes the answer"
-date: "2026-01-01"
+date: "2026-12-10"
 description: "A runnable walkthrough of Pointsman's text cache verifier: preserving numbers, attached signs and identifiers before reusing a similar prompt's answer."
 authors:
   - "srinivas-reddy-gouru"
@@ -8,7 +8,11 @@ image: "semantic-cache.png"
 categories:
   - "GenAI"
   - "Testing"
-related_posts: []
+related_posts:
+  - "verified-match-explanations-spring-ai"
+  - "spring-ai-langchain4j-three-stacks-one-test"
+  - "the-tests-passed-the-feature-had-never-worked"
+  - "your-agents-dont-need-an-llm-to-negotiate"
 ---
 
 If a user asks for the invoice total for 100 widgets, I do not want the cache to return the answer for 1000 widgets. Most of the sentence can be identical, but the answer changes by a factor of ten. That is a small example of the problem I am working on in Pointsman, the AI gateway I am building in Java: deciding when a similar request is actually eligible to reuse an answer.
