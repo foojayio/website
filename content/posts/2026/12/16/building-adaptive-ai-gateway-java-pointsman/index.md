@@ -1,6 +1,6 @@
 ---
 title: "Building an adaptive AI gateway in Java: inside Pointsman"
-date: "2026-01-01"
+date: "2026-12-16"
 description: "Follow a request through Pointsman, from virtual keys and budget reservations to Java Thompson sampling, feedback and durable accounting."
 authors:
   - "srinivas-reddy-gouru"
@@ -9,7 +9,11 @@ categories:
   - "AI"
   - "Java Core"
   - "Developer Tools"
-related_posts: []
+related_posts:
+  - "semantic-caching-java-one-extra-zero"
+  - "boxlang-ai-deep-dive-part-5-of-7-one-api-17-providers-the-provider-architecture-deep-dive"
+  - "boxlang-ai-deep-dive-part-4-of-7-middleware-the-missing-layer-in-every-ai-framework"
+  - "context-is-a-budget-eight-levers-and-three-workflow-patterns"
 ---
 
 When a Java application can call several AI models, choosing one becomes an engineering problem of its own. A fixed traffic split is easy to configure, but it keeps following those weights even when the outcomes change. I wanted to build a gateway that could learn from those outcomes while still respecting the application's permissions and spending limits. That is the idea behind [Pointsman, my open-source AI gateway](https://github.com/srinivas-reddy-gouru/pointsman).
@@ -151,9 +155,9 @@ In the supported durable-accounting profile, a per-replica usage journal and a P
 
 The dashboard brings model and provider configuration, routing and request inspection into the same tool. Prometheus and Grafana support monitoring, with optional OpenTelemetry tracing. For an adaptive route, I would inspect the requested and served model, decision provenance, snapshot age, fallback reason and feedback delivery together. A routing percentage on its own does not explain why a choice changed.
 
-![Pointsman routing dashboard showing model-group configuration and connections in demo preview mode](routing-dashboard.jpg)
-
-*The public dashboard preview uses sample data and has no live gateway connected. It illustrates the interface, not production traffic or measured performance.*
+{{< gallery cols="1" >}}
+routing-dashboard.jpg | The public dashboard preview uses sample data and has no live gateway connected. It illustrates the interface, not production traffic or measured performance. | Pointsman routing dashboard showing model-group configuration and connections in demo preview mode
+{{< /gallery >}}
 
 The documented deployment gives teams an exercised starting point, and its scope matters. The earlier v1 qualified build completed a 24-hour run against simulated providers, with two gateway replicas on one host. Those results apply to that tested build. The v1.0.1 release includes subsequent changes and is not byte-identical to it, so the earlier run should not be read as a 24-hour qualification of v1.0.1. The run also does not establish real-provider savings or host-level high availability. Experimental extensions such as LinTS and quality-guarded routing are also separate from the stable core bandit modes. Those boundaries are recorded in the [release status](https://github.com/srinivas-reddy-gouru/pointsman/blob/b9ce94daa8940f691a0885f3dd267019962ccb84/docs/release-status.md).
 
