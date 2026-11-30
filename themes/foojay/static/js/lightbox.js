@@ -10,7 +10,7 @@
 (function () {
   "use strict";
 
-  var SELECTOR = ".prose img, img.post-hero";
+  var SELECTOR = ".prose img, img.post-hero, .author-profile > img.author-avatar";
   /* Images that are part of a MAP, not part of the content. /jugs/ and
      /java-champions/ render a Leaflet map inside `.prose`, and every map tile
      is an <img> -- so without this the tiles were picked up as content images:
