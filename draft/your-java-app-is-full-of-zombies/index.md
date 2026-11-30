@@ -33,16 +33,16 @@ The JVM, on the other hand, knows exactly which classes it loaded. We just never
 
 Zombie4J rests on two simple equations:
 
-- **Zombie code** = classes shipped − classes loaded. A JAR where not one class was ever loaded is a zombie JAR: delete it, and every CVE in it goes with it.
-- **Reachable CVEs** = vulnerable classes ∩ classes loaded. If `JndiLookup` never loaded, Log4Shell was never reachable in that service. If `ScriptStringLookup` did load, Text4Shell moves to the top of your list.
+- **Zombie code** = classes shipped − classes loaded. A JAR where not one class was observed loading during the monitoring window is reported as a zombie JAR: delete it, and every CVE in it goes with it. A class not observed loading may still load in an unmonitored scenario (a rare error path, a feature flag off today, or batches that run at other times).
+- **Reachable CVEs** = vulnerable classes observed loading ∩ known vulnerable symbols. If `JndiLookup` was never observed loading, Log4Shell was not observed as reachable in that service during the window. If `ScriptStringLookup` was observed loading, Text4Shell moves to the top of your list. Note: class loading alone does not prove a vulnerable method executed.
 
 That turns one flat list of findings into three piles:
 
 | Status | Meaning | What to do |
 |---|---|---|
-| REACHABLE | The vulnerable class ran | Patch now |
-| ZOMBIE JAR | Nothing in the JAR ever ran | Remove the dependency |
-| DORMANT | The JAR is used, the vulnerable class never ran | Patch in the normal cycle |
+| REACHABLE | The vulnerable class was observed loading during the monitoring window | Patch now |
+| ZOMBIE JAR | No class in the JAR was observed loading during the monitoring window | Remove the dependency |
+| DORMANT | The JAR is used, the vulnerable class was not observed loading during the window | Patch in the normal cycle |
 
 When there's no data on which class carries a vulnerability, the JAR is reported as in use and needing a patch, the safe default.
 
@@ -78,18 +78,24 @@ cd zombie4j
 mvn package
 ```
 
-Then run your application with the agent, ideally in staging or production, for as long as you can:
+Then run your application with the agent, ideally in staging or production, for as long as you can. From the repository root:
 
 ```bash
-java -javaagent:zombie4j/target/zombie4j.jar=out=data/events/orders-1.ndjson,service=orders \
+java -javaagent:target/zombie4j.jar=out=data/events/orders-1.ndjson,service=orders \
      -jar orders.jar
 ```
 
-Look up known vulnerabilities and run the report:
+Create an inventory of the deployed artifact:
 
 ```bash
-java -jar zombie4j/target/zombie4j.jar osv data/events/*.ndjson --out data/vulns.ndjson
-duckdb < zombie4j/analysis/zombie.sql
+java -jar target/zombie4j.jar inventory orders.jar --out data/shipped.ndjson
+```
+
+Look up known vulnerabilities and run the report, combining the shipped inventory with agent events:
+
+```bash
+java -jar target/zombie4j.jar osv data/shipped.ndjson data/events/*.ndjson --out data/vulns.ndjson
+duckdb < analysis/zombie.sql
 ```
 
 On a small demo application with three vulnerable dependencies, the triage looks like this:
@@ -106,12 +112,12 @@ On a small demo application with three vulnerable dependencies, the triage looks
 
 Three critical findings with the same severity become one to patch today, one to delete and one to patch in the normal cycle. The report also gives the headline numbers: how many JARs are zombies, and what percentage of the shipped code never ran.
 
-To send the events to an observability backend instead, point the agent at it with the usual OpenTelemetry variables:
+To send the events to an observability backend instead, point the agent at it with the usual OpenTelemetry variables. From the repository root:
 
 ```bash
 export OTEL_EXPORTER_OTLP_ENDPOINT=https://your-otlp-endpoint
 export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Bearer $TOKEN"
-java -javaagent:zombie4j.jar=out=none,service=orders -jar orders.jar
+java -javaagent:target/zombie4j.jar=out=none,service=orders -jar orders.jar
 ```
 
 Each event arrives as a log record (`zombie4j.loaded`, `zombie4j.jar`, `zombie4j.runtime`) with its details as attributes, ready for a dashboard or an alert when a vulnerable class loads for the first time.
@@ -130,7 +136,7 @@ Three of those four only exist in the running process, so the agent reads them t
 {"type":"jit","class":"java.util.Base64$Decoder","method":"decode0","compileLevel":4}
 ```
 
-The CPU, the intrinsic and a hot decoder fed by a header parser are all there. Only the JDK saves this instance: 21.0.13.1 is already a fixed build. On 21.0.13 the report would mark it EXPOSED, and you'd know which code path to look at. Until you can patch, `-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics` switches off only the accelerated Base64 path, and the agent reports that too.
+The CPU, the intrinsic and a hot decoder are all there. The gateway code path that calls the decoder is application knowledge, not something the agent events establish. All three technical conditions are met: 21.0.13.1 is already a fixed build, so Java4Shell cannot run here. On 21.0.13, all three conditions would be true and the report would mark it EXPOSED, letting you identify the code path that needs attention. Until you can patch, `-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics` switches off only the accelerated Base64 path, and the agent reports that too.
 
 {{< tip >}}
 If you build something similar: `RecordingStream.startAsync()` runs on a non-daemon thread, so an agent that uses it keeps the application alive after `main` returns. Run `rs.start()` on a daemon thread of your own instead.
@@ -157,7 +163,7 @@ Every entry anyone adds makes the triage sharper for every user. If you know the
 
 Be careful with the word "never". Zombie4J tells you what didn't load while it was watching. A class used only by the month-end batch job, a rare error path or a feature flag that's off today will look dead until the day it isn't. Run the agent on several instances, over a period that includes your rare paths, before you delete anything.
 
-The analysis is also at class level for now. A class can load while its vulnerable method never runs, so REACHABLE is conservative: it may flag more than strictly necessary, never less. Method-level first-hit probes, which instrument each method, record its first call and then restore the original bytecode, are next on the roadmap.
+The analysis is at class level for now. A class can load while its vulnerable method never executes, so the class-level classification can produce false positives: REACHABLE may flag more than strictly necessary. It can also produce false negatives when symbol-map coverage is incomplete or incorrect, or when observation does not represent all code paths—an omitted vulnerable class remains classified as DORMANT even if it loads. Method-level first-hit probes, which instrument each method and record its first call, are next on the roadmap to address method-level precision.
 
 And it doesn't replace your dependency scanner or your patching routine. It adds runtime evidence to them, so you can decide what to patch first and what to delete instead of patching.
 
