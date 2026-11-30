@@ -155,7 +155,7 @@ The dashboard brings model and provider configuration, routing and request inspe
 
 *The public dashboard preview uses sample data and has no live gateway connected. It illustrates the interface, not production traffic or measured performance.*
 
-The documented deployment gives teams an exercised starting point, and its scope matters. The release qualification used simulated providers with two gateway replicas on one host. It supports the documented operating profile; it does not establish real-provider savings or host-level high availability. Experimental extensions such as LinTS and quality-guarded routing are also separate from the stable core bandit modes. Those boundaries are recorded in the [release status](https://github.com/srinivas-reddy-gouru/pointsman/blob/b9ce94daa8940f691a0885f3dd267019962ccb84/docs/release-status.md).
+The documented deployment gives teams an exercised starting point, and its scope matters. The earlier v1 qualified build completed a 24-hour run against simulated providers, with two gateway replicas on one host. Those results apply to that tested build. The v1.0.1 release includes subsequent changes and is not byte-identical to it, so the earlier run should not be read as a 24-hour qualification of v1.0.1. The run also does not establish real-provider savings or host-level high availability. Experimental extensions such as LinTS and quality-guarded routing are also separate from the stable core bandit modes. Those boundaries are recorded in the [release status](https://github.com/srinivas-reddy-gouru/pointsman/blob/b9ce94daa8940f691a0885f3dd267019962ccb84/docs/release-status.md).
 
 ## Try Pointsman with a workload you understand
 
