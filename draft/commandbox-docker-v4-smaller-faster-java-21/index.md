@@ -57,8 +57,8 @@ Runtime paths now follow the FHS: application data lives in `/srv`, and image-ma
 | BoxLang home (`BOXLANG_HOME`) | `/usr/local/boxlang` | `/opt/boxlang` |
 | Binaries (`BIN_DIR`) | `/usr/local/bin` | `/opt/bin` |
 | Build scripts (`BUILD_DIR`) | `/usr/local/lib/build` | `/opt/build` |
-| Server home (default) | `/usr/local/lib/serverHome` (most builds); `/usr/lib/serverHome` on Alpine | `/opt/lib/serverHome` || Generated startup (`STARTUP_DIR`) | `/usr/local/bin` | `/opt/commandbox/run` |
-
+| Server home (default) | `/usr/local/lib/serverHome` (most builds); `/usr/lib/serverHome` on Alpine | `/opt/lib/serverHome` |
+| Generated startup (`STARTUP_DIR`) | `/usr/local/bin` | `/opt/commandbox/run` |
 There are no compatibility aliases for the old paths. Update your volume mounts and any derived-image `COPY`/`WORKDIR` paths before upgrading.  Examples of the differences in simple `docker run` commands are shown below:
 
 ```bash
@@ -66,7 +66,7 @@ There are no compatibility aliases for the old paths. Update your volume mounts 
 docker run -p 8080:8080 -v "/path/to/app:/app" ortussolutions/commandbox
 
 # v4
-docker run -p 8080:8080 -v "/path/to/app:/srv/app" ortussolutions/commandbox:boxlang-snapshot 
+docker run -p 8080:8080 -v "/path/to/app:/srv/app" ortussolutions/commandbox:snapshot
 ```
 
 ## 2. Runtime user updates: say goodbye to the `$USER` environment variables, and adopt the Docker `USER` convention
