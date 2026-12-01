@@ -28,12 +28,12 @@ Here's what adding AI to my app actually involved:
 - Running a similarity query in the database, next to the normal filters.
 - Calling a chat model, asking for JSON, and mapping it onto Java records.
 - Checking the model's answer before showing it to anyone.
-- Timeouts, rate limits, caching, fallbacks when the provider is down, and keeping personal data out of prompts.
+- Timeouts, rate limits, caching, fallbacks when the provider is down, and deciding which profile fields go into a prompt (no name, contact details or salary).
 - Tests, and a way to know if a change made things worse.
 
 Look at that list again. None of it is machine learning. I didn't train a model, tune weights or write any maths. It's HTTP calls, SQL, JSON, validation, error handling and testing. That's backend engineering, and it's exactly what Java teams already do every day.
 
-The hard parts weren't the AI calls either. The hard parts were deciding what text to embed, figuring out that my similarity threshold meant much less than I thought (a query for a marine biologist scored 0.744 against a data analytics job, well above my 0.55 cutoff), and [making sure the model couldn't invent a skill](https://foojay.io/today/verified-match-explanations-spring-ai/) the candidate doesn't have. Those are design and testing problems. Python wouldn't have made any of them easier.
+The hard parts weren't the AI calls either. The hard parts were deciding what text to embed, figuring out that my similarity threshold meant much less than I thought (a query for a marine biologist scored 0.744 against a data analytics job, well above my 0.55 cutoff), and [making the model quote its sources](https://foojay.io/today/verified-match-explanations-spring-ai/) so that claims it can't back up get dropped. Those are design and testing problems. Python wouldn't have made any of them easier.
 
 ## The Java ecosystem is already there
 
@@ -58,7 +58,7 @@ This is the argument I care about most. A lot of real systems are Java: banks, i
 
 If the AI feature lives in a separate Python service, the team now owns two stacks: two build systems, two dependency trees, two sets of security patches, a network hop in the middle, and data that has to travel between them. For a team that already has a mature Java codebase with its own authentication, transactions and monitoring, that's a real cost. Sometimes it's worth paying. Often it isn't, especially when the "AI part" is a few API calls and a vector query.
 
-When the feature lives inside the existing application, it gets everything that application already has for free: the same security rules, the same database transactions, the same logs and the same deployment pipeline.
+When the feature lives inside the existing application, it can reuse what that application already has: the same authentication, the same database, the same logs and the same deployment pipeline. A new endpoint still needs its own authorization checks and transaction boundaries, but that's review work in a codebase the team knows, not a second system to build them in.
 
 ## Java is good at the boring parts that matter
 
