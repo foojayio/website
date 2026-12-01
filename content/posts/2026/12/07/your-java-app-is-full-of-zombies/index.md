@@ -1,6 +1,6 @@
 ---
 title: "Your Java App Is Full of Zombies"
-date: "2026-01-01"
+date: "2026-12-07"
 description: "Most of the code your Java app ships never runs. Zombie4J, a free Java agent, finds the dead JARs and the CVEs whose vulnerable code actually ran."
 authors:
   - "geertjan-wielenga"

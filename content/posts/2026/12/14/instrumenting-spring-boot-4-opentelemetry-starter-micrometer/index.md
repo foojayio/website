@@ -1,9 +1,9 @@
 ---
 title: "Instrumenting Spring Boot 4 with the OpenTelemetry Starter and Micrometer"
-date: 2026-12-02
+date: "2026-12-14"
 description: "How to choose between Spring's OpenTelemetry starter and the community starter in Spring Boot 4, keep Micrometer cardinality bounded, and test OTLP contracts."
 authors:
-  - aditya-reddy
+  - "aditya-reddy"
 image: "cover.jpg"
 categories:
   - Spring
@@ -11,6 +11,11 @@ categories:
   - Observability
   - Performance
   - Tutorials
+related_posts:
+  - "spring-boot-4-opentelemetry-explained"
+  - "opentelemetry-tracing-on-spring-boot-java-agent-vs-micrometer-tracing"
+  - "opentelemetry-configuration-gotchas"
+  - "micrometer-prometheus-in-spring-boot-kafka-burger-orders"
 ---
 
 ## Key takeaways

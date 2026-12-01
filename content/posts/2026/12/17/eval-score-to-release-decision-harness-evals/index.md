@@ -1,20 +1,21 @@
 ---
 title: "From Eval Score to Release Decision: harness-evals in a Harness Pipeline"
-date: "2026-01-01"
+date: "2026-12-17"
 description: "How to build production evals into a release pipeline. Scoring in CI, baselines tied to production, continuous verification after deploy, and rollback on groundedness."
 authors:
   - "geertjan-wielenga"
 image: "eval-score-release-decision.jpg"
 categories:
   - "Testing"
-  - "CI/CD"
-  - "Java"
+  - "DevOps"
   - "Spring"
   - "LLM"
   - "Observability"
 related_posts:
   - "evaluating-java-ai-agents-with-harness-evals"
   - "catching-llm-lies-in-java"
+  - "ai-driven-testing-best-practices"
+  - "opentelemetry-tracing-on-spring-boot-java-agent-vs-micrometer-tracing"
 ---
 
 In my previous article, [Evaluating Java AI Agents with harness-evals](https://foojay.io/today/evaluating-java-ai-agents-with-harness-evals/), I took the open-source harness-evals framework and pointed it at a Java agent built with Spring AI. The GitHub Actions example at the end turned evals into something every Java developer already understands: a prompt change, a model swap or a Spring AI upgrade that degrades the agent fails the build, just like a broken unit test.
