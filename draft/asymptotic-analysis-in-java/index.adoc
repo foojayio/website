@@ -1,0 +1,556 @@
+---
+# ============================================================================
+#  New foojay.io article, in AsciiDoc — starter template
+# ----------------------------------------------------------------------------
+#  Same article, different markup. Use this one INSTEAD of post.md when you
+#  want what AsciiDoc has and Markdown does not: captions on blocks, numbered
+#  callouts in source code, admonitions, and tables that span cells.
+#  If you don't need those, `template/post.md` is shorter to write and more
+#  people can review it without looking anything up.
+#
+#  HOW TO USE
+#   1. Copy this file to  draft/<your-article-slug>/index.adoc
+#      (the FOLDER name is the URL slug, exactly as for a Markdown article).
+#   2. Fill in the frontmatter, write the article, drop images in the SAME
+#      folder next to this file.
+#   3. See `categories.md` next to this file for the category list.
+#   4. Optional preview: see "Running the site locally" in the repo README.md.
+#
+#  THE FRONTMATTER IS IDENTICAL to template/post.md -- same keys, same rules,
+#  same `---` fences, checked by the same job on your pull request. The notes
+#  below are deliberately short; post.md carries the full reasoning for each
+#  field (especially `date`, which decides when the article publishes and must
+#  not carry a time). Read it there rather than trusting a second copy here.
+# ============================================================================
+
+# Rendered as the page H1 -- do NOT repeat it as a "= " heading in the body.
+# Start your sections at "== ". Required.
+title: "Big-O, Ω, and Θ notations explained: How to Analyze Algorithm Efficiency in Java"
+
+# YYYY-MM-DD, no time. Leave as-is unless you need a particular day; a
+# maintainer sets it and moves the folder to match. See post.md. Required.
+date: "2026-11-20"
+
+# One or two sentences, under 160 characters. Required.
+description: "Revisiting the fundamentals of system design by exploring the relationship between time and space complexity through asymptotic algorithm analysis."
+
+# The FOLDER name of your profile in content/authors/. Required.
+authors:
+  - "edson-prestes"
+
+# Preview / hero image: a file in THIS folder, referenced by name.
+image: "big-o.gif"
+
+# See categories.md for the existing list.
+categories:
+  - "Java"
+  - "Big-O"
+  - "Kotlin"
+  - "Asymptotic-analysis"
+
+# Slugs (folder names) of related foojay articles to show at the bottom.
+# They are grouped per 3 on the page, so 3 or 6 is best. But this isn't a hard limit.
+# Optional.
+related_posts: []
+
+# Advanced / Optional:
+# slug: "override-url-slug"   # only to make the URL differ from the folder name
+# canonical: "https://example.com/original/"  # only if first published elsewhere
+---
+
+Working on projects where performance matters has opened my mind to system design and an entirely new world of knowledge. I've decided to revisit the fundamentals and build a stronger foundation for exploring system design. This time, I'm focusing on the relationship between time and space—and how asymptotic algorithm analysis helps us understand it.
+
+image::big-o.gif[How Algorithmic Growth Changes with Input Size]
+
+I am writing this article to share this experience with you. I hope reading this article makes the chemistry in your brain act in a lovely way, as it did in mine.
+
+"_Where to begin?_" — Bilbo Baggins. Normally, we create functions or objects to implement a particular logic for a given
+problem. Then we can test them and observe their performance in terms of `time`—"_How long does it take to finish?_"—and
+`space`—"_How much memory does it use?_"
+
+With that in mind, we'll start with *variables*, *data types*, *data structures*, and *abstract data types* (*ADTs*)
+definitions. After that, let's ask a few *essential questions* and, by the end, explain *types of analysis*,
+*asymptotic notation*, and *asymptotic analysis* with some guidelines.
+
+== (first) —> We define…
+
+=== Variables
+They are placeholders defined by a reference name (and type) to store data.
+
+[source,java]
+----
+int age = 78;
+String message = "Welcome back to Asymptotic Algorithm Analysis";
+----
+
+Whether it's _bits_, _bytes_, _numbers_, _chars_, or _strings_, the data is stored in memory. At this point, we start
+talking about `space`, and that is why *variables* matter.
+
+=== Data types
+Okay, storing data using _variables_ helps us to have content ready to apply in our logic (solution); however, what kind of data is that? In computer science, we have two types:
+
+* System-defined data types (Primitive data types)
+* User-defined data types
+
+Among the *primitive data types*, we have:
+
+image::primitive_types.gif[Java Primitive Types]
+
+Among the *user-defined types*, we have:
+
+[source,java]
+----
+@Data
+@RequiredArgsConstructor
+class CarDTO {
+  private final String name;
+  private final int year;
+  private final String serialNumber;
+}
+
+@Data
+@RequiredArgsConstructor
+class EngineDTO {
+  private final float power;
+  private final String model;
+}
+
+/* A class can group our variables to represent a state, a meaning,
+ * an abstraction, or an object
+ */
+----
+
+=== Data structures
+Here, we think about how to store and manage data efficiently. Data structures are a special way to organize data to
+provide us with operations like access, search, insert, and delete elements. The types are: arrays, files, linked lists,
+stacks, queues, trees, and graphs.
+
+They can be classified in two ways:
+
+* *Linear data structures*: Elements are accessed in sequential order. Examples: _Linked lists_, _stacks_, and _queues_
+* *Non-linear data structures*: Elements are accessed in non-linear order. Examples: _Trees_ and _graphs_
+
+How you interact with each one leads to different _algorithms_ and different _asymptotic analysis_ results.
+
+image::data_structure.gif[Data Structure Operations Cheat Sheet]
+
+=== Abstract data types (ADTs)
+Exploring _user-defined types_, *ADTs* give us more flexibility to define the relationship between `data` and `operations`
+according to our needs. In an _object-oriented paradigm_, for example, we need _objects_ (`types`) with certain _state_
+(`variables`) to work in line with specific _behavior_ (`operations`). All of it lives in a class's code. A *class* should be
+the best definition of an object you need.
+
+[source,java]
+----
+import java.time.Duration;
+
+import static java.time.Duration.ofSeconds;
+
+// User-defined type
+public class TrafficLight {
+
+    // State
+    private State currentState = State.RED;
+
+    // Behaviour
+    public void start() {
+        while (!Thread.currentThread().isInterrupted()) {
+            System.out.print(currentState);
+
+            try {
+                Thread.sleep(currentState.getDuration());
+            } catch (InterruptedException cause) {
+                Thread.currentThread().interrupt();
+                break;
+            }
+
+            currentState = currentState.next();
+        }
+
+        System.out.println("Traffic light stopped.");
+    }
+
+    // Behaviour
+    static void main(String[] args) {
+        new TrafficLight().start();
+    }
+
+    // User-defined type
+    private enum State {
+        RED(5),
+        GREEN(4),
+        YELLOW(2);
+
+        // State
+        private final Duration duration;
+
+        // Constructor
+        State(int duration) {
+            this.duration = ofSeconds(duration);
+        }
+
+
+        // Behaviour
+        public Duration getDuration() {
+            return duration;
+        }
+
+        // Behaviour
+        public State next() {
+            return switch (this) {
+                case RED -> GREEN;
+                case GREEN -> YELLOW;
+                case YELLOW -> RED;
+            };
+        }
+
+        // Behaviour
+        @Override
+        public String toString() {
+          return "Light: %s | Duration: %d seconds%n".formatted(
+                    name(),
+                    duration.toSeconds());
+        }
+    }
+}
+----
+
+image::traffic_light.gif[Traffic Light cycle]
+
+== (second) → We ask…
+
+=== What is an Algorithm?
+NOTE: _An *algorithm* is a finite, well-defined sequence of instructions for solving a problem or completing a
+computational task. Each instruction must be clear enough to execute without ambiguity, and the algorithm must
+eventually terminate._
+
+In _software engineering_, *algorithms* form the foundation of nearly every computational operation, from searching and
+sorting data to processing transactions and managing complex information systems.
+
+However, designing an algorithm involves more than simply producing the expected output. Two fundamental properties must be considered:
+
+* *Correctness*: The algorithm must produce the expected result for every valid input and terminate within a finite number of steps.
+* *Efficiency*: The algorithm should use computational resources, particularly processing time and memory, effectively.
+
+Consider two algorithms that sort the same collection of numbers. Both may produce identical results, but one might require significantly more operations than the other as the collection grows. This distinction illustrates an essential principle:
+
+IMPORTANT: _Two *algorithms* can be equally correct without being equally efficient._
+
+Understanding this difference is the starting point for _**algorithm analysis**_.
+
+=== Why the Analysis of Algorithms?
+NOTE: _**Algorithm analysis** offers a systematic way to compare these solutions and understand their computational costs._
+
+Consider sorting one million integers. _Insertion Sort_, _Merge Sort_, and _Quick Sort_ can all sort the collection,
+but their performance characteristics differ. _Insertion Sort_ has a worst-case time complexity of *O(n²)*.
+_Merge Sort_ guarantees *O(n log n)* time, while _Quick Sort_ has an average-case complexity of *O(n log n)* and a
+worst-case complexity of *O(n²)*.
+
+image::sorting_algorithms.gif[Sorting Algorithms Cheat Sheet]
+
+These differences matter more as the input grows. _**Algorithm analysis**_ helps us assess how efficiently a solution
+uses key resources, especially processing time and memory. Implementation effort and maintainability may also influence
+the choice.
+
+By understanding an algorithm's expected behavior, we can make informed decisions rather than relying solely on intuition or isolated performance measurements.
+
+=== What is Running Time Analysis?
+NOTE: _It examines how the number of computational operations an algorithm performs grows as its input size increases._
+
+We can consider some common types of inputs:
+
+* Size of an array
+* Polynomial degree
+* Number of elements in a matrix
+* Number of bits
+* Vertices and edges in a graph
+
+=== How to Compare Algorithms?
+Assuming the running time of a given algorithm as a function of the input size n and comparing it with different
+functions can show different growth rates and indicate which function is more _efficient_.
+
+=== What is Rate of Growth?
+NOTE: _It is the rate at which the running time increases as a function of the input size._
+
+We have common names for specific *rates of growth*, such as:
+
+* Constant: *O(1)*
+
+[source,java]
+----
+int first(int[] source) {
+    return source[0];
+}
+----
+
+* Logarithmic: *O(log n)*
+
+[source,java]
+----
+int binarySearch(int[] source, int target) {
+    int lo = 0, hi = source.length - 1;
+
+    while (lo <= hi) {
+        int mid = (lo + hi) >>> 1;
+
+        if (source[mid] == target) {
+           return mid;
+        }
+
+        if (source[mid] < target) {
+           lo = mid + 1;
+        } else {
+           hi = mid - 1;
+        }
+    }
+
+    return -1;
+}
+----
+
+Binary search only works when `source` is already sorted in ascending order; on an unsorted array it can miss a
+value that is there.
+
+* Linear: *O(n)*
+
+[source,java]
+----
+int max(int[] source) {
+    int max = source[0];
+
+    for (int x : source) {
+       if (x > max) {
+          max = x;
+       }
+    }
+
+    return max;
+}
+----
+
+* Linear logarithmic: *O(n log n)*
+
+[source,java]
+----
+void mergeSort(int[] source, int lo, int hi) {
+    if (hi - lo < 1) {
+       return;
+    }
+
+    int mid = (lo + hi) >>> 1;
+
+    mergeSort(source, lo, mid);
+    mergeSort(source, mid + 1, hi);
+    merge(source, lo, mid, hi);
+}
+----
+
+* Quadratic: *O(n²)*
+
+[source,java]
+----
+boolean hasDuplicates(int[] source) {
+    for (int i = 0; i < source.length; i++) {
+        for (int j = i + 1; j < source.length; j++) {
+            if (source[i] == source[j]) {
+               return true;
+            }
+        }
+    }
+
+    return false;
+}
+----
+
+* Cubic: *O(n³)*
+
+[source,java]
+----
+int[][] multiply(int[][] A, int[][] B, int n) {
+    int[][] C = new int[n][n];
+
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < n; j++)
+            for (int k = 0; k < n; k++)
+                C[i][j] += A[i][k] * B[k][j];
+
+    return C;
+}
+----
+
+* Exponential: *O(2ⁿ)*
+
+[source,java]
+----
+long fibonacci(int n) {
+    if (n < 2) {
+       return n;
+    }
+
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+----
+
+* Factorial: *O(n!)*
+
+[source,java]
+----
+void permutations(List<Integer> remaining, List<Integer> current) {
+    if (remaining.isEmpty()) {
+       System.out.println(current);
+       return;
+    }
+
+    for (int i = 0; i < remaining.size(); i++) {
+        List<Integer> newRemaining = new ArrayList<>(remaining);
+
+        current.add(newRemaining.remove(i));
+
+        permutations(newRemaining, current);
+
+        current.remove(current.size() - 1);
+    }
+}
+----
+
+There are _n!_ permutations, and building and printing each one costs *O(n)*, so this example is precisely
+*O(n · n!)*: still factorial growth.
+
+image::rates_of_growth.gif[Decreasing rates of growth]
+
+A lower "*rate of growth*" improves your algorithm's efficiency.
+
+== (finally) —> We learn…
+
+=== Types of Analysis
+From here, we can consider three different types of analysis to evaluate how an algorithm performs under different input conditions. They are:
+
+* *Best case*: Identifies the minimum computational cost and fastest possible execution under the most favorable input
+conditions. It establishes a _lower bound_ on execution time.
+* *Average case*: Identifies an algorithm's expected computational cost across possible inputs, considering their
+probability distribution.
+* *Worst case*: Identifies the maximum computational cost an algorithm may require for any input of a given size.
+It establishes an _upper bound_ on execution time.
+
+[source,mermaid]
+----
+graph LR
+    A[Best case] --> B[Average case]
+    B --> C[Worst case]
+----
+
+=== Asymptotic Notation
+Assuming an algorithm can be represented as a function _f(n)_, *asymptotic notation* offers a specific syntax to
+represent the bound cases of this function. For each case, we have:
+
+* *Omega-Ω Notation* => _f(n) = **Ω(g(n))**_ when _f(n) ≥ c · g(n)_ for some _c > 0_ and all _n ≥ n0_: the _lower bound_
+
+image::01_lower_bound.gif[Lower bound]
+
+* *Theta-Θ Notation* => _f(n) = **Θ(g(n))**_ when _c1 · g(n) ≤ f(n) ≤ c2 · g(n)_ for some _c1, c2 > 0_ and all _n ≥ n0_: the _tight bound_
+
+image::02_tight_bound.gif[Tight bound]
+
+* *Big-O Notation* => _f(n) = **O(g(n))**_ when _f(n) ≤ c · g(n)_ for some _c > 0_ and all _n ≥ n0_: the _upper bound_
+
+image::03_upper_bound.gif[Upper bound]
+
+=== Asymptotic Analysis
+In every case, for a given curve of a function _f(n)_, we are trying to find another function _g(n)_ at the higher
+values of *n*; _g(n)_ is also a curve that approximates _f(n)_ at the higher values of *n*. When this happens, _g(n)_
+becomes _f(n)'s asymptotic curve_, and by observing each function's bounds, we do _**asymptotic analysis**_.
+
+So, given a *n0* and *n ≥ n0*:
+
+* If the curve of _f(n)_ stays *at or below* _c · g(n)_ for some _c > 0_, then we found the _**upper bound**_ of this _asymptotic curve_, the
+*Big-O of _f(n)_*;
+* If the curve of _f(n)_ is *between* _c1 · g(n)_ and _c2 · g(n)_, then we found the _**tight bound**_ of this
+_asymptotic curve_, the *Theta-Θ of _f(n)_*;
+* If the curve of _f(n)_ stays *at or above* _c · g(n)_ for some _c > 0_, then we found the _**lower bound**_ of this _asymptotic curve_, the
+*Omega-Ω of _f(n)_*;
+
+Yes, it is a mathematical way; however, it's powerful when we understand it.
+
+=== Guidelines
+IMPORTANT: Double-check the following statements in your code if you want to apply _**asymptotic analysis**_.
+
+* Loops: *O(n)*
+
+[source,java]
+----
+int m = 0;
+
+for (int i = 0; i <= n; i++) {
+  m = m + 2; // constant time
+}
+----
+
+
+* Nested loops: *O(n²)*
+
+[source,java]
+----
+int k = 0;
+
+for (int i = 0; i <= n; i++) {
+  for (int j = 0; j <= n; j++) {
+    k = k + 1; // constant time
+  }
+}
+----
+
+* Consecutive statements: *O(n²)*
+
+[source,java]
+----
+int m = 0;
+int k = 0;
+
+for (int i = 0; i <= n; i++) {
+  m = m + 2; // constant time
+}
+
+for (int i = 0; i <= n; i++) {
+  for (int j = 0; j <= n; j++) {
+    k = k + 1; // constant time
+  }
+}
+----
+
+* If-then-else statements: *O(n)*
+
+[source,java]
+----
+if (size() == 0) {
+  return false; // constant time
+} else {
+  for (int i = 0; i < n; i++) {
+    if (!list[i].equals(otherList[i])) { // constant + constant time
+      return false; // constant time
+    }
+  }
+}
+----
+
+* Logarithmic complexity: *O(log n)*
+
+[source,java]
+----
+long i = 1;
+
+while (i <= n) {
+  i = i * 2;
+}
+----
+
+Look for statements like this and try to identify which case is implemented; it can confirm your approach or give you
+another chance to think differently, improve your code, reduce the growth rate, and prevent high execution cost.
+
+== Thank you! :D
+If you can read this and still feel your legs, congratulations: _**Asymptotic Algorithm Analysis**_ is quite an
+advanced topic for IT professionals, and I'm glad to share a bit of it with you. At the same time, it can bring a
+range of things, from motivation to study more to thousands of questions seeking answers. So, let's do networking and
+keep in touch.
+
+image::thank_you.png[May the force be with you]
+`*May the force be with you!*`
