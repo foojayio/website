@@ -293,11 +293,11 @@ int binarySearch(int[] source, int target) {
     while (lo <= hi) {
         int mid = (lo + hi) >>> 1;
 
-        if (a[mid] == target) {
+        if (source[mid] == target) {
            return mid;
         }
 
-        if (a[mid] < target) {
+        if (source[mid] < target) {
            lo = mid + 1;
         } else {
            hi = mid - 1;
@@ -441,7 +441,7 @@ represent the bound cases of this function. For each case, we have:
 
 image::01_lower_bound.gif[Lower bound]
 
-* *Theta-Θ Notation* => _f(n) = c.g(n) = **Θ(g(n))**_ is the _average time_
+* *Theta-Θ Notation* => _f(n) = c.g(n) = **Θ(g(n))**_ is the _tight bound_
 
 image::02_tight_bound.gif[Tight bound]
 
@@ -497,16 +497,16 @@ for (int i = 0; i <= n; i++) {
 
 [source,java]
 ----
-int x = x + 1;
 int m = 0;
+int x = m + 1;
 int k = 0;
 
-for (int i = 0; i <= n; i++) {
+for (int i = 0; i <= x; i++) {
   m = m + 2; // constant time
 }
 
-for (int i = 0; i <= n; i++) {
-  for (int j = 0; j <= n; j++) {
+for (int i = 0; i <= x; i++) {
+  for (int j = 0; j <= x; j++) {
     k = k + 1; // constant time
   }
 }
@@ -520,7 +520,7 @@ if (size() == 0) {
   return false; // constant time
 } else {
   for (int i = 0; i <= n; i++) {
-    if (!list[n].equals(otherList[n]) { // constant + constant time
+    if (!list[n].equals(otherList[n])) { // constant + constant time
       return false; // constant time
     }
   }
@@ -531,7 +531,7 @@ if (size() == 0) {
 
 [source,java]
 ----
-int i = 0;
+int i = 1;
 
 while (i <= n) {
   i = i * 2;
