@@ -4561,7 +4561,8 @@ th[aria-sort="descending"] .sort-btn::after { content: "\2193"; opacity: 1; }
 .coming-soon-day__card { position: sticky; top: calc(var(--header-offset, var(--header-h)) + 1rem); }
 @media (max-width: 40rem) {
   .coming-soon-day { grid-template-columns: 4rem minmax(0, 1fr); gap: 1rem; }
-  .coming-soon-day__card { min-width: 0; padding-inline: .25rem; }
+  /* The strip card's own min-width (5.2rem) would overflow the 4rem column. */
+  .coming-soon-day .coming-soon-strip__day { min-width: 0; padding-inline: .25rem; }
 }
 .coming-soon-day__list { display: grid; gap: 1.5rem; }
 .content-col .author-upcoming { margin-bottom: 3rem; padding-bottom: 1rem; }
