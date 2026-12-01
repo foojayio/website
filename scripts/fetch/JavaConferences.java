@@ -27,7 +27,7 @@ import java.util.regex.Pattern;
  * (https://github.com/javaconferences/javaconferences.github.io), which feeds
  * both the /java-conferences/ map and the conferences on /calendar/.
  *
- * It reads the site's published conferences.json rather than the README the
+ * It reads the site's published conferences.json rather than the README.adoc the
  * list is edited in: that is the same list with the location already geocoded,
  * so this needs no geocoder and no key. Dates arrive as free text
  * ("31 January-1 February 2026") and are parsed here; one that cannot be is
@@ -112,9 +112,10 @@ public class JavaConferences {
                     System.err.println("No coordinates for '" + name + "' (" + location + ") -- off the map.");
                 }
             }
-            put(out, "cfp_url", c.path("cfpLink").asText(""));
+            JsonNode cfp = c.path("cfp");
+            put(out, "cfp_url", cfp.path("link").asText(""));
             // Date-only text, so the same parser reads it. Anything else is left out.
-            LocalDate[] closes = parseDates(c.path("cfpEndDate").asText(""));
+            LocalDate[] closes = parseDates(cfp.path("endDate").asText(""));
             if (closes != null) out.put("cfp_closes", closes[1].toString());
             conferences.add(out);
         }
@@ -202,7 +203,7 @@ public class JavaConferences {
                 # (.github/workflows/sync-external-content.yml) and overwrites any change.
                 #
                 # To add, fix or remove a conference, send a pull request to that repository's
-                # README.md: %s/blob/main/README.md
+                # README.adoc: %s/blob/main/README.adoc
                 #
                 # Read by /java-conferences/ (the map) and /calendar/. A conference with its own
                 # file in data/events/ is shown from that file instead.

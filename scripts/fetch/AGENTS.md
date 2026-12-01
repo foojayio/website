@@ -47,7 +47,7 @@ All run daily from `sync-external-content.yml`, commit their result, then
 - **`JavaConferences.java`** regenerates `data/java-conferences.yaml` from
   [javaconferences.org](https://javaconferences.org/), the site built from
   [javaconferences/javaconferences.github.io](https://github.com/javaconferences/javaconferences.github.io).
-  It reads the site's published `conferences.json`, not the README it is edited
+  It reads the site's published `conferences.json`, not the `README.adoc` it is edited
   in: same list, already geocoded, so **no geocoder and no key**. Fix an entry
   with a PR upstream.
 
