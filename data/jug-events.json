@@ -1,5 +1,5 @@
 {
-  "generatedAt" : "2026-11-30T09:58:29Z",
+  "generatedAt" : "2026-12-01T17:30:47Z",
   "source" : "iCal feeds published by the JUGs themselves (data/jugs.yaml `calendar`) and Meetup's iCal export for the groups that use it; venues from the feed's LOCATION or the schema.org JSON-LD on the event page -- see scripts/fetch/JugEvents.java",
   "groups" : [ {
     "slug" : "almaty-java-user-group",
@@ -58,6 +58,14 @@
       "startTime" : "2026-12-03T17:00:00+01:00",
       "endTime" : "2026-12-03T21:00:00+01:00",
       "venue" : "Laan van Westenenk 701",
+      "city" : "Apeldoorn",
+      "online" : false
+    }, {
+      "title" : "Apeldoorn JUG @ Belastingdienst : Quickies & Containerhosting",
+      "url" : "https://www.meetup.com/apeldoornjug/events/317655244/",
+      "startTime" : "2027-01-26T18:00:00+01:00",
+      "endTime" : "2027-01-26T21:30:00+01:00",
+      "venue" : "Belastingdienst",
       "city" : "Apeldoorn",
       "online" : false
     }, {
@@ -581,7 +589,15 @@
     "jug" : "MuenchenJUG",
     "source" : "meetup",
     "url" : "https://www.meetup.com/Java-User-Group-Munchen-JUGM/",
-    "events" : [ ]
+    "events" : [ {
+      "title" : "Lesbare Tests",
+      "url" : "https://www.meetup.com/java-user-group-munchen-jugm/events/317656057/",
+      "startTime" : "2026-12-07T19:00:00+01:00",
+      "endTime" : "2026-12-07T21:00:00+01:00",
+      "venue" : "Eden Hotel Wolff",
+      "city" : "München",
+      "online" : false
+    } ]
   }, {
     "slug" : "java-usergroup-munster",
     "name" : "Java Usergroup Münster",
@@ -603,14 +619,6 @@
     "source" : "meetup",
     "url" : "https://www.meetup.com/jug-oberpfalz/",
     "events" : [ {
-      "title" : "Can AI Write Real jOOQ Code? Its Creator Lukas Eder Reviews It Live",
-      "url" : "https://www.meetup.com/jug-oberpfalz/events/317615214/",
-      "startTime" : "2026-11-30T15:00:00+01:00",
-      "endTime" : "2026-11-30T17:00:00+01:00",
-      "venue" : null,
-      "city" : null,
-      "online" : true
-    }, {
       "title" : "Local AI Is 'a Curiosity at Best'. We Make It Read Invoices in Micronaut",
       "url" : "https://www.meetup.com/jug-oberpfalz/events/317557062/",
       "startTime" : "2026-12-23T20:00:00+01:00",
@@ -633,7 +641,15 @@
     "jug" : "OstfalenJUG",
     "source" : "calendar",
     "url" : "http://www.jug-ostfalen.de/",
-    "events" : [ ]
+    "events" : [ {
+      "title" : "Kickstart your migrations - the basics of Migration Engineering in AI-era (Merlin Bögershausen)",
+      "url" : "",
+      "startTime" : "2026-12-17T19:00:00Z",
+      "endTime" : "2026-12-17T21:00:00Z",
+      "venue" : "BREDEX GmbH",
+      "city" : "Braunschweig",
+      "online" : null
+    } ]
   }, {
     "slug" : "PaderbornJUG",
     "name" : "Java User Group Paderborn",
