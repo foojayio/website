@@ -1,6 +1,6 @@
 ---
 title: "Which Path Does Your Filter See? A High Vulnerability in Axelix Master"
-date: "2026-01-01"
+date: "2026-12-17"
 description: "How getRequestURI() versus getServletPath() let a request skip a security filter in Axelix Master, and how to choose the path for an access check."
 authors:
   - "mikhail-polivakha"
