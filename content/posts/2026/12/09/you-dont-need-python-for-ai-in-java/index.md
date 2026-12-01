@@ -1,13 +1,14 @@
 ---
 title: "You Don't Need Python to Add AI to Your Java App"
-date: "2026-01-01"
+date: "2026-12-09"
 description: "Everyone seems to reach for Python the moment AI comes up. After building semantic search, LLM explanations and an evaluation pipeline in a plain Spring Boot app, I think most Java teams can build AI features without adding a Python service."
 authors:
   - "somil-garg"
 image: "cover.jpg"
 categories:
-  - "Java"
+  - "Java Core"
   - "AI"
+  - "Spring"
   - "Opinion"
 related_posts:
   - "embedding-strategies-job-search"
