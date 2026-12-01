@@ -142,7 +142,7 @@ the best definition of an object you need.
 
 [source,java]
 ----
-import java. time.Duration;
+import java.time.Duration;
 
 import static java.time.Duration.ofSeconds;
 
@@ -208,7 +208,7 @@ public class TrafficLight {
         @Override
         public String toString() {
           return "Light: %s | Duration: %d seconds%n".formatted(
-                    this,
+                    name(),
                     duration.toSeconds());
         }
     }
@@ -359,7 +359,7 @@ boolean hasDuplicates(int[] source) {
 }
 ----
 
-* Cubie: *O(n³)*
+* Cubic: *O(n³)*
 
 [source,java]
 ----
@@ -410,7 +410,10 @@ void permutations(List<Integer> remaining, List<Integer> current) {
 }
 ----
 
-image::rates_of_growth.gif[Decrasing rates of growth]
+There are _n!_ permutations, and building and printing each one costs *O(n)*, so this example is precisely
+*O(n · n!)*: still factorial growth.
+
+image::rates_of_growth.gif[Decreasing rates of growth]
 
 A lower "*rate of growth*" improves your algorithm's efficiency.
 
