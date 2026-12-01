@@ -308,6 +308,9 @@ int binarySearch(int[] source, int target) {
 }
 ----
 
+Binary search only works when `source` is already sorted in ascending order; on an unsorted array it can miss a
+value that is there.
+
 * Linear: *O(n)*
 
 [source,java]
@@ -432,23 +435,23 @@ It establishes an _upper bound_ on execution time.
 [source,mermaid]
 ----
 graph LR
-    A[Lower Bound] --> B[ Average Time]
-    B --> C[Upper Bound]
+    A[Best case] --> B[Average case]
+    B --> C[Worst case]
 ----
 
 === Asymptotic Notation
 Assuming an algorithm can be represented as a function _f(n)_, *asymptotic notation* offers a specific syntax to
 represent the bound cases of this function. For each case, we have:
 
-* *Omega-Ω Notation* => _f(n) = c.g(n) = **Ω(g(n))**_ is the _lower bound_
+* *Omega-Ω Notation* => _f(n) = **Ω(g(n))**_ when _f(n) ≥ c · g(n)_ for some _c > 0_ and all _n ≥ n0_: the _lower bound_
 
 image::01_lower_bound.gif[Lower bound]
 
-* *Theta-Θ Notation* => _f(n) = c.g(n) = **Θ(g(n))**_ is the _tight bound_
+* *Theta-Θ Notation* => _f(n) = **Θ(g(n))**_ when _c1 · g(n) ≤ f(n) ≤ c2 · g(n)_ for some _c1, c2 > 0_ and all _n ≥ n0_: the _tight bound_
 
 image::02_tight_bound.gif[Tight bound]
 
-* *Big-O Notation* => _f(n) = c.g(n) = **O(g(n))**_ is the _upper bound_
+* *Big-O Notation* => _f(n) = **O(g(n))**_ when _f(n) ≤ c · g(n)_ for some _c > 0_ and all _n ≥ n0_: the _upper bound_
 
 image::03_upper_bound.gif[Upper bound]
 
@@ -459,11 +462,11 @@ becomes _f(n)'s asymptotic curve_, and by observing each function's bounds, we d
 
 So, given a *n0* and *n ≥ n0*:
 
-* If the curve of _g(n)_ is *greater than* _f(n)_, then we found the _**upper bound**_ of this _asymptotic curve_, the
+* If the curve of _f(n)_ stays *at or below* _c · g(n)_ for some _c > 0_, then we found the _**upper bound**_ of this _asymptotic curve_, the
 *Big-O of _f(n)_*;
-* If the curve of _f(n)_ is *between* _c1 · g(n)_ and _c2 · g(n)_, then we found the _**average time**_ of this
+* If the curve of _f(n)_ is *between* _c1 · g(n)_ and _c2 · g(n)_, then we found the _**tight bound**_ of this
 _asymptotic curve_, the *Theta-Θ of _f(n)_*;
-* If the curve of _g(n)_ is *less than* _f(n)_, then we found the _**lower bound**_ of this _asymptotic curve_, the
+* If the curve of _f(n)_ stays *at or above* _c · g(n)_ for some _c > 0_, then we found the _**lower bound**_ of this _asymptotic curve_, the
 *Omega-Ω of _f(n)_*;
 
 Yes, it is a mathematical way; however, it's powerful when we understand it.
@@ -501,15 +504,14 @@ for (int i = 0; i <= n; i++) {
 [source,java]
 ----
 int m = 0;
-int x = m + 1;
 int k = 0;
 
-for (int i = 0; i <= x; i++) {
+for (int i = 0; i <= n; i++) {
   m = m + 2; // constant time
 }
 
-for (int i = 0; i <= x; i++) {
-  for (int j = 0; j <= x; j++) {
+for (int i = 0; i <= n; i++) {
+  for (int j = 0; j <= n; j++) {
     k = k + 1; // constant time
   }
 }
@@ -522,8 +524,8 @@ for (int i = 0; i <= x; i++) {
 if (size() == 0) {
   return false; // constant time
 } else {
-  for (int i = 0; i <= n; i++) {
-    if (!list[n].equals(otherList[n])) { // constant + constant time
+  for (int i = 0; i < n; i++) {
+    if (!list[i].equals(otherList[i])) { // constant + constant time
       return false; // constant time
     }
   }
@@ -534,7 +536,7 @@ if (size() == 0) {
 
 [source,java]
 ----
-int i = 1;
+long i = 1;
 
 while (i <= n) {
   i = i * 2;
