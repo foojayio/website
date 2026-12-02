@@ -1040,6 +1040,7 @@
   latitude: 37.9838
   longitude: 23.7275
   cfp_url: https://dvgr27.cfp.dev/
+  cfp_closes: '2026-11-30'
 - slug: digital-crafts-day-2027
   name: Digital Crafts Day
   url: https://dc-nordoberpfalz.de/DigitalCraftsDay/2027
