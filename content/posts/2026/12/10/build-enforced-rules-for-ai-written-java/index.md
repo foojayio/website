@@ -1,16 +1,20 @@
 ---
 title: "Making the Build Enforce the Rules When an AI Writes Most of Your Java"
-date: "2026-01-01"
+date: "2026-12-10"
 description: "How a large JavaFX codebase written mostly by Claude Code stays in shape: NullAway, architecture tests, fail-before checks and performance budgets."
 authors:
   - "adrian-de-leon"
 image: "preview.jpg"
 categories:
-  - "Java"
+  - "Java Core"
   - "JavaFX"
   - "AI"
   - "Testing"
-related_posts: []
+related_posts:
+  - "reviewing-ai-generated-code"
+  - "enforce-java-module-boundaries-with-modulith-rules"
+  - "introduction-to-error-prone-how-to-catch-bugs-at-compile-time"
+  - "one-yaml-model-for-spring-boot-architecture-ai-coding-bi"
 ---
 
 [Editora](https://editora-project.dev) is an open-source programmer's editor built on JDK 25, JavaFX 27 and
