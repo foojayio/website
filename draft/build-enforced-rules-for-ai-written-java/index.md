@@ -88,6 +88,11 @@ class PackageDependencyTest {
 The allowlist doesn't describe an ideal design. It records what the editor depends on today, so a new dependency
 can't slip in unnoticed. Adding one means editing this file in the same pull request and saying why.
 
+Scanning text with regular expressions keeps the guard short, at a small cost: the comment pattern doesn't know
+about string literals, so a `"/*"` inside a string could hide a reference that follows it. That's rare enough in
+practice to accept, and a comment next to the pattern says so. A guard that had to be exact would parse the code
+instead.
+
 Another guard keeps tests from sleeping. A `Thread.sleep` in a test is either too short on a slow CI runner
 (a flaky test) or too long everywhere (a slow suite), so the rule is to wait for the thing itself:
 
@@ -98,7 +103,9 @@ class NoSleepInTestsTest {
     private static final Pattern SLEEP = Pattern.compile("\\bThread\\s*\\.\\s*sleep\\s*\\("
             + "|\\b(?:TimeUnit\\s*\\.\\s*)?(?:NANOSECONDS|MICROSECONDS|MILLISECONDS|SECONDS|MINUTES|HOURS|DAYS)"
             + "\\s*\\.\\s*sleep\\s*\\("
-            + "|\\bpark(?:Nanos|Until)\\s*\\(");
+            + "|\\bpark(?:Nanos|Until)\\s*\\("
+            + "|^\\s*import\\s+static\\s+java\\.lang\\.Thread\\s*\\.\\s*(?:sleep|\\*)\\s*;"
+            + "|^\\s*import\\s+static\\s+java\\.util\\.concurrent\\.locks\\.LockSupport\\s*\\.\\s*(?:park\\w*|\\*)\\s*;");
 
     @Test
     void noTestSleeps() throws Exception {
@@ -106,6 +113,11 @@ class NoSleepInTestsTest {
     }
 }
 ```
+
+The last two alternatives catch a static import. After `import static java.lang.Thread.sleep;`, a bare
+`sleep(10)` looks like any method call, so the guard fails on the import line instead. A second test in the same
+class feeds it every form it has to catch, and the lines it has to leave alone, such as the `TimeUnit.SECONDS`
+imports used for timeouts.
 
 Dozens of these guards cover things like a maximum source file size, every UI string existing in all eight
 message catalogs, and Javadoc placement. Most are a few dozen lines, and they're quick to write.
