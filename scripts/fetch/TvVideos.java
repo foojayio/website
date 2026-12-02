@@ -30,6 +30,12 @@ import java.util.regex.Pattern;
  * redirects to /watch (303) for a normal video, so that is the probe. Shorts
  * are remembered by id so a warm run probes only new uploads.
  *
+ * AVATARS ARE STORED LOCALLY, once, in static/images/tv/<handle>.jpg: Google's
+ * image host answers a hotlink with 429 intermittently, and a visitor's browser
+ * would otherwise fetch 20 images from it on every visit. `avatar` in the JSON
+ * is then a site-relative path; it stays the remote URL if the download failed,
+ * and the next run retries.
+ *
  * Never fails the sync: a channel that cannot be fetched keeps its committed
  * videos. The file is rewritten only when its content changed.
  */
@@ -37,6 +43,7 @@ public class TvVideos {
 
     static final Path CHANNELS_FILE = Path.of("data/tv-channels.yaml");
     static final Path OUTPUT_FILE = Path.of("data/tv-videos.json");
+    static final Path AVATAR_DIR = Path.of("static/images/tv");
     static final String SYNC_KEY = "tv-videos";
     static final int KEEP_PER_CHANNEL = 24;
     static final long PAUSE_MS = 500;
@@ -75,6 +82,7 @@ public class TvVideos {
             Map<String, Object> channel = oldChannels.get(handle);
             try {
                 if (channel == null) channel = resolveChannel(handle);
+                localiseAvatar(channel);
                 channels.add(channel);
                 String xml = get("https://www.youtube.com/feeds/videos.xml?channel_id=" + channel.get("id"));
                 for (String entry : xml.split("<entry>")) {
@@ -131,6 +139,32 @@ public class TvVideos {
         String avatar = first(html, "<meta property=\"og:image\" content=\"([^\"]*)\"");
         c.put("avatar", avatar == null ? "" : avatar.replaceAll("=s\\d+-", "=s176-"));
         return c;
+    }
+
+    /** Downloads the avatar if it is still a URL; the file is verified as an image before it counts. */
+    static void localiseAvatar(Map<String, Object> channel) {
+        String avatar = (String) channel.get("avatar");
+        if (avatar == null || !avatar.startsWith("http")) return;
+        String name = ((String) channel.get("handle")).toLowerCase() + ".jpg";
+        Path file = AVATAR_DIR.resolve(name);
+        try {
+            if (!Files.exists(file) || Files.size(file) == 0) {
+                HttpRequest req = HttpRequest.newBuilder(URI.create(avatar)).timeout(Duration.ofSeconds(30))
+                        .header("User-Agent", "Mozilla/5.0 (compatible; foojay.io tv sync)").GET().build();
+                HttpResponse<byte[]> r = FOLLOWING.send(req, HttpResponse.BodyHandlers.ofByteArray());
+                String type = r.headers().firstValue("Content-Type").orElse("");
+                if (r.statusCode() != 200 || !type.startsWith("image/") || r.body().length == 0) {
+                    throw new IOException("HTTP " + r.statusCode() + " " + type);
+                }
+                Files.createDirectories(AVATAR_DIR);
+                Path tmp = AVATAR_DIR.resolve(name + ".part");
+                Files.write(tmp, r.body());
+                Files.move(tmp, file, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
+            channel.put("avatar", "images/tv/" + name);
+        } catch (Exception e) {
+            System.out.println(channel.get("handle") + ": avatar not stored (" + e + ") -- keeping the remote URL");
+        }
     }
 
     static boolean isShort(String id) throws Exception {

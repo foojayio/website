@@ -1,0 +1,9 @@
+{{- /* The data/java-champions.yaml entry for an author Page, or "". Matches on a shared
+       profile link first, then on the exact name; nothing for the author to set. */ -}}
+{{- $idx := partialCached "champion-index.html" "x" -}}
+{{- $found := "" -}}
+{{- range slice .Params.website .Params.linkedin .Params.github .Params.bluesky .Params.mastodon .Params.twitter -}}
+  {{- with . }}{{ with index $idx (printf "u:%s" (partial "profile-key.html" .)) }}{{ if not $found }}{{ $found = . }}{{ end }}{{ end }}{{ end -}}
+{{- end -}}
+{{- if not $found }}{{ $found = index $idx (printf "n:%s" (partial "profile-key.html" $.Title)) }}{{ end -}}
+{{- return $found -}}

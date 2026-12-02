@@ -1,0 +1,11 @@
+{{- /* Java Champions keyed by normalised profile URL and by name, so an author
+       page can find its champion without a flag. Build it via partialCached. */ -}}
+{{- $idx := dict -}}
+{{- range (index hugo.Data "java-champions") -}}
+  {{- $c := . -}}
+  {{- range slice .website .linkedin .github .bluesky .mastodon .twitter -}}
+    {{- with . }}{{ $idx = merge $idx (dict (printf "u:%s" (partial "profile-key.html" .)) $c) }}{{ end -}}
+  {{- end -}}
+  {{- $idx = merge $idx (dict (printf "n:%s" (partial "profile-key.html" $c.name)) $c) -}}
+{{- end -}}
+{{- return $idx -}}

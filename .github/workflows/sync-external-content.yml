@@ -142,7 +142,7 @@ jobs:
           # the same deploy decision below: it is bookkeeping for the health
           # check above, not content, and opening or closing a tracking issue
           # must not by itself spend a deploy.
-          git add data/jugs.yaml data/java-champions.yaml data/geocode-cache.yaml data/java-conferences.yaml data/jug-events.json data/jvm-weekly.yaml data/tv-videos.json .github/sync-health.json
+          git add data/jugs.yaml data/java-champions.yaml data/geocode-cache.yaml data/java-conferences.yaml data/jug-events.json data/jvm-weekly.yaml data/tv-videos.json static/images/tv .github/sync-health.json
           if git diff --cached --quiet; then
             echo "No JUG list, Java Champions, event, JVM Weekly or sync-health changes."
           else

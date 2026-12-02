@@ -8,6 +8,7 @@
      on click, so nothing of YouTube loads until the reader asks. */}}
 {{ $data := index hugo.Data "tv-videos" }}
 {{ $videos := $data.videos }}
+{{ $authors := partialCached "author-youtube.html" "x" }}
 {{ $channels := dict }}
 {{ range $data.channels }}{{ $channels = merge $channels (dict .handle .) }}{{ end }}
 {{ $sorted := slice }}
@@ -39,8 +40,8 @@
       {{ range sort $sorted "key" }}
       {{ $ch := .ch }}
       <li>
-        <button type="button" class="tv-filter" data-channel="{{ $ch.handle }}" data-name="{{ .key }}" data-title="{{ $ch.title }}" data-url="https://www.youtube.com/channel/{{ $ch.id }}" aria-pressed="false">
-          {{ with $ch.avatar }}<img src="{{ . }}" alt="" width="28" height="28" loading="lazy">{{ end }}
+        <button type="button" class="tv-filter" data-channel="{{ $ch.handle }}" data-name="{{ .key }}" data-title="{{ $ch.title }}" data-url="https://www.youtube.com/channel/{{ $ch.id }}"{{ with or (index $authors (printf "@%s" (lower $ch.handle))) (index $authors (lower $ch.id)) }} data-author="{{ . }}"{{ end }} aria-pressed="false">
+          {{ with $ch.avatar }}<img src="{{ if hasPrefix . "http" }}{{ . }}{{ else }}{{ . | relURL }}{{ end }}" alt="" width="28" height="28" loading="lazy">{{ end }}
           <span class="tv-filter__name">{{ $ch.title }}</span>
           <span class="tv-filter__count">{{ len (where $videos "channel" $ch.handle) }}</span>
         </button>
@@ -66,6 +67,7 @@
 
     <div class="tv-results">
       <h2 class="tv-results__title" id="tv-results-title">Latest videos</h2>
+      <a class="tv-results__author" id="tv-results-author" hidden>Author profile</a>
       <span class="tv-results__count" id="tv-results-count" role="status"></span>
     </div>
 

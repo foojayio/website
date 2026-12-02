@@ -1,0 +1,2 @@
+{{- /* Lowercase, scheme/www/trailing-slash/asterisk stripped: the form two spellings of one profile agree on. */ -}}
+{{- return (. | lower | replaceRE `^https?://(www\.)?` "" | replaceRE `[/*]+$` "" | replaceRE `\*` "") -}}

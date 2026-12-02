@@ -100,7 +100,10 @@ All run daily from `sync-external-content.yml`, commit their result, then
   to `/watch` is not, anything else throws rather than guessing. The probe
   sends `Cookie: SOCS=CAI`, **without which an EU runner gets a 302 to the
   consent page** and every Short passes as a video. Shorts are remembered by
-  id, and a channel that fails keeps its committed videos.
+  id, and a channel that fails keeps its committed videos. **Avatars are
+  downloaded once into `static/images/tv/<handle>.jpg`** (Google's image host
+  429s a hotlink intermittently) and `avatar` in the JSON becomes that
+  site-relative path; a failed download leaves the remote URL for the next run.
 
 - **`JvmWeekly.java`** writes `data/jvm-weekly.yaml`: every edition of Artur
   Skowronski's JVM Weekly that is a Foojay roundup, rendered at `/month-overview/`.

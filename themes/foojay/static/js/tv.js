@@ -9,6 +9,7 @@
   var more = document.getElementById('tv-more');
   var heading = document.getElementById('tv-results-title');
   var count = document.getElementById('tv-results-count');
+  var author = document.getElementById('tv-results-author');
   var channel = '';
   var shown = PAGE;
 
@@ -54,6 +55,8 @@
     channel = btn.dataset.channel;
     shown = PAGE;
     heading.textContent = channel ? btn.dataset.title : 'Latest videos';
+    author.hidden = !btn.dataset.author;
+    if (btn.dataset.author) author.href = btn.dataset.author;
     var url = new URL(location.href);
     if (channel) url.searchParams.set('channel', channel); else url.searchParams.delete('channel');
     history.replaceState(null, '', url);

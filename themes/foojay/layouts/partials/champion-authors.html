@@ -1,0 +1,8 @@
+{{- /* Champion name -> author profile URL, for the champions that have one.
+       The reverse of java-champion.html, so the two cannot disagree. Use via partialCached. */ -}}
+{{- $m := dict -}}
+{{- range partialCached "authors-all.html" "authors" -}}
+  {{- $a := . -}}
+  {{- with partial "java-champion.html" $a }}{{ $m = merge $m (dict .name $a.RelPermalink) }}{{ end -}}
+{{- end -}}
+{{- return $m -}}

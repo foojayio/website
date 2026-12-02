@@ -92,6 +92,7 @@
          box, and that box carries tabindex="0": a scroll container only a
          mouse can move is unreachable for a keyboard user (2.1.1), and it
          needs a name and a role to be worth landing on. */}}
+    {{ $profiles := partialCached "champion-authors.html" "x" }}
     <div class="table-scroll" tabindex="0" role="region" aria-label="Java Champions table">
       <table class="champions-table">
         <thead>
@@ -107,7 +108,7 @@
           <tr data-filter="{{ lower (printf "%s %s %s" .name (.country | default "") (.city | default "")) }}">
             <td class="champions-table__name">
               {{ with .avatar }}<img src="{{ . }}" alt="" loading="lazy" width="36" height="36">{{ end }}
-              <span>{{ .name }}</span>
+              {{ $name := .name }}{{ with index $profiles $name }}<a href="{{ . }}">{{ $name }}</a>{{ else }}<span>{{ $name }}</span>{{ end }}
               {{ with .status }}<span class="champions-table__status">{{ delimit . ", " }}</span>{{ end }}
             </td>
             <td>{{ .year }}</td>

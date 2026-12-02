@@ -1,0 +1,13 @@
+{{- /* Lowercased YouTube @handle or channel id -> author profile URL, from each author's
+       `youtube:` link. Use via partialCached. */ -}}
+{{- $m := dict -}}
+{{- range partialCached "authors-all.html" "authors" -}}
+  {{- $a := . -}}
+  {{- with $a.Params.youtube -}}
+    {{- with findRE `(?i)youtube\.com/(@[^/?#]+|channel/[^/?#]+)` . 1 -}}
+      {{- $key := lower (replaceRE `^(?i)youtube\.com/(channel/)?` "" (index . 0)) -}}
+      {{- $m = merge $m (dict $key $a.RelPermalink) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $m -}}
