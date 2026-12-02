@@ -1,6 +1,6 @@
 ---
 title: "Fast Start-up for GPU Java: TornadoVM v8.0.0 with Project Leyden and GraalVM Native Image"
-date: ""
+date: "2026-12-11"
 description: "TornadoVM v8.0.0 apps can start from a Project Leyden AOT cache or run as a GraalVM Native Image: about 0.3 s instead of 0.6 s for a CUDA program."
 authors:
   - "thanos-stratikopoulos"
