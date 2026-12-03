@@ -37,6 +37,34 @@
     return frame;
   }
 
+  // Back to a poster, not a live iframe: nothing of YouTube loads until the reader asks.
+  function stage(card) {
+    var a = document.createElement('a');
+    a.className = 'tv-player';
+    a.id = 'tv-player';
+    a.href = card.href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.dataset.id = card.dataset.id;
+    var img = document.createElement('img');
+    img.src = 'https://i.ytimg.com/vi/' + card.dataset.id + '/hqdefault.jpg';
+    img.alt = '';
+    img.width = 480;
+    img.height = 360;
+    img.decoding = 'async';
+    var icon = document.createElement('span');
+    icon.className = 'tv-player__play';
+    icon.setAttribute('aria-hidden', 'true');
+    var label = document.createElement('span');
+    label.className = 'visually-hidden';
+    label.textContent = 'Play ' + card.dataset.title;
+    a.append(img, icon, label);
+    player.replaceWith(a);
+    player = a;
+    title.textContent = card.dataset.title;
+    meta.textContent = card.dataset.meta;
+  }
+
   document.addEventListener('click', function (e) {
     var link = e.target.closest('#tv-player:not(.tv-player--live), .tv-card');
     if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -61,6 +89,8 @@
     if (channel) url.searchParams.set('channel', channel); else url.searchParams.delete('channel');
     history.replaceState(null, '', url);
     render();
+    var first = items.filter(function (li) { return !channel || li.dataset.channel === channel; })[0];
+    if (first) stage(first.querySelector('.tv-card'));
   }
 
   filters.forEach(function (btn) {
