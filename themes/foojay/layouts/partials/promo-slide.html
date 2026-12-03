@@ -36,7 +36,7 @@
            "Sponsored Content" line, so the two cannot disagree. nofollow goes
            with it on foojay's own promotions too -- neither is a link we
            vouch for editorially. */}}
-      {{- $sponsored := $ad.Params.sponsored | default true }}
+      {{- $sponsored := cond (isset $ad.Params "sponsored") $ad.Params.sponsored true }}
       {{/* The visible label is the editor's and stays short, but a screen
            reader can list links out of context, where three banners' worth of
            "Read more" are indistinguishable (WCAG 2.4.4). So the accessible
