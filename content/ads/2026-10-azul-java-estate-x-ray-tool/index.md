@@ -6,5 +6,6 @@ cta: "Learn more"
 image: "azul-logo.png"
 background: "#0d2846"
 publishDate: "2026-10-27"
+expiryDate: "2026-12-03"
 sponsor: "azul"
 ---
