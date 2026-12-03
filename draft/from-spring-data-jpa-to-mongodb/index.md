@@ -28,12 +28,14 @@ We'll build the H2 version first, then walk through the MongoDB version. The goa
 
 ## 2. What we are building
 
-Our example is deliberately small: a `Customer` has an ID, name, email, and city. We'll expose four REST endpoints:
+Our example is deliberately small: a `Customer` has an ID, name, email, and city. We'll expose six REST endpoints:
 
 - `POST /customers` — create a customer
 - `GET /customers` — list customers
 - `GET /customers/{id}` — find a customer
+- `PUT /customers/{id}` — update a customer
 - `DELETE /customers/{id}` — delete a customer
+- `GET /customers/city/{city}` — find customers in a city
 
 In the first version, requests travel through a Spring Boot controller, a Spring Data JPA repository, and Hibernate to H2. In the second version, the web layer and most repository usage remain familiar, while the persistence configuration and database mapping are adapted for MongoDB.
 
@@ -219,99 +221,65 @@ The interface is small on purpose. `JpaRepository` provides common methods such 
 ```java
 package com.example.customerapp.controller;
 
-import com.example.customerapp.dto.CustomerRequest;
-import com.example.customerapp.dto.CustomerResponse;
 import com.example.customerapp.entity.Customer;
 import com.example.customerapp.repository.CustomerRepository;
-import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/customers")
+@RequestMapping("/customers")
 public class CustomerController {
 
-    private final CustomerRepository customerRepository;
+    private final CustomerRepository repository;
 
-    public CustomerController(CustomerRepository customerRepository) {
-        this.customerRepository = customerRepository;
+    public CustomerController(CustomerRepository repository) {
+        this.repository = repository;
+    }
+
+    // Create a customer (any ID sent by the client is ignored, so POST always inserts a new customer)
+    @PostMapping
+    public Customer create(@RequestBody Customer customer) {
+        customer.setId(null);
+        return repository.save(customer);
     }
 
     // Get all customers
     @GetMapping
-    public List<CustomerResponse> getAllCustomers() {
-        return customerRepository.findAll()
-                .stream()
-                .map(CustomerResponse::from)
-                .toList();
+    public List<Customer> getAll() {
+        return repository.findAll();
     }
 
-    // Get customer by ID
+    // Find customer by ID
     @GetMapping("/{id}")
-    public CustomerResponse getCustomerById(@PathVariable Long id) {
-        Customer customer = customerRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "Customer not found with ID: " + id
-                ));
-        return CustomerResponse.from(customer);
+    public Customer getById(@PathVariable Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Customer not found"));
     }
 
-    // Create customer
-    @PostMapping
-    public ResponseEntity<CustomerResponse> createCustomer(
-            @Valid @RequestBody CustomerRequest request) {
-        Customer customer = new Customer();
-        customer.setName(request.getName());
-        customer.setEmail(request.getEmail());
-        customer.setCity(request.getCity());
-        Customer savedCustomer = customerRepository.save(customer);
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(CustomerResponse.from(savedCustomer));
-    }
-
-    // Update customer
+    // Update a customer
     @PutMapping("/{id}")
-    public CustomerResponse updateCustomer(
-            @PathVariable Long id,
-            @Valid @RequestBody CustomerRequest request) {
-        Customer customer = customerRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "Customer not found with ID: " + id
-                ));
-        customer.setName(request.getName());
-        customer.setEmail(request.getEmail());
-        customer.setCity(request.getCity());
-        Customer updatedCustomer = customerRepository.save(customer);
-        return CustomerResponse.from(updatedCustomer);
+    public Customer update(@PathVariable Long id, @RequestBody Customer updated) {
+        Customer customer = repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Customer not found"));
+        customer.setName(updated.getName());
+        customer.setEmail(updated.getEmail());
+        customer.setCity(updated.getCity());
+        return repository.save(customer);
     }
 
-    // Delete customer
+    // Delete customer by ID
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteCustomer(@PathVariable Long id) {
-        Customer customer = customerRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "Customer not found with ID: " + id
-                ));
-        customerRepository.delete(customer);
-        return ResponseEntity.noContent().build();
+    public void delete(@PathVariable Long id) {
+        repository.deleteById(id);
     }
 
+    // Find customers by city
     @GetMapping("/city/{city}")
-    public ResponseEntity<List<CustomerResponse>> getCustomersByCity(
-            @PathVariable String city) {
-        List<CustomerResponse> customers = customerRepository.findByCity(city)
-                .stream()
-                .map(CustomerResponse::from)
-                .toList();
-        return ResponseEntity.ok(customers);
+    public List<Customer> getByCity(@PathVariable String city) {
+        return repository.findByCity(city);
     }
 }
 ```
@@ -337,9 +305,9 @@ Content-Type: application/json
 
 List customers: `GET http://localhost:8080/customers`
 
-Find by ID: `GET http://localhost:8080/customers/1`
+Find by ID: `GET http://localhost:8080/customers/{id}`, where `{id}` is the ID from the POST response.
 
-Delete by ID: `DELETE http://localhost:8080/customers/1`
+Delete by ID: `DELETE http://localhost:8080/customers/{id}`, where `{id}` is the ID from the POST response.
 
 If the POST request succeeds, the response should include a generated ID. You now have a working baseline to compare against.
 
@@ -501,11 +469,15 @@ package com.example.customerapp.repository;
 import com.example.customerapp.entity.Customer;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.List;
+
 public interface CustomerRepository extends JpaRepository<Customer, Long> {
+    // Find customers by city
+    List<Customer> findByCity(String city);
 }
 ```
 
-The repository inherits the default CRUD methods from `JpaRepository`.
+The repository inherits the default CRUD methods from `JpaRepository`, and keeps the same `findByCity` derived query as the H2 version.
 
 **CustomerController.java**
 
@@ -514,7 +486,9 @@ package com.example.customerapp.controller;
 
 import com.example.customerapp.entity.Customer;
 import com.example.customerapp.repository.CustomerRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -528,9 +502,10 @@ public class CustomerController {
         this.repository = repository;
     }
 
-    // Create a customer
+    // Create a customer (any ID sent by the client is ignored, so POST always inserts a new customer)
     @PostMapping
     public Customer create(@RequestBody Customer customer) {
+        customer.setId(null);
         return repository.save(customer);
     }
 
@@ -544,7 +519,7 @@ public class CustomerController {
     @GetMapping("/{id}")
     public Customer getById(@PathVariable Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Customer not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Customer not found"));
     }
 
     // Delete customer by ID
@@ -552,10 +527,47 @@ public class CustomerController {
     public void delete(@PathVariable Long id) {
         repository.deleteById(id);
     }
+
+    // Update a customer
+    @PutMapping("/{id}")
+    public Customer update(@PathVariable Long id, @RequestBody Customer updated) {
+        Customer customer = repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Customer not found"));
+        customer.setName(updated.getName());
+        customer.setEmail(updated.getEmail());
+        customer.setCity(updated.getCity());
+        return repository.save(customer);
+    }
+
+    // Find customers by city
+    @GetMapping("/city/{city}")
+    public List<Customer> getByCity(@PathVariable String city) {
+        return repository.findByCity(city);
+    }
 }
 ```
 
 How ID generation works: Hibernate uses sequence-style generation through the MongoDB extension. The sequence counter is maintained in MongoDB, so no manual ID generation is required in the controller.
+
+**Initialize the sequence counter.** The configuration above leaves schema management off (the default for MongoDB-backed persistence units is `none`), so on a fresh database the `customer_SEQ` counter does not exist yet and the first `POST` cannot allocate an ID. Choose one of these:
+
+- **Let the extension create it.** Enable schema management with the Jakarta Persistence property documented by MongoDB, for example by adding this line to `application.properties`:
+
+  ```properties
+  spring.jpa.properties.jakarta.persistence.schema-generation.database.action=create
+  ```
+
+- **Create it yourself.** Insert one document into the `hibernate_sequences` collection. `_id` must match the generator's `sequenceName`, `next_value` must match its `initialValue` (default `1`), and `increment` must match its `allocationSize` (`50` here). Both numeric fields must be 64-bit integers (BSON `Int64`), otherwise the application fails to start:
+
+  ```javascript
+  db.hibernate_sequences.insertOne({
+      _id: "customer_SEQ",
+      next_value: Long(1),
+      increment: Long(50)
+  });
+  ```
+
+The UUID approach below needs no counter, so you can skip this step if you use it.
 
 **Approach 2: String ID with UUID generation (alternative for distributed applications)**
 
@@ -631,7 +643,11 @@ package com.example.customerapp.repository;
 import com.example.customerapp.entity.Customer;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.List;
+
 public interface CustomerRepository extends JpaRepository<Customer, String> {
+    // Find customers by city
+    List<Customer> findByCity(String city);
 }
 ```
 
@@ -642,7 +658,9 @@ package com.example.customerapp.controller;
 
 import com.example.customerapp.entity.Customer;
 import com.example.customerapp.repository.CustomerRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -656,9 +674,10 @@ public class CustomerController {
         this.repository = repository;
     }
 
-    // Create a customer
+    // Create a customer (any ID sent by the client is ignored, so POST always inserts a new customer)
     @PostMapping
     public Customer create(@RequestBody Customer customer) {
+        customer.setId(null);
         return repository.save(customer);
     }
 
@@ -672,13 +691,30 @@ public class CustomerController {
     @GetMapping("/{id}")
     public Customer getById(@PathVariable String id) {
         return repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Customer not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Customer not found"));
     }
 
     // Delete customer by ID
     @DeleteMapping("/{id}")
     public void delete(@PathVariable String id) {
         repository.deleteById(id);
+    }
+
+    // Update a customer
+    @PutMapping("/{id}")
+    public Customer update(@PathVariable String id, @RequestBody Customer updated) {
+        Customer customer = repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Customer not found"));
+        customer.setName(updated.getName());
+        customer.setEmail(updated.getEmail());
+        customer.setCity(updated.getCity());
+        return repository.save(customer);
+    }
+
+    // Find customers by city
+    @GetMapping("/city/{city}")
+    public List<Customer> getByCity(@PathVariable String city) {
+        return repository.findByCity(city);
     }
 }
 ```
@@ -693,14 +729,15 @@ After reloading Maven, setting `MONGODB_URI`, and confirming MongoDB Atlas netwo
 mvn spring-boot:run
 ```
 
-Try the same REST endpoints. Then inspect your MongoDB Atlas database and confirm that a customer document has been stored. The actual collection name and document field mapping depend on the extension's naming and mapping rules.
+Try the same REST endpoints, substituting the ID returned by the `POST` response in the ID-based requests. With the `Long` approach this is a number; with the UUID approach it is a UUID string, so `/customers/1` will not match. Then inspect your MongoDB Atlas database and confirm that a customer document has been stored. The actual collection name and document field mapping depend on the extension's naming and mapping rules.
 
 In the example:
 
 - Database: `customerdb`
 - Collection: `customers`
 - Document: one customer record
-- Identifier: `_id` stored as a BSON 64-bit integer (Long)
+- Identifier (approach 1, `Long` with `SEQUENCE`): `_id` stored as a BSON 64-bit integer (`Int64`)
+- Identifier (approach 2, `String` with `UUID`): `_id` stored as a BSON string
 
 ### What's happening behind the scenes?
 
