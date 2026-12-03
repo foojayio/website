@@ -68,7 +68,7 @@ Select the following options in Spring Initializr:
 
 - Project: Maven
 - Language: Java
-- Spring Boot: Choose a compatible stable Spring Boot 3.x version.
+- Spring Boot: Choose a compatible stable version (4.0.0 is shown here).
 - Group: `com.example`
 - Artifact: `customer-app`
 - Name: `customer-app`
@@ -364,7 +364,7 @@ For exact dependency versions and setup, follow MongoDB's current getting-starte
 </dependencies>
 ```
 
-Remove the H2 dependency from this version. Use the Spring Boot and Hibernate versions specified as compatible in the current MongoDB starter documentation; do not assume that every Spring Boot 3.x project can simply add this starter unchanged.
+Remove the H2 dependency from this version. Use the Spring Boot and Hibernate versions specified as compatible in the current MongoDB starter documentation; do not assume that every Spring Boot project can simply add this starter unchanged.
 
 ### Configure the MongoDB connection
 
