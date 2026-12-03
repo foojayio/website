@@ -17,7 +17,7 @@ related_posts:
 
 A test hangs in CI, the job sits there for 30 minutes, and GitHub Actions cancels it. The log says the job exceeded its time limit and nothing about what the test was doing when it got stuck. Running it again locally rarely helps, because a timing problem that shows up on a 2-core runner can be close to impossible to reproduce on a laptop with 16.
 
-What you want in that moment is a thread dump of the test JVM, taken while the test is still hung. I spent some time checking whether GitHub Actions leaves room for that, tried a few ways to get it, and ended up building an action around what I found. I built [ThreadMine](https://threadmine.dev/), the analyzer that action sends dumps to, but none of the collection methods below need it.
+What you want in that moment is a thread dump of the test JVM, taken while the test is still hung. I spent some time checking whether GitHub Actions leaves room for that, tried a few ways to get it, and ended up building an action around what I found. I built [ThreadMine](https://threadmine.dev/en/analyze), the analyzer that action sends dumps to, but none of the collection methods below need it.
 
 ## Is the JVM still running after a timeout?
 

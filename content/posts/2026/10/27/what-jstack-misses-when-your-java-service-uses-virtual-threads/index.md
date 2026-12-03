@@ -2,7 +2,6 @@
 title: "What jstack Misses When Your Java Service Uses Virtual Threads"
 date: "2026-10-27"
 description: "A service with virtual threads can have thousands of requests waiting while jstack shows idle carriers. How to read Thread.dump_to_file instead, JDK 21 to 25."
-canonical: "https://dev.to/maschiojv/what-jstack-misses-when-your-java-service-uses-virtual-threads-23be"
 authors:
   - "felipe-maschio"
 image: "what-jstack-misses-virtual-threads.jpg"
