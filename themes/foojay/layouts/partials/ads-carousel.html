@@ -22,13 +22,13 @@
 {{- with $ads }}
 {{/* Not a band/shell wrapper: this sits INSIDE .content-col next to the post
      grid, where a full-width band would break out of the column. */}}
-<section class="ad-band" data-pagefind-ignore="all" aria-label="Sponsored content">
+<section class="promo-band" data-pagefind-ignore="all" aria-label="Sponsored content">
   {{/* No "Do you want your ad here?" line: the reader it interrupts is here
        for the articles, and /our-sponsors/ -- linked from the footer, the nav
        and the sidebar -- already holds the prospectus and the address. */}}
   {{/* shuffle: the home page is a single URL, so it cannot rotate the leading
-       banner the way ads-widget.html does per post. See ad-track.html. */}}
-  {{ partial "ad-track.html" (dict "ads" . "variant" "wide" "shuffle" true) }}
+       banner the way ads-widget.html does per post. See promo-track.html. */}}
+  {{ partial "promo-track.html" (dict "ads" . "variant" "wide" "shuffle" true) }}
 </section>
-{{ partial "ad-carousel-js.html" . }}
+{{ partial "promo-carousel-js.html" . }}
 {{ end -}}

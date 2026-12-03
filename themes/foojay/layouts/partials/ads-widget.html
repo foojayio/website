@@ -33,9 +33,9 @@
 {{- if gt $start 0 -}}
   {{- $rotated = (after $start .) | append (first $start .) -}}
 {{- end }}
-<section class="widget widget-ad" data-pagefind-ignore="all" aria-label="Sponsored content">
-  {{ partial "ad-track.html" (dict "ads" $rotated "variant" "side") }}
+<section class="widget widget-promo" data-pagefind-ignore="all" aria-label="Sponsored content">
+  {{ partial "promo-track.html" (dict "ads" $rotated "variant" "side") }}
 </section>
-{{ partial "ad-carousel-js.html" . }}
+{{ partial "promo-carousel-js.html" . }}
 {{ end -}}
 {{- end -}}

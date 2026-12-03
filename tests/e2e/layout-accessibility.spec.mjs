@@ -4,7 +4,7 @@ test('sidebar links remain fully visible during sequential keyboard navigation',
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('today/category/ai/');
   // Exercise the static links separately from the rotating banner's controls.
-  const links = page.locator('.sidebar .widget:not(.widget-ad) a[href]');
+  const links = page.locator('.sidebar .widget:not(.widget-promo) a[href]');
   const count = await links.count();
   expect(count).toBeGreaterThan(1);
   await links.first().scrollIntoViewIfNeeded();

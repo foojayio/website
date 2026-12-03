@@ -7,7 +7,7 @@
        reason -- there is no inline call that has to run at parse time.
 
        Only one placement renders per page (the widget stands down on the home
-       page, and the band exists only there), so this appears once. ad-carousel.js
+       page, and the band exists only there), so this appears once. promo-carousel.js
        guards against a double init anyway, because "only one" is a property of
        the current templates rather than of the script. */ -}}
-<script src="{{ "js/ad-carousel.js" | relURL }}" defer></script>
+<script src="{{ "js/promo-carousel.js" | relURL }}" defer></script>

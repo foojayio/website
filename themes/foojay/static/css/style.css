@@ -3942,48 +3942,48 @@ th[aria-sort="descending"] .sort-btn::after { content: "\2193"; opacity: 1; }
 }
 
 /* ---------------------------------------------------------------------------
-   Banner adverts (content/ads/, partials/ad-slide.html).
+   Banner adverts (content/ads/, partials/promo-slide.html).
 
    Two placements, one card: the home page carousel below the most recent post
-   (.ad--wide) and one banner in the sidebar above the sponsor tiers
-   (.ad--side). The ground colour and the text colour come in as --ad-bg and
-   --ad-ink from the template -- --ad-ink is DERIVED from --ad-bg by
+   (.promo--wide) and one banner in the sidebar above the sponsor tiers
+   (.promo--side). The ground colour and the text colour come in as --promo-bg and
+   --promo-ink from the template -- --promo-ink is DERIVED from --promo-bg by
    partials/ad-ink.html, so the pair is always readable and there is no second
    colour stored per banner.
 
-   Everything inside the card is `color: inherit` off --ad-ink rather than a
+   Everything inside the card is `color: inherit` off --promo-ink rather than a
    palette token: the ground is the ADVERTISER'S colour, not one of ours, so
    --ink-soft or --brand-accent-strong on top of it is a contrast pair nothing
    has checked. This is the one block on the site that deliberately opts out of
    the theme's ink ramp, and it is also why it does not change between light and
    dark: an advertiser's banner is the same artwork in both.
    --------------------------------------------------------------------------- */
-.ad {
-  background: var(--ad-bg, var(--surface-sunken));
-  color: var(--ad-ink, var(--ink));
+.promo {
+  background: var(--promo-bg, var(--surface-sunken));
+  color: var(--promo-ink, var(--ink));
   border-radius: var(--radius);
   overflow: hidden;
   display: flex;
   min-width: 0;
 }
-.ad__img { flex: none; display: flex; align-items: center; justify-content: center; }
-.ad__img img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.ad__body { display: flex; flex-direction: column; min-width: 0; }
-.ad__title {
+.promo__img { flex: none; display: flex; align-items: center; justify-content: center; }
+.promo__img img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.promo__body { display: flex; flex-direction: column; min-width: 0; }
+.promo__title {
   font-family: var(--font-display); font-weight: 700; margin: 0;
   color: inherit; text-wrap: balance;
 }
-.ad__desc { margin: 0; color: inherit; opacity: .85; }
-.ad__foot { margin-top: auto; display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .9rem; }
+.promo__desc { margin: 0; color: inherit; opacity: .85; }
+.promo__foot { margin-top: auto; display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .9rem; }
 
 /* The button is the site's accent, not the advertiser's ground: it has to read
    as a button on any colour a sponsor sends, and --brand-accent is the one
    brand fill that does not invert between the schemes (8.57 on the dark
    surface, and --on-accent is correct on it in both). */
-/* EVERY BUTTON RULE IS SCOPED UNDER .ad, AND THAT IS SPECIFICITY, NOT TIDINESS.
+/* EVERY BUTTON RULE IS SCOPED UNDER .promo, AND THAT IS SPECIFICITY, NOT TIDINESS.
 
-   A banner in the sidebar renders inside <ul class="ad-carousel__track"><li>,
-   so `.sidebar li a` (0,1,2) matches the buttons and outranks a lone `.ad__btn`
+   A banner in the sidebar renders inside <ul class="promo-carousel__track"><li>,
+   so `.sidebar li a` (0,1,2) matches the buttons and outranks a lone `.promo__btn`
    (0,1,0). Two visible faults came from that one collision, and both looked like
    separate bugs:
 
@@ -3993,11 +3993,11 @@ th[aria-sort="descending"] .sort-btn::after { content: "\2193"; opacity: 1; }
                       --ink-soft is #c3cfd5, a near-white, on the light blue
                       --brand-accent fill: about 1.5:1, i.e. an invisible label.
 
-   `.ad .ad__btn` is (0,2,0) and wins on class count regardless of source order.
+   `.promo .promo__btn` is (0,2,0) and wins on class count regardless of source order.
    Same trap and same fix as `.featured-side__social` further up, and the same
    one the `.prose` rules carry -- a single class does not beat a class plus two
    type selectors. Scope any new banner rule the same way. */
-.ad .ad__btn {
+.promo .promo__btn {
   display: inline-flex; align-items: center; gap: .4rem;
   background: var(--brand-accent); color: var(--on-accent);
   font-family: var(--font-display); font-weight: 700; font-size: .9rem;
@@ -4006,25 +4006,25 @@ th[aria-sort="descending"] .sort-btn::after { content: "\2193"; opacity: 1; }
      pushed onto a line of its own when the button is squeezed. */
   white-space: nowrap; flex-wrap: nowrap;
 }
-.ad .ad__btn:hover { background: var(--brand-accent-strong); color: var(--on-accent-strong); text-decoration: none; }
+.promo .promo__btn:hover { background: var(--brand-accent-strong); color: var(--on-accent-strong); text-decoration: none; }
 /* The optional second button. Outlined in the banner's OWN ink rather than a
    palette token, for the same reason the copy is: the ground is the
    advertiser's colour, so currentColor is the only border that is guaranteed to
    read on it. Keeping the fill for the primary button is what stops two equal
    buttons competing -- this one is the softer of the two by construction. */
-.ad .ad__btn--ghost {
+.promo .promo__btn--ghost {
   background: none; color: inherit;
   border: 1px solid currentColor;
 }
-.ad .ad__btn--ghost:hover { background: rgba(127, 127, 127, .16); color: inherit; }
-.ad .ad__btn-arrow { flex: none; }
-.ad__label {
+.promo .promo__btn--ghost:hover { background: rgba(127, 127, 127, .16); color: inherit; }
+.promo .promo__btn-arrow { flex: none; }
+.promo__label {
   display: inline-flex; align-items: center; gap: .3rem; margin: 0;
   font-size: .72rem; text-transform: uppercase; letter-spacing: .07em;
   color: inherit; opacity: .75; white-space: nowrap;
 }
-.ad__label svg { flex: none; }
-.ad__label a { color: inherit; text-decoration: underline; }
+.promo__label svg { flex: none; }
+.promo__label a { color: inherit; text-decoration: underline; }
 
 /* --- Home page carousel (partials/ads-carousel.html) --------------------- */
 
@@ -4033,17 +4033,17 @@ th[aria-sort="descending"] .sort-btn::after { content: "\2193"; opacity: 1; }
    cards butted straight up against the banner. The lead card above supplies the
    space on top with its own margin-bottom; this is the same clamp, so the gap
    above and below the banner matches and the column keeps one rhythm. */
-.ad-band { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+.promo-band { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
 
 /* One slide at a time, scroll-snapped. This IS the carousel: with JavaScript
-   off it swipes and trackpad-scrolls, and ad-carousel.js only adds the arrows,
+   off it swipes and trackpad-scrolls, and promo-carousel.js only adds the arrows,
    the dots and the autoplay on top. */
-.ad-carousel { position: relative; }
-/* .ad-carousel .ad-carousel__track, not the bare class: in the sidebar this <ul>
+.promo-carousel { position: relative; }
+/* .promo-carousel .promo-carousel__track, not the bare class: in the sidebar this <ul>
    is matched by `.sidebar ul` (0,1,1), which sets gap: .1rem -- and a lone class
    (0,1,0) loses to it, so the gap survived and left a sliver of the next banner
    beside the snapped one. */
-.ad-carousel .ad-carousel__track {
+.promo-carousel .promo-carousel__track {
   list-style: none; margin: 0; padding: 0;
   display: grid; grid-auto-flow: column; grid-auto-columns: 100%;
   overflow-x: auto; overscroll-behavior-x: contain;
@@ -4064,24 +4064,24 @@ th[aria-sort="descending"] .sort-btn::after { content: "\2193"; opacity: 1; }
   gap: 0;
 }
 @media (prefers-reduced-motion: reduce) {
-  .ad-carousel .ad-carousel__track { transition: none; }
+  .promo-carousel .promo-carousel__track { transition: none; }
 }
-.ad-carousel .ad-carousel__track::-webkit-scrollbar { display: none; }
-.ad-carousel__slide { scroll-snap-align: start; min-width: 0; display: flex; }
-.ad-carousel__slide > .ad { width: 100%; }
+.promo-carousel .promo-carousel__track::-webkit-scrollbar { display: none; }
+.promo-carousel__slide { scroll-snap-align: start; min-width: 0; display: flex; }
+.promo-carousel__slide > .promo { width: 100%; }
 
 /* Extra inline padding leaves the overlaid arrows their own gutter, so a 2rem
    button at the left edge never sits on top of the creative or the CTA. */
-.ad--wide {
+.promo--wide {
   align-items: center; gap: clamp(1rem, 2.5vw, 2rem);
   padding: clamp(1.1rem, 2.2vw, 1.6rem);
   padding-inline: clamp(2.9rem, 3.5vw, 3.4rem);
 }
-.ad--wide .ad__img { width: clamp(76px, 12vw, 132px); height: clamp(76px, 12vw, 132px); }
-.ad--wide .ad__body { gap: .5rem; }
-.ad--wide .ad__title { font-size: clamp(1.05rem, 1.9vw, 1.5rem); line-height: 1.25; }
-.ad--wide .ad__desc { font-size: .93rem; line-height: 1.5; }
-.ad--wide .ad__foot { padding-top: .3rem; }
+.promo--wide .promo__img { width: clamp(76px, 12vw, 132px); height: clamp(76px, 12vw, 132px); }
+.promo--wide .promo__body { gap: .5rem; }
+.promo--wide .promo__title { font-size: clamp(1.05rem, 1.9vw, 1.5rem); line-height: 1.25; }
+.promo--wide .promo__desc { font-size: .93rem; line-height: 1.5; }
+.promo--wide .promo__foot { padding-top: .3rem; }
 
 /* The arrows sit OVER the banner at its left and right edges, not in a row
    below it. Below the card they read as navigation for the whole section rather
@@ -4094,8 +4094,8 @@ th[aria-sort="descending"] .sort-btn::after { content: "\2193"; opacity: 1; }
    float on some banners and vanish into others. The dark glyph plus the light
    ground survives both, and the backdrop-blur keeps the arrow legible over a
    busy creative. */
-.ad-carousel { position: relative; }
-.ad-carousel__arrow {
+.promo-carousel { position: relative; }
+.promo-carousel__arrow {
   position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
   display: inline-flex; align-items: center; justify-content: center;
   width: 2rem; height: 2rem; padding: 0;
@@ -4104,9 +4104,9 @@ th[aria-sort="descending"] .sort-btn::after { content: "\2193"; opacity: 1; }
   -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
   box-shadow: var(--shadow-sm);
 }
-.ad-carousel__arrow:hover { background: #fff; }
-.ad-carousel__arrow--prev { left: .5rem; }
-.ad-carousel__arrow--next { right: .5rem; }
+.promo-carousel__arrow:hover { background: #fff; }
+.promo-carousel__arrow--prev { left: .5rem; }
+.promo-carousel__arrow--next { right: .5rem; }
 
 /* Smaller arrows in the 300px column, and tucked tighter to the edge. */
 /* Smaller arrows in the ~300px column, and the card's side padding is DERIVED
@@ -4116,24 +4116,24 @@ th[aria-sort="descending"] .sort-btn::after { content: "\2193"; opacity: 1; }
    1.85rem in, against 1.9rem of padding, leaving 0.05rem of clearance and copy
    that looked pressed against the buttons. Resize an arrow here and the text
    steps back on its own. */
-.ad-carousel--side {
-  --ad-arrow-size: 1.6rem;
-  --ad-arrow-inset: .25rem;
-  --ad-arrow-gap: .55rem;
+.promo-carousel--side {
+  --promo-arrow-size: 1.6rem;
+  --promo-arrow-inset: .25rem;
+  --promo-arrow-gap: .55rem;
 }
-.ad-carousel--side .ad-carousel__arrow {
-  width: var(--ad-arrow-size, 1.6rem); height: var(--ad-arrow-size, 1.6rem);
+.promo-carousel--side .promo-carousel__arrow {
+  width: var(--promo-arrow-size, 1.6rem); height: var(--promo-arrow-size, 1.6rem);
 }
-.ad-carousel--side .ad-carousel__arrow--prev { left: var(--ad-arrow-inset, .25rem); }
-.ad-carousel--side .ad-carousel__arrow--next { right: var(--ad-arrow-inset, .25rem); }
+.promo-carousel--side .promo-carousel__arrow--prev { left: var(--promo-arrow-inset, .25rem); }
+.promo-carousel--side .promo-carousel__arrow--next { right: var(--promo-arrow-inset, .25rem); }
 
-/* The pause control (WCAG 2.2.2 -- see partials/ad-track.html). Same pill as
+/* The pause control (WCAG 2.2.2 -- see partials/promo-track.html). Same pill as
    the arrows and for the same reason: it overlays the advertiser's colour.
    Bottom-left rather than centred, so it is clearly the whole band's control
    and not a third way to step through the slides. 2rem square in both
    placements, matching the arrows' 2rem, which is also the smallest a target
    should be. */
-.ad-carousel__pause {
+.promo-carousel__pause {
   position: absolute; z-index: 2;
   left: .5rem; bottom: .5rem;
   display: inline-flex; align-items: center; justify-content: center;
@@ -4143,17 +4143,17 @@ th[aria-sort="descending"] .sort-btn::after { content: "\2193"; opacity: 1; }
   -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
   box-shadow: var(--shadow-sm);
 }
-.ad-carousel__pause[hidden] { display: none; }
-.ad-carousel__pause:hover { background: #fff; }
-.ad-carousel--side .ad-carousel__pause {
-  left: var(--ad-arrow-inset, .25rem); bottom: var(--ad-arrow-inset, .25rem);
-  width: var(--ad-arrow-size, 1.6rem); height: var(--ad-arrow-size, 1.6rem);
+.promo-carousel__pause[hidden] { display: none; }
+.promo-carousel__pause:hover { background: #fff; }
+.promo-carousel--side .promo-carousel__pause {
+  left: var(--promo-arrow-inset, .25rem); bottom: var(--promo-arrow-inset, .25rem);
+  width: var(--promo-arrow-size, 1.6rem); height: var(--promo-arrow-size, 1.6rem);
 }
 /* Which glyph shows follows the state the script writes, so there is nothing
    to toggle from JavaScript beyond the one attribute (and the label). */
-.ad-carousel__pause .ad-carousel__icon-play { display: none; }
-.ad-carousel__pause[data-paused="true"] .ad-carousel__icon-play { display: block; }
-.ad-carousel__pause[data-paused="true"] .ad-carousel__icon-pause { display: none; }
+.promo-carousel__pause .promo-carousel__icon-play { display: none; }
+.promo-carousel__pause[data-paused="true"] .promo-carousel__icon-play { display: block; }
+.promo-carousel__pause[data-paused="true"] .promo-carousel__icon-pause { display: none; }
 
 
 /* --- Sidebar slot (partials/ads-widget.html) ----------------------------- */
@@ -4161,24 +4161,24 @@ th[aria-sort="descending"] .sort-btn::after { content: "\2193"; opacity: 1; }
 /* No .widget chrome: the card supplies its own ground and padding, and a
    heading over it would repeat what the "Sponsored Content" label already
    says. */
-/* .sidebar .widget-ad, not .widget-ad: `.sidebar .widget` is (0,2,0) and a lone
+/* .sidebar .widget-promo, not .widget-promo: `.sidebar .widget` is (0,2,0) and a lone
    class is (0,1,0), so the banner was being drawn inside the sunken, bordered,
    1.15rem-padded widget box on top of its own ground -- a frame around a card
    that already is one. Third instance of the same collision in this block; see
-   the note on .ad .ad__btn. */
-.sidebar .widget-ad { padding: 0; background: none; border: 0; }
-.ad--side {
+   the note on .promo .promo__btn. */
+.sidebar .widget-promo { padding: 0; background: none; border: 0; }
+.promo--side {
   flex-direction: column; gap: .6rem; padding: 1rem;
-  /* The custom properties are set on .ad-carousel--side above and inherit down
+  /* The custom properties are set on .promo-carousel--side above and inherit down
      to here, so this stays correct if the arrows are ever resized. */
-  padding-inline: calc(var(--ad-arrow-inset, .25rem)
-                     + var(--ad-arrow-size, 1.6rem)
-                     + var(--ad-arrow-gap, .55rem));
+  padding-inline: calc(var(--promo-arrow-inset, .25rem)
+                     + var(--promo-arrow-size, 1.6rem)
+                     + var(--promo-arrow-gap, .55rem));
 }
-.ad--side .ad__img { width: 100%; height: 140px; align-self: center; }
-.ad--side .ad__img img { max-height: 140px; width: auto; max-width: 100%; }
-.ad--side .ad__title { font-size: 1rem; line-height: 1.3; }
-.ad--side .ad__desc {
+.promo--side .promo__img { width: 100%; height: 140px; align-self: center; }
+.promo--side .promo__img img { max-height: 140px; width: auto; max-width: 100%; }
+.promo--side .promo__title { font-size: 1rem; line-height: 1.3; }
+.promo--side .promo__desc {
   font-size: .85rem; line-height: 1.45;
   /* The sidebar is a narrow column that also carries the TOC and the sponsor
      tiers; a 240-character pitch would push the sponsors off the screen. */
@@ -4189,26 +4189,26 @@ th[aria-sort="descending"] .sort-btn::after { content: "\2193"; opacity: 1; }
    dropped onto a second line on its own, under its own label. Stacking the foot
    makes each button a full-width block with the arrow inline beside its text,
    which is also a bigger tap target than a shrink-wrapped pill. */
-/* margin-top overrides .ad__foot's `margin-top: auto`, which does nothing here
+/* margin-top overrides .promo__foot's `margin-top: auto`, which does nothing here
    anyway: the side card's height follows its content, so there is no free space
    for an auto margin to absorb and the buttons sat tight under the description.
    The wide variant keeps `auto`, where it does push the foot to the bottom of a
    two-column card. */
-.ad--side .ad__foot {
+.promo--side .promo__foot {
   flex-direction: column; align-items: stretch; gap: .45rem;
   margin-top: .55rem;
 }
-.ad--side .ad__btn {
+.promo--side .promo__btn {
   font-size: .82rem; padding: .45rem .8rem;
   justify-content: center;
 }
-.ad--side .ad__label { justify-content: center; margin-top: .1rem; }
+.promo--side .promo__label { justify-content: center; margin-top: .1rem; }
 
 /* On a phone the wide banner stacks: the creative and two columns of text at
    360px leaves the headline four words to a line. */
 @media (max-width: 34rem) {
-  .ad--wide { flex-direction: column; align-items: flex-start; }
-  .ad--wide .ad__img { align-self: center; }
+  .promo--wide { flex-direction: column; align-items: flex-start; }
+  .promo--wide .promo__img { align-self: center; }
 }
 
 /* -------------------------------------------------------------- share ----

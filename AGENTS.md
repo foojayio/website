@@ -247,7 +247,7 @@ site.
     Where an image is inside a link, bind the LINK.
   - **Anything moving for more than five seconds needs a visible pause**
     (2.2.2). A hover/focus pause is not one — a pause a mouse movement undoes
-    is not a pause, hence `stopped` in `ad-carousel.js`.
+    is not a pause, hence `stopped` in `promo-carousel.js`.
   - **A sideways-scrolling box needs `tabindex="0"`**, and a table wide enough
     to need one must be in a box at all, or the whole page scrolls sideways.
 

@@ -11,7 +11,7 @@
 
      THE NUMBERS come from data/views.json, the same source as an article's
      view count, under `ad-view/<slug>` and `ad-click/<slug>` keys posted by
-     static/js/ad-carousel.js.
+     static/js/promo-carousel.js.
 
      A ROW SURVIVES ITS FOLDER: a bundle deleted outright rather than left to
      expire still has counts, which would otherwise vanish from the report
@@ -102,7 +102,7 @@
        1. Six columns of figures read better in the 1240px shell than folded
           into the reading measure meant for prose.
        2. A SIDEBAR HERE WOULD CORRUPT THE NUMBERS. ads-widget.html renders
-          live banners in that column and ad-carousel.js counts an impression
+          live banners in that column and promo-carousel.js counts an impression
           for each one that comes into view, so opening the report to check a
           sponsor's figures would add to them. */}}
 <div class="page-head">
@@ -228,7 +228,7 @@
   </div>
 </div>
 {{/* Loaded here rather than from baseof.html, the same reasoning as /sitemap/'s
-     two scripts and ad-carousel-js.html: this is one page, and the other ~4000
+     two scripts and promo-carousel-js.html: this is one page, and the other ~4000
      have no sortable table to enhance. */}}
 <script src="{{ "js/sortable-table.js" | relURL }}" defer></script>
 {{ end }}

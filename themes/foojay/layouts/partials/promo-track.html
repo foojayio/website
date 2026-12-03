@@ -8,7 +8,7 @@
        the card's proportions differ, and that is CSS.
 
        The track works with NO JavaScript -- a scroll-snap row that swipes on a
-       phone and trackpad-scrolls on a desktop. static/js/ad-carousel.js adds
+       phone and trackpad-scrolls on a desktop. static/js/promo-carousel.js adds
        the arrows and autoplay, and they start `hidden` so nobody is offered a
        button that does nothing.
 
@@ -24,29 +24,29 @@
        partials/views-beacon.html. */ -}}
 {{- $endpoint := site.Params.views.endpoint -}}
 {{- with $ads }}
-<div class="ad-carousel ad-carousel--{{ $variant }}" data-ad-carousel
+<div class="promo-carousel promo-carousel--{{ $variant }}" data-promo-carousel
      role="group" aria-label="Sponsored and community banners"
-     {{- with $endpoint }} data-ad-endpoint="{{ . }}"{{ end }}
-     {{- if $shuffle }} data-ad-shuffle{{ end }}>
+     {{- with $endpoint }} data-promo-endpoint="{{ . }}"{{ end }}
+     {{- if $shuffle }} data-promo-shuffle{{ end }}>
   {{- if gt (len .) 1 }}
   {{- /* Pause precedes slide links so keyboard users can stop rotation first.
          The script reveals it only when autoplay is available. */}}
-  <button class="ad-carousel__pause" data-ad-pause type="button" aria-label="Pause banner rotation" hidden>
-    <svg class="ad-carousel__icon-pause" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+  <button class="promo-carousel__pause" data-promo-pause type="button" aria-label="Pause banner rotation" hidden>
+    <svg class="promo-carousel__icon-pause" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
       <rect x="3.5" y="2.5" width="3.5" height="11" rx="1" fill="currentColor"/>
       <rect x="9" y="2.5" width="3.5" height="11" rx="1" fill="currentColor"/>
     </svg>
-    <svg class="ad-carousel__icon-play" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+    <svg class="promo-carousel__icon-play" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
       <path d="M4 2.8v10.4a.6.6 0 0 0 .92.5l8.2-5.2a.6.6 0 0 0 0-1L4.92 2.3a.6.6 0 0 0-.92.5Z" fill="currentColor"/>
     </svg>
   </button>
   {{- end }}
-  <ul class="ad-carousel__track" data-ad-track>
+  <ul class="promo-carousel__track" data-promo-track>
     {{- range . }}
     {{- /* The banner's folder under content/ads/, which is what the counter
            keys on -- not the title, which an editor rewrites mid-campaign. */}}
-    <li class="ad-carousel__slide" data-ad-key="{{ .File.ContentBaseName }}">
-      {{ partial "ad-slide.html" (dict "page" . "class" (printf "ad--%s" $variant)) }}
+    <li class="promo-carousel__slide" data-promo-key="{{ .File.ContentBaseName }}">
+      {{ partial "promo-slide.html" (dict "page" . "class" (printf "promo--%s" $variant)) }}
     </li>
     {{- end }}
   </ul>
@@ -57,12 +57,12 @@
          whichever banner sorts first would lead every impression.
 
          INLINE AND SYNCHRONOUS, immediately after the track it reorders,
-         rather than in the `defer`red ad-carousel.js: here it runs while the
+         rather than in the `defer`red promo-carousel.js: here it runs while the
          parser is still inside this <div>, so the shuffled order is the first
          thing painted and there is no flash of the unshuffled one.
 
          IT MOVES THE NODES rather than setting flex `order`, because
-         ad-carousel.js reads position from DOM index and scroll offset -- with
+         promo-carousel.js reads position from DOM index and scroll offset -- with
          `order` the two would disagree and the arrows would jump.
 
          With JavaScript off the static order stands, which is a fair
@@ -87,14 +87,14 @@
          read as page navigation for the section and cost vertical space the
          sidebar does not have. Outside the track, not inside it, so they do
          not scroll away with the slides. */}}
-  <button class="ad-carousel__arrow ad-carousel__arrow--prev" data-ad-prev type="button"
+  <button class="promo-carousel__arrow promo-carousel__arrow--prev" data-promo-prev type="button"
           aria-label="Previous banner" hidden>
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path d="M12.667 8H3.333M8 12.667 3.333 8 8 3.333" stroke="currentColor"
             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </button>
-  <button class="ad-carousel__arrow ad-carousel__arrow--next" data-ad-next type="button"
+  <button class="promo-carousel__arrow promo-carousel__arrow--next" data-promo-next type="button"
           aria-label="Next banner" hidden>
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path d="M3.333 8h9.334M8 3.333 12.667 8 8 12.667" stroke="currentColor"

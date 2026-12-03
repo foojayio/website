@@ -1,4 +1,4 @@
-/* Banner carousel (partials/ad-track.html) -- drives both placements, the home
+/* Banner carousel (partials/promo-track.html) -- drives both placements, the home
  * page band and the sidebar column.
  *
  * The track is already a working scroll-snap row in CSS, so this only ADDS
@@ -21,15 +21,15 @@
        appears once -- but that is a property of the templates, not of this file,
        and initialising twice would give the carousel two autoplay timers racing
        each other. */
-    if (root.dataset.adReady) return;
-    root.dataset.adReady = '1';
+    if (root.dataset.promoReady) return;
+    root.dataset.promoReady = '1';
 
-    var track = root.querySelector('[data-ad-track]');
+    var track = root.querySelector('[data-promo-track]');
     if (!track) return;
     var slides = Array.prototype.slice.call(track.children);
-    var prev = root.querySelector('[data-ad-prev]');
-    var next = root.querySelector('[data-ad-next]');
-    var pause = root.querySelector('[data-ad-pause]');
+    var prev = root.querySelector('[data-promo-prev]');
+    var next = root.querySelector('[data-promo-next]');
+    var pause = root.querySelector('[data-promo-pause]');
     if (slides.length < 2 || !prev || !next) return;
 
     var timer = null;
@@ -85,7 +85,7 @@
       stopped = true;
       stop();
       syncPause();
-      var slide = event.target.closest('.ad-carousel__slide');
+      var slide = event.target.closest('.promo-carousel__slide');
       if (slide) go(slides.indexOf(slide), false);
     });
 
@@ -161,7 +161,7 @@
    * on a refresh, which is not the same thing.
    */
   function counted(root) {
-    var endpoint = root.dataset.adEndpoint;
+    var endpoint = root.dataset.promoEndpoint;
     if (!endpoint) return;                     /* unconfigured or local build */
 
     function post(key, event) {
@@ -170,17 +170,17 @@
       else fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true }).catch(function () {});
     }
 
-    var slides = root.querySelectorAll('[data-ad-key]');
+    var slides = root.querySelectorAll('[data-promo-key]');
     for (var i = 0; i < slides.length; i++) {
       (function (slide) {
-        var key = slide.dataset.adKey;
+        var key = slide.dataset.promoKey;
         if (!key) return;
 
         /* The primary CTA only. The optional second button is an INTERNAL link
-           (partials/ad-slide.html), so counting it would mix "went to the
+           (partials/promo-slide.html), so counting it would mix "went to the
            advertiser" with "went to a foojay page" in the one number a sponsor
            reads as click-through. */
-        var cta = slide.querySelector('.ad__btn:not(.ad__btn--ghost)');
+        var cta = slide.querySelector('.promo__btn:not(.promo__btn--ghost)');
         if (cta) {
           cta.addEventListener('click', function () { post(key, 'click'); });
         }
@@ -214,7 +214,7 @@
     }
   }
 
-  var roots = document.querySelectorAll('[data-ad-carousel]');
+  var roots = document.querySelectorAll('[data-promo-carousel]');
   for (var i = 0; i < roots.length; i++) {
     counted(roots[i]);
     init(roots[i]);
