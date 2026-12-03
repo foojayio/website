@@ -62,8 +62,10 @@ import java.util.stream.Stream;
  * of the 20 most recent editions -- about five months, which reaches five
  * roundups. The newsletter has run since April 2022 and the archive holds 197
  * editions, 24 of them roundups, so a feed-only version silently shipped 5 of
- * 24. The archive LISTING (/api/v1/archive, paged 50) gives the title, date,
- * subtitle and URL of every edition for four requests and no body.
+ * 24. The archive LISTING (/api/v1/archive) gives the title, date, subtitle and
+ * URL of an edition with no body, but since Substack's 2026-12 change only the
+ * newest 25 (limit is capped, offset rejected). That is enough for a daily run;
+ * older roundups are carried over from data/jvm-weekly.yaml (see olderThan()).
  *
  * SO A BODY IS FETCHED ONLY WHEN IT IS BOTH NEEDED AND UNKNOWN, and that
  * matters: the per-post endpoint 429s under load (measured -- 25 consecutive
@@ -73,7 +75,7 @@ import java.util.stream.Stream;
  *   - data/jvm-weekly.yaml IS THE CACHE for everything older. An edition
  *     already in that file keeps its stored articles and is never re-fetched,
  *     the same way data/geocode-cache.yaml stops fetch/JavaChampions.java
- *     re-geocoding. A warm run makes FIVE requests and no per-post call at all;
+ *     re-geocoding. A warm run makes a handful of requests and no per-post call at all;
  *     a cold rebuild makes ~17, paced.
  *
  * IDENTIFYING A ROUNDUP, AND WHY THE ANSWER BELONGS UPSTREAM. JVM Weekly is
@@ -162,8 +164,9 @@ public class JvmWeekly {
     static final String SYNC_KEY = "jvm-weekly";
 
     static final String FEED_URL = "https://www.jvm-weekly.com/feed";
+    // Substack caps limit at 25 and rejects offset; the response is {posts, nextCursor}.
     static final String ARCHIVE_API =
-            "https://www.jvm-weekly.com/api/v1/archive?sort=new&limit=50&offset=%d";
+            "https://www.jvm-weekly.com/api/v1/archive?sort=new&limit=25";
     static final String POST_API = "https://www.jvm-weekly.com/api/v1/posts/%s";
 
     /**
@@ -172,7 +175,7 @@ public class JvmWeekly {
      * authoritative answer and the heuristic stops being consulted for them.
      */
     static final String SECTION_API =
-            "https://www.jvm-weekly.com/api/v1/archive?sort=new&limit=50&section_id=194419";
+            "https://www.jvm-weekly.com/api/v1/archive?sort=new&limit=25&section_id=194419";
 
     /** Attributable rather than disguised: who this is, and where to complain. */
     static final String USER_AGENT =
@@ -184,9 +187,6 @@ public class JvmWeekly {
 
     /** Safety valve on a cold rebuild; a normal run fetches no bodies at all. */
     static final int DEFAULT_BODY_LIMIT = 60;
-
-    /** Safety stop on the archive walk; ~200 editions today, 50 to a page. */
-    static final int MAX_ARCHIVE_PAGES = 20;
 
     /**
      * How much of a post's title has to appear in the edition title. Not 1.0:
@@ -321,7 +321,9 @@ public class JvmWeekly {
                 Map<String, Object> edition = new LinkedHashMap<>();
                 edition.put("date", e.date);
                 edition.put("title", e.title);
-                if (e.volume != null) edition.put("volume", e.volume);
+                // Upstream dropped the "vol. N" title suffix, so the stored one is the only copy.
+                Integer volume = e.volume != null ? e.volume : cached.volume();
+                if (volume != null) edition.put("volume", volume);
                 edition.put("url", e.url);
                 if (e.subtitle != null) edition.put("subtitle", e.subtitle);
                 if (cached.main() != null) edition.put("main", cached.main());
@@ -430,6 +432,7 @@ public class JvmWeekly {
         System.out.println("(Near-miss detection covers the " + feedBodies.size()
                 + " editions in the feed window; older ones are judged on their title alone.)");
 
+        kept.addAll(olderThan(editions.get(editions.size() - 1).date));
         String yaml = render(kept);
         if (dryRun) {
             System.out.println();
@@ -452,46 +455,61 @@ public class JvmWeekly {
                    String url, String subtitle) {}
 
     /** What a previous run already worked out, read back from the output file. */
-    record Cached(String main, List<String> articles) {}
+    record Cached(String main, List<String> articles, Integer volume) {}
 
     /**
-     * Every edition, newest first, from the paged archive listing. Four requests
-     * for 197 editions, and no body -- which is the point: the title is all
-     * step 1 needs.
+     * The newest 25 editions, newest first -- about six months, and the sync
+     * runs daily, so a monthly roundup is always in the window. Older ones are
+     * carried over from the committed file by mergeOlder(), not re-read.
      */
     static List<Edition> archive() throws Exception {
         List<Edition> out = new ArrayList<>();
         Set<String> seen = new HashSet<>();
-        // ADVANCE BY WHAT THE PAGE ACTUALLY RETURNED, never by the requested
-        // limit, and do not stop on a short page. Substack answers offset=0
-        // with 23 rows for a limit of 50 and then 50 rows for every later
-        // offset -- so stepping by 50 requests 0, 50, 100 and never asks for
-        // rows 23-49 at all. That silently swallowed 27 consecutive editions,
-        // which looked exactly like a seven-month pause in the newsletter and
-        // was reported as one. It is not: offset=23 returns them.
-        int offset = 0;
-        for (int page = 0; page < MAX_ARCHIVE_PAGES; page++) {
-            JsonNode rows = JSON.readTree(get(String.format(ARCHIVE_API, offset)));
-            if (!rows.isArray() || rows.isEmpty()) break;
-            offset += rows.size();
-            for (JsonNode row : rows) {
-                String slug = row.path("slug").asText(null);
-                String posted = row.path("post_date").asText(null);
-                String rawTitle = row.path("title").asText(null);
-                if (slug == null || posted == null || rawTitle == null || !seen.add(slug)) continue;
+        for (JsonNode row : posts(JSON.readTree(get(ARCHIVE_API)))) {
+            String slug = row.path("slug").asText(null);
+            String posted = row.path("post_date").asText(null);
+            String rawTitle = row.path("title").asText(null);
+            if (slug == null || posted == null || rawTitle == null || !seen.add(slug)) continue;
 
-                Integer volume = null;
-                String title = rawTitle;
-                Matcher m = VOLUME_SUFFIX.matcher(rawTitle);
-                if (m.find()) {
-                    volume = Integer.valueOf(m.group(1));
-                    title = rawTitle.substring(0, m.start()).trim();
-                }
-                String url = row.path("canonical_url").asText(null);
-                if (url == null || url.isBlank()) url = "https://www.jvm-weekly.com/p/" + slug;
-                out.add(new Edition(slug, posted.substring(0, 10), title, volume, url,
-                        str(row.path("description").asText(null))));
+            Integer volume = null;
+            String title = rawTitle;
+            Matcher m = VOLUME_SUFFIX.matcher(rawTitle);
+            if (m.find()) {
+                volume = Integer.valueOf(m.group(1));
+                title = rawTitle.substring(0, m.start()).trim();
             }
+            String url = row.path("canonical_url").asText(null);
+            if (url == null || url.isBlank()) url = "https://www.jvm-weekly.com/p/" + slug;
+            out.add(new Edition(slug, posted.substring(0, 10), title, volume, url,
+                    str(row.path("description").asText(null))));
+        }
+        return out;
+    }
+
+    /** The rows of an archive response: {posts: [...]} now, a bare array before. */
+    static JsonNode posts(JsonNode root) {
+        return root.isArray() ? root : root.path("posts");
+    }
+
+    /**
+     * The committed entries older than this run's window, which the 25-row
+     * archive can no longer see. Entries inside the window are rebuilt, so one
+     * that stopped being a roundup is not resurrected.
+     */
+    @SuppressWarnings("unchecked")
+    static List<Map<String, Object>> olderThan(String oldestDate) {
+        List<Map<String, Object>> out = new ArrayList<>();
+        try {
+            if (!Files.exists(OUTPUT_FILE)) return out;
+            if (new Yaml().load(Files.readString(OUTPUT_FILE)) instanceof List<?> rows) {
+                for (Object row : rows) {
+                    if (row instanceof Map<?, ?> m && String.valueOf(m.get("date")).compareTo(oldestDate) < 0) {
+                        out.add(new LinkedHashMap<>((Map<String, Object>) m));
+                    }
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("  (could not read " + OUTPUT_FILE + " for older editions: " + e.getMessage() + ")");
         }
         return out;
     }
@@ -544,7 +562,8 @@ public class JvmWeekly {
                 // The lead is stored separately from `articles`, so put it back
                 // at the front: the rest of this script works on one list.
                 if (main != null) articles.add(0, main);
-                out.put(slug, new Cached(main, articles));
+                Integer volume = m.get("volume") instanceof Number n ? n.intValue() : null;
+                out.put(slug, new Cached(main, articles, volume));
             }
         } catch (Exception e) {
             System.out.println("  (could not read " + OUTPUT_FILE + " as a cache: " + e.getMessage() + ")");
@@ -560,9 +579,8 @@ public class JvmWeekly {
      */
     static Set<String> sectionEditions() {
         try {
-            JsonNode rows = JSON.readTree(get(SECTION_API));
             Set<String> slugs = new LinkedHashSet<>();
-            for (JsonNode row : rows) {
+            for (JsonNode row : posts(JSON.readTree(get(SECTION_API)))) {
                 String slug = row.path("slug").asText(null);
                 if (slug != null && !slug.isBlank()) slugs.add(slug);
             }

@@ -14,6 +14,17 @@
 # An entry with no `main` is a flat "Best of Foojay.io" roundup, which has
 # no lead article. Newest edition first.
 
+- date: '2026-11-05'
+  title: 'Optimizing Nanosecond Operations: When the CPU Cache Matters with Andrey Minogin'
+  url: https://www.jvm-weekly.com/p/optimizing-nanosecond-operations
+  subtitle: First edition of the month, so this is the Foojay roundup. The centrepiece is about a profiler that was right about the cost and wrong about the savings.
+  main: optimizing-nanosecond-operations-when-the-cpu-cache-matters
+  articles:
+  - foojay-podcast-103
+  - upgrading-java-21-to-25-what-actually-breaks
+  - what-jstack-misses-when-your-java-service-uses-virtual-threads
+  - maven-build-cache-in-practice
+  - jvm-on-unikernel-nanos-gc-trade-offs-and-heap-uncommit
 - date: '2026-10-08'
   title: The New Foojay, and Who to See at JDD 2026
   volume: 195
