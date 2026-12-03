@@ -41,6 +41,16 @@ jobs:
         # commit can break this workflow with no change on our side.
         uses: jbangdev/setup-jbang@v0.1.1
 
+      # Keyed on the scripts, whose //DEPS lines name every dependency.
+      - name: Cache JBang dependencies
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.jbang/cache
+          key: jbang-${{ runner.os }}-${{ hashFiles('scripts/**/*.java') }}
+          restore-keys: jbang-${{ runner.os }}-
+
       # NO DATA REFRESH HERE, AND THAT IS THE POINT. This job used to run
       # fetch/Jugs.java, fetch/JavaChampions.java and fetch/ViewCounts.java and
       # commit the result, so every single push to main produced a second

@@ -73,6 +73,16 @@ jobs:
         # commit can break this workflow with no change on our side.
         uses: jbangdev/setup-jbang@v0.1.1
 
+      # Keyed on the scripts, whose //DEPS lines name every dependency.
+      - name: Cache JBang dependencies
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.jbang/cache
+          key: jbang-${{ runner.os }}-${{ hashFiles('scripts/**/*.java') }}
+          restore-keys: jbang-${{ runner.os }}-
+
       - name: Validate post/author/page frontmatter
         # The PR merge commit's first parent is the base actually checked out;
         # the event's base SHA can lag behind it and include unrelated drafts.
