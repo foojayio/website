@@ -9,4 +9,5 @@ linkedin: "https://www.linkedin.com/in/lprimak/"
 github: "https://github.com/lprimak"
 twitter: "https://twitter.com/lprimak"
 website: "https://hope.nyc.ny.us"
+youtube: "https://www.youtube.com/@lprimak"
 ---
