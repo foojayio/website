@@ -32,7 +32,7 @@ Each version of HTTP addresses a limitation of its predecessor. This section the
 
 ### HTTP/1.1 and the cost of connections
 
-HTTP/1.1 transmits one request at a time on a TCP connection and waits for the complete response before sending the next request on the same connection. Browsers compensate for this sequential behavior by opening several connections to the same origin, typically six. Each connection, however, requires its own TCP handshake and its own TLS handshake, and each connection discovers the available bandwidth independently through the slow start mechanism of TCP congestion control.
+HTTP/1.1 allows a client to send several requests on a TCP connection before receiving their responses, a technique named pipelining. The responses must still arrive in the order of the requests, so browsers disable pipelining. They send one request at a time on each connection and wait for the complete response before sending the next request. Browsers compensate for this sequential behavior by opening several connections to the same origin, typically six. Each connection, however, requires its own TCP handshake and its own TLS handshake, and each connection discovers the available bandwidth independently through the slow start mechanism of TCP congestion control.
 
 ### HTTP/2 and multiplexing
 
@@ -46,7 +46,7 @@ TCP offers an ordered byte stream. When a segment is lost, the receiving TCP sta
 
 ### HTTP/3 and QUIC
 
-QUIC moves stream multiplexing into the transport itself. Each HTTP/3 request travels on its own QUIC stream, and QUIC delivers the data of each stream as soon as that stream is complete, independently of losses that affect other streams. QUIC integrates TLS 1.3 into its own handshake, so that a single exchange establishes both the transport state and the encryption keys. QUIC is implemented in user space on top of UDP, which allows it to evolve without changes to operating system kernels, at the cost of a higher processing load than the kernel implementation of TCP.
+QUIC moves stream multiplexing into the transport itself. Each HTTP/3 request travels on its own QUIC stream, and QUIC delivers the bytes of each stream in order as soon as they arrive. A loss on one stream delays only that stream. QUIC integrates TLS 1.3 into its own handshake, so that a single exchange establishes both the transport state and the encryption keys. QUIC is implemented in user space on top of UDP, which allows it to evolve without changes to operating system kernels, at the cost of a higher processing load than the kernel implementation of TCP.
 
 ![Protocol stacks of HTTP/1.1, HTTP/2 and HTTP/3](01-protocol-stacks.png)
 
@@ -54,7 +54,7 @@ QUIC provides several further mechanisms which we're referencing later. Connecti
 
 ## Discovering HTTP/3: the Alt-Svc mechanism
 
-A client that receives a URL beginning with `https://` has no prior knowledge that the server supports HTTP/3. The client therefore starts with TCP, and the server advertises HTTP/3 through an alternative service, defined in RFC 7838. The advertisement takes the form of a response header field:
+A client that receives a URL beginning with `https://` may learn that the server supports HTTP/3 before its first connection, from a DNS record of type HTTPS, defined in RFC 9460. The deployments of this project publish no such record. Their clients therefore start with TCP, and the server advertises HTTP/3 through an alternative service, defined in RFC 7838. The advertisement takes the form of a response header field:
 
 ```
 Alt-Svc: h3=":8443"; ma=3600
@@ -955,7 +955,7 @@ The `quarkus-http3` extension fulfils its essential promise. With a dependency a
 
 Each workaround remains small and is covered by a test that detects when it becomes unnecessary.
 
-The measurements show that the advantage of HTTP/3 depends on its configuration. With the default address validation mode `BASIC`, the Retry packet consumes the round trip that QUIC saves, and a new HTTP/3 connection delivers its first response byte after three round trips, exactly as HTTP/2 over TCP and TLS 1.3 does. With the mode `NONE`, the first response byte arrives after two round trips, 50 milliseconds earlier on the emulated wide area network, and a page of 64 tiles loads 46 milliseconds faster. This mode removes the verification of the client address. The choice between the two modes therefore weighs one round trip per new connection against the protection of the server from connection attempts with forged addresses, and it belongs to the operators of each deployment. Session resumption and 0-RTT, the third mechanism that QUIC offers to save round trips, remain unused, since Vert.x never enables early data, whatever the configuration.
+The measurements show that the advantage of HTTP/3 depends on its configuration. With the default address validation mode `BASIC`, the Retry packet consumes the round trip that QUIC saves, and a new HTTP/3 connection delivers its first response byte after three round trips, exactly as HTTP/2 over TCP and TLS 1.3 does. With the mode `NONE`, the first response byte arrives after two round trips, 50 milliseconds earlier on the emulated wide area network, and a page of 64 tiles loads 46 milliseconds faster. This mode removes the verification of the client address. The mode `BASIC` performs this verification with tokens that an attacker can reproduce, since they contain only the client address and the connection identifier. The mode `CRYPTO` protects the tokens with a key, at the same cost of one round trip. The choice therefore weighs one round trip per new connection against the protection of the server from connection attempts with forged addresses, and it belongs to the operators of each deployment. Early data, or 0-RTT, the third mechanism that QUIC offers to save round trips, remains unused, since Vert.x never enables it, whatever the configuration.
 
 Header compression shows the same distance between the protocol and its implementation. QPACK provides a dynamic table equivalent to that of HPACK, but Vert.x disables it, and HTTP/3 saves 39 percent of the header bytes of the repetitive `meta` operation, where HTTP/2 saves 98 percent. Applications that send large and repetitive header fields, such as cookies or authorization tokens, therefore transmit more header bytes over HTTP/3 than over HTTP/2 with Quarkus 4.0.1.
 
