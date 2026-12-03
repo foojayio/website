@@ -17,9 +17,9 @@
 # One line under the name.
 tagline: "Java developers in Almaty, since 2019"
 
-# Shows the "Community partner" badge. Leave out for a JUG that only wants a richer page.
-partner: true
-partnerSince: "2026-12-01"
+# Shows the "Community partner" badge. To be added by Foojay maintainers only.
+partner: false
+partnerSince: ""
 
 # The logo's file name, in the same folder as this file.
 logo: "logo.png"

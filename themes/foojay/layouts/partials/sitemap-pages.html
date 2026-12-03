@@ -1,0 +1,15 @@
+{{- /* One level of the /sitemap/ page tree: the pages directly in `dir`, then each
+       one's own folder, indented. Top level (dir "") is A-Z by title; a folder's
+       children go by weight, so a tutorial reads in its own order. */ -}}
+{{- $depth := .depth -}}
+{{- $dir := .dir -}}
+{{- $level := slice -}}
+{{- range .pages -}}
+  {{- $d := .File.Dir -}}
+  {{- if cond (eq $dir "") (in (slice "" "/" "pages/") $d) (eq $d $dir) }}{{ $level = $level | append . }}{{ end -}}
+{{- end -}}
+{{- $level = cond (eq $depth 0) (sort $level "Title") (sort $level "Weight") -}}
+{{- range $level }}
+<li class="sitemap__item sitemap__item--d{{ $depth }}"><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+{{- partial "sitemap-pages.html" (dict "pages" $.pages "dir" (printf "%s%s/" .File.Dir .File.ContentBaseName) "depth" (add $depth 1)) -}}
+{{- end -}}
