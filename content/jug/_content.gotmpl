@@ -1,0 +1,10 @@
+{{- /* One profile page per data/jugs.yaml entry, so a new JUG upstream gets a page with no file here. */ -}}
+{{- range hugo.Data.jugs -}}
+  {{- $slug := partial "jug-slug.html" .slug -}}
+  {{- $.AddPage (dict
+        "path" $slug
+        "title" .name
+        "type" "jug"
+        "url" (printf "/jugs/%s/" $slug)
+        "params" (dict "jug" .slug)) -}}
+{{- end -}}

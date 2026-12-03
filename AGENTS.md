@@ -666,6 +666,14 @@ JS-level notes for the sections below.
   flag**: that is two files to edit per rotation and two to remember to unset,
   which is how an author silently stays featured for ever.
 
+- **Every JUG has a page at `/jugs/<slug>/`, derived; a partner adds a bundle.**
+  `content/jug/_content.gotmpl` is a content adapter that makes one page per
+  `data/jugs.yaml` entry (slug lowercased, `_` as `-`, via `jug-slug.html`).
+  Optional extras live in `content/jug-profiles/<slug>/index.md` with the logo
+  beside it (`template/jug.md`, `Frontmatter.checkJugProfiles`); that section is
+  `render: never`, like ads, and the layout looks it up by slug. A page with no
+  profile is `data-pagefind-ignore`, so 300 thin pages stay out of search.
+
 - **The glossary's folder is `content/pedia/` but its URL is `/java-terms-explained/`**,
   and `/pedia/…` survives as an alias on every entry. Templates reach it through
   `site.GetPage "/pedia"`, never a literal path.

@@ -1,0 +1,103 @@
+{{ define "main" }}
+{{/* One JUG. The data is data/jugs.yaml; a hand-written content/jug-profiles/<slug>.md adds to it. */}}
+{{ $jug := dict }}
+{{ range hugo.Data.jugs }}{{ if eq .slug $.Params.jug }}{{ $jug = . }}{{ end }}{{ end }}
+{{ $profile := partial "jug-profile.html" $jug.slug }}
+{{ $partner := and $profile $profile.Params.partner }}
+{{ $list := site.GetPage "/pages/java-user-groups-jugs" }}
+
+<div class="layout-with-sidebar">
+  <div class="content-col">
+  <article class="board-single jug-single"{{ if not $profile }} data-pagefind-ignore{{ end }}>
+    <p class="board-back"><a href="{{ with $list }}{{ .RelPermalink }}{{ else }}/jugs/{{ end }}">&larr; Java User Groups</a></p>
+
+    <div class="board-profile">
+      <div class="board-profile__head">
+        {{ with $profile }}{{ if .Params.logo }}
+        {{ partial "board-logo.html" (dict "page" . "class" "board-logo--large") }}
+        {{ end }}{{ end }}
+        <div class="board-profile__intro">
+          <span class="board-badge">{{ if $partner }}Community partner{{ else }}Java User Group{{ end }}</span>
+          <h1>{{ .Title }}</h1>
+          <p class="jug-meta">
+            {{ with $jug.country }}{{ . }}{{ end }}
+            {{ with $jug.founded_date }}{{ if ge (len .) 4 }} &middot; Founded {{ slicestr . 0 4 }}{{ end }}{{ end }}
+          </p>
+          {{ with $profile }}{{ with .Params.tagline }}<p class="jug-tagline">{{ . }}</p>{{ end }}{{ end }}
+        </div>
+      </div>
+
+      {{ $links := slice }}
+      {{ with $jug.website }}{{ $links = $links | append (dict "url" . "label" "Website") }}{{ end }}
+      {{ with $jug.meetup_url }}{{ $links = $links | append (dict "url" . "label" "Meetup") }}{{ end }}
+      {{ with $jug.twitter }}{{ $links = $links | append (dict "url" (printf "https://twitter.com/%s" (strings.TrimPrefix "@" .)) "label" "Twitter") }}{{ end }}
+      {{ with $jug.mastodon }}{{ $m := . }}{{ if not (hasPrefix $m "http") }}{{ $p := split (strings.TrimPrefix "@" $m) "@" }}{{ $m = printf "https://%s/@%s" (index $p 1) (index $p 0) }}{{ end }}{{ $links = $links | append (dict "url" $m "label" "Mastodon") }}{{ end }}
+      {{ with $jug.calendar }}{{ $links = $links | append (dict "url" . "label" "Calendar") }}{{ end }}
+      {{ with $jug.email }}{{ $links = $links | append (dict "url" (printf "mailto:%s" .) "label" "Email") }}{{ end }}
+      {{ with $profile }}{{ range .Params.links }}{{ $links = $links | append . }}{{ end }}{{ end }}
+      {{ with $links }}
+      <div class="board-profile__links">
+        {{ range . }}<a href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>{{ .label }}</a>{{ end }}
+      </div>
+      {{ end }}
+    </div>
+
+    {{ with $profile }}{{ with .Content }}
+    <section class="board-section prose">
+      <h2>About {{ $.Title }}</h2>
+      {{ . }}
+    </section>
+    {{ end }}{{ end }}
+
+    {{ $events := where (partialCached "calendar-events.html" .).events "jug" $jug.slug }}
+    {{ with $events }}
+    <section class="board-section">
+      <h2>Upcoming meetups</h2>
+      <ul class="event-strip">
+        {{ range first 6 . }}{{ partial "event-card.html" . }}{{ end }}
+      </ul>
+      <p><a href="/calendar/">See the full calendar</a></p>
+    </section>
+    <script src="{{ "js/event-strip.js" | relURL }}" defer></script>
+    {{ end }}
+
+    {{ if and $jug.latitude $jug.longitude }}
+    {{ partial "cluster-map.html" . }}
+    <div id="jug-map" class="cluster-map cluster-map--small"></div>
+    <script>
+      foojayClusterMap({
+        el: 'jug-map',
+        points: {{ slice (dict "name" $jug.name "lat" $jug.latitude "lng" $jug.longitude "place" (printf "%v" ($jug.country | default "")) "url" "") | jsonify | safeJS }},
+        singular: 'Java User Group',
+        plural: 'Java User Groups',
+        zoom: 11
+      });
+    </script>
+    {{ end }}
+
+    {{ with $profile }}{{ with .Params.organizers }}
+    <section class="board-section">
+      <h2>Organizers</h2>
+      <div class="featured-author-grid">
+        {{ range . }}{{ with partial "author-page.html" . }}{{ partial "author-card.html" . }}{{ end }}{{ end }}
+      </div>
+    </section>
+    {{ end }}{{ end }}
+
+    {{ $src := site.Params.source }}
+    <p class="jug-edit">
+      The basic details come from the <a href="https://github.com/World-Wide-JUGs/GlobalWWJugs" target="_blank" rel="noopener">World Wide JUGs directory</a>:
+      <a href="{{ $jug.source_url }}" target="_blank" rel="noopener">fix this entry upstream</a>.
+      {{ if $profile }}
+      The extras on this page (logo, about, organizers,...) are
+      {{ with partial "source-url.html" $profile }}<a href="{{ . }}" target="_blank" rel="noopener">kept in this file</a>{{ else }}kept in a profile file{{ end }}.
+      {{ else }}
+      A JUG that wants more here, like a logo, an about text or its organizers, can add a profile file: start from
+      <a href="{{ $src.repo }}/blob/{{ $src.branch | default "main" }}/template/jug.md" target="_blank" rel="noopener">template/jug.md</a>.
+      {{ end }}
+    </p>
+  </article>
+  </div>
+  {{ partial "sidebar.html" . }}
+</div>
+{{ end }}

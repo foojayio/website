@@ -2269,7 +2269,7 @@ a.pagination__btn:hover { border-color: var(--ink); text-decoration: none; }
 @media (max-width: 560px) {
   .author-profile { grid-template-columns: minmax(0, 1fr); }
   .author-avatar { grid-row: auto; }
-  .author-heading, .author-profile .author-bio, .author-profile .author-description, .author-profile .author-social { grid-column: 1; }
+  .author-heading, .author-profile .author-bio, .author-profile .author-description, .author-profile .author-social, .author-meta-block { grid-column: 1; }
   .post-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -2352,7 +2352,8 @@ a.pagination__btn:hover { border-color: var(--ink); text-decoration: none; }
 .page-head__views {
   display: flex; align-items: center; flex-wrap: wrap; gap: .8rem;
 }
-.author-profile .author-meta { grid-column: 2; margin: 0 0 .8rem; font-size: .9rem; }
+.author-profile .author-meta { margin: 0; font-size: .9rem; }
+.author-meta-block { grid-column: 2; display: grid; gap: .15rem; }
 .pedia-card .views { display: block; margin-top: .55rem; font-size: .82rem; }
 .featured-author__count .views::before {
   content: "·"; margin-right: .45rem; color: var(--border-strong);
@@ -2672,8 +2673,8 @@ a.pagination__btn:hover { border-color: var(--ink); text-decoration: none; }
 /* /jugs/ page: data/jugs.yaml source note + table (themes/foojay/layouts/jugs/single.html) */
 .jugs-source-note { font-size: .92rem; color: var(--ink-muted); }
 .jugs-table__links { font-size: .9rem; white-space: nowrap; }
-.jugs-table__edit { text-decoration: none; opacity: .55; }
-.jugs-table__edit:hover { opacity: 1; }
+.jugs-table__actions { white-space: nowrap; text-align: right; }
+.jugs-table__actions .btn + .btn { margin-left: .4rem; }
 
 /* /java-conferences/ page: data/java-conferences.yaml
    (themes/foojay/layouts/conferences/single.html) */
@@ -4633,6 +4634,8 @@ th[aria-sort="descending"] .sort-btn::after { content: "\2193"; opacity: 1; }
 .tv-filter__count { flex: 0 0 auto; color: var(--ink-muted); font-size: .8rem; font-weight: 500; }
 .tv-filter[aria-pressed="true"] { background: var(--brand-accent); color: var(--on-accent); }
 .tv-filter[aria-pressed="true"] .tv-filter__count { color: inherit; }
+.tv-filter__all { color: var(--ink); }
+.tv-filter[aria-pressed="true"] .tv-filter__all { background: rgb(255 255 255 / .85); color: #0b1220; }
 .tv-channels__list [hidden], .tv-grid [hidden] { display: none; }
 .tv-channels__empty { color: var(--ink-muted); margin: .5rem .6rem; }
 
@@ -4722,3 +4725,11 @@ th[aria-sort="descending"] .sort-btn::after { content: "\2193"; opacity: 1; }
 /* The artwork is black on transparent, so it needs a light ground in dark mode. */
 :root[data-theme="dark"] .author-badge img { background: #fff; border-radius: 6px; padding: .15rem .4rem; }
 .tv-results__author { margin-right: auto; font-size: .9rem; font-weight: 600; }
+
+/* JUG profile pages: layout borrows the .board-* classes. */
+.jug-meta { margin: .25rem 0 0; color: var(--ink-muted); }
+.jug-tagline { margin: .5rem 0 0; font-size: 1.05rem; }
+.jug-people, .jug-events { padding-left: 1.2rem; }
+.jug-events time { font-weight: 600; margin-right: .5rem; }
+.cluster-map--small { height: 260px; }
+.jug-edit { margin-top: 2rem; font-size: .9rem; color: var(--ink-muted); }

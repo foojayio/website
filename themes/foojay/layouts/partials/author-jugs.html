@@ -1,0 +1,14 @@
+{{- /* JUGs whose profile lists this author (a page) as organizer. */ -}}
+{{- $slug := .File.ContentBaseName -}}
+{{- $out := slice -}}
+{{- range (site.GetPage "/jug-profiles").Pages -}}
+  {{- if in .Params.organizers $slug -}}
+    {{- $base := .File.ContentBaseName -}}
+    {{- range hugo.Data.jugs -}}
+      {{- if eq (partial "jug-slug.html" .slug) $base -}}
+        {{- $out = $out | append (dict "name" .name "url" (printf "/jugs/%s/" $base | relURL)) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

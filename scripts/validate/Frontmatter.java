@@ -97,6 +97,7 @@ public class Frontmatter {
         problems.addAll(checkFeaturedAuthors(Path.of("data/featured-authors.yaml"), authorSlugs));
         problems.addAll(checkEvents(Path.of("data/events")));
         problems.addAll(checkAds(Path.of("content/ads")));
+        problems.addAll(checkJugProfiles(Path.of("content/jug-profiles"), Path.of("data/jugs.yaml"), authorSlugs));
         problems.addAll(checkImageWeight(Path.of("content"), touched));
         problems.addAll(checkHeroImageStill(Path.of("content")));
         problems.addAll(checkHeroWeight(Path.of("content/posts")));
@@ -1153,6 +1154,9 @@ public class Frontmatter {
     static final Set<String> EVENT_KEYS = Set.of(
             "name", "type", "url", "start", "end", "venue", "city", "country", "online");
 
+    static final Set<String> JUG_PROFILE_KEYS = Set.of(
+            "tagline", "partner", "partnerSince", "logo", "logoBackground", "organizers", "links");
+
     static final Set<String> AD_KEYS = Set.of(
             "title", "description", "link", "cta", "image", "background", "sponsored",
             "secondaryCta", "secondaryLink", "publishDate", "expiryDate", "sponsor");
@@ -1337,6 +1341,58 @@ public class Frontmatter {
             if (from != null && till != null && !till.isAfter(from)) {
                 problems.add(index + ": expiryDate (" + till + ") is not after publishDate ("
                         + from + ") -- the banner would never run");
+            }
+        }
+        return problems;
+    }
+
+    /** A profile folder must name a real JUG (slug rule mirrors partials/jug-slug.html). */
+    static List<String> checkJugProfiles(Path dir, Path jugsFile, Set<String> authorSlugs) throws IOException {
+        List<String> problems = new ArrayList<>();
+        if (!Files.isDirectory(dir) || !Files.isRegularFile(jugsFile)) return problems;
+
+        Set<String> jugSlugs = new TreeSet<>();
+        for (String line : Files.readAllLines(jugsFile)) {
+            if (line.startsWith("- slug: ")) {
+                jugSlugs.add(line.substring(8).trim().toLowerCase().replace('_', '-'));
+            }
+        }
+
+        List<Path> dirs;
+        try (Stream<Path> s = Files.list(dir)) {
+            dirs = s.filter(Files::isDirectory).sorted().toList();
+        }
+        for (Path d : dirs) {
+            String slug = d.getFileName().toString();
+            Path index = d.resolve("index.md");
+            if (!Files.isRegularFile(index)) {
+                problems.add(d + ": no index.md (content/jug-profiles/<slug>/index.md -- start from template/jug.md)");
+                continue;
+            }
+            if (!jugSlugs.contains(slug)) {
+                problems.add(d + ": '" + slug + "' matches no JUG in data/jugs.yaml -- use its slug lowercased,"
+                        + " with '_' as '-' (e.g. almatyjug)");
+            }
+            Map<String, Object> fm = readFrontmatter(index);
+            if (fm == null) {
+                problems.add(index + ": no frontmatter block found (start from template/jug.md)");
+                continue;
+            }
+            for (String key : fm.keySet()) {
+                if (!JUG_PROFILE_KEYS.contains(key)) {
+                    problems.add(index + ": unknown field '" + key + "' -- nothing reads it."
+                            + " Known fields: " + new TreeSet<>(JUG_PROFILE_KEYS));
+                }
+            }
+            if (fm.get("logo") instanceof String logo && !logo.isBlank() && !Files.isRegularFile(d.resolve(logo))) {
+                problems.add(index + ": logo '" + logo + "' is not a file in " + d);
+            }
+            if (fm.get("organizers") instanceof List<?> orgs) {
+                for (Object o : orgs) {
+                    if (!authorSlugs.contains(String.valueOf(o))) {
+                        problems.add(index + ": organizer '" + o + "' has no author folder in content/authors/");
+                    }
+                }
             }
         }
         return problems;

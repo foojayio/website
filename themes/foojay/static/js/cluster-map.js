@@ -233,5 +233,9 @@
     });
 
     map.addLayer(markers);
+    /* A single-place map (a JUG's own page) opens at street level, not on the world. */
+    if (options.zoom && order.length === 1) {
+      map.setView([places[order[0]].lat, places[order[0]].lng], options.zoom);
+    }
   };
 })();

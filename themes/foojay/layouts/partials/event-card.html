@@ -1,0 +1,20 @@
+{{- /* One <li> of the event strip (an event dict from calendar-events.html). */ -}}
+<li class="event-strip__item{{ if ne .kind "meetup" }} event-strip__item--event{{ end }}" style="--cal-dot: hsl({{ .hue }} 62% 46%)">
+  <span class="event-strip__date">{{ .dateShort }}</span>
+  {{ if .url }}
+    <a class="event-strip__title" href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>
+  {{ else }}
+    <span class="event-strip__title">{{ .title }}</span>
+  {{ end }}
+  <p class="event-strip__meta">
+    {{/* A meetup's "group" is a JUG's name and reads as one; a
+         hand-added event's is its type ("Conference", "Workshop"),
+         which is a label -- same distinction the agenda makes. */}}
+    <span class="event-strip__group{{ if ne .kind "meetup" }} event-strip__group--type{{ end }}">{{ .group }}</span>
+    {{ $where := or .place .country }}
+    {{ with $where }}<span class="event-strip__where">{{ . }}</span>{{ end }}
+    {{/* Only a timed event says when: a conference's day range is
+         already the badge above. */}}
+    {{ if eq .kind "meetup" }}<span class="event-strip__time">{{ .time }}</span>{{ end }}
+  </p>
+</li>

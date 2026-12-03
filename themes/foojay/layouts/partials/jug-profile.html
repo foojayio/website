@@ -1,0 +1,2 @@
+{{- /* The hand-written overlay for a JUG slug, or "" when it has none. */ -}}
+{{- return (or (site.GetPage (printf "/jug-profiles/%s" (partial "jug-slug.html" .))) "") -}}

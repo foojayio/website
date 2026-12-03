@@ -17,7 +17,13 @@
       {{/* Author pages start from zero -- there was no per-author count
            upstream to import -- so this renders nothing until the counter has
            seen some traffic. */}}
-      {{ with partial "views.html" . }}<p class="author-meta">{{ . | safeHTML }}</p>{{ end }}
+      {{ $views := partial "views.html" . }}{{ $jugs := partial "author-jugs.html" . }}
+      {{ if or $views $jugs }}
+      <div class="author-meta-block">
+        {{ with $views }}<p class="author-meta">{{ . | safeHTML }}</p>{{ end }}
+        {{ with $jugs }}<p class="author-meta">Organizer of {{ range $i, $j := . }}{{ if $i }}, {{ end }}<a href="{{ $j.url }}">{{ $j.name }}</a>{{ end }}</p>{{ end }}
+      </div>
+      {{ end }}
       {{ partial "author-social.html" . }}
     </div>
 
