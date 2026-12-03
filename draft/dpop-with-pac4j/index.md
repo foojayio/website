@@ -13,7 +13,7 @@ categories:
 
 **Here is the problem:** Our Spring Boot application signs a user in with OpenID Connect and receives a bearer access token. If someone copies that token, they can call UserInfo with the same permissions until the token expires. Now consider our own API. It can ask the issuer whether a token is active, but the answer will be the same for the original token and the stolen copy. How can the client keep a copied token from being reused, and how can the API tell who is presenting it?
 
-**Here is the solution:** With DPoP (*Demonstrating Proof of Possession*), our pac4j client signs a proof when it exchanges the authorization code. Apereo CAS binds the access token to the client's public key. To call UserInfo, the client signs a fresh proof for that request with the same private key. When we add our own API, it verifies the proof for its own URL and asks CAS whether the token is active and which key it belongs to. Someone holding only a copy of the token cannot sign that request.
+**Here is the solution:** With DPoP (*Demonstrating Proof of Possession*), our pac4j client signs a proof when it exchanges the authorization code. Apereo CAS binds the access token to the client's public key. To call UserInfo, the client signs a fresh proof for that request with the same private key. When we add our own API, it verifies that the proof was signed for its own URL with the key identified in the access token. It sends that signed token to CAS to check whether it is active. Someone holding only a copy of the token cannot sign that request.
 
 We'll follow one login through both sides of the exchange, first in the pac4j and CAS logs, then in the code that protects `GET /api/hello`.
 
@@ -515,8 +515,8 @@ So far, CAS has both issued the token and received it at UserInfo. Now we will s
 
 As the resource server, our API makes two checks on each call.
 
-1. **Verify the DPoP proof for this request.** The API checks the signature, the HTTP method (`htm`) and the target URI (`htu`). A proof signed for CAS UserInfo cannot be reused for `GET /api/hello`.
-2. **Check the access token with CAS.** The API asks CAS whether the token is active, then compares the key thumbprint returned by CAS (`cnf.jkt`) with the thumbprint of the public key in the proof.
+1. **Verify the DPoP proof for this request.** Under the hood, pac4j uses Nimbus to verify the proof signature, the HTTP method (`htm`) and the target URI (`htu`). Nimbus also matches the proof’s signing key to the access token’s `cnf.jkt` and checks the token hash (`ath`). A proof signed for CAS UserInfo cannot be reused for `GET /api/hello`.
+2. **Check the access token with CAS.** The API sends the signed access token to CAS for introspection. CAS validates the JWT signature and reports whether the token is active.
 
 In a deployment with several APIs, each must also check its expected audience and the permissions for the operation. A caller can choose which URL to sign, but only the issuer can grant access to it.
 
@@ -527,7 +527,7 @@ Once you add the handler in section 7, the login flow gains one link. You open `
 
 1. **Browser → application controller.** When you click the link, the browser requests `GET /protected/call-api` with its session cookie. The `callApi()` controller reuses the access token already stored in the user's OIDC profile.
 2. **Application controller → protected API.** On the server, `callApi()` makes a separate HTTP request to `GET /api/hello`. pac4j uses the private key in the user's session to sign a proof for that request. The API receives the access token and the proof.
-3. **Protected API → CAS.** Once `DirectDPoPAuthClient` verifies the proof, the API sends the access token to `POST /cas/oidc/introspect`. It checks that CAS reports an active token bound to the key used for the proof.
+3. **Protected API → CAS.** Once `DirectDPoPAuthClient` verifies the proof, the API sends the access token to `POST /cas/oidc/introspect`. The API requires an active response and uses the subject returned by CAS to identify the user.
 
 On success, `/api/hello` returns its JSON to `callApi()`, which forwards the HTTP status and body to the browser. You see the API’s response while the address bar still shows `/protected/call-api`.
 
@@ -611,22 +611,21 @@ public Map<String, String> hello() {
 
 ### 7.3) Validate on the receiving side
 
-`DPoPAuthExtractor` checks the proof signature, HTTP method, target URI, issue time and single-use identifier. It checks `ath` against the presented access token and compares the signing key with the token's `cnf.jkt`. At this point the thumbprint read from the JWT is still a claim awaiting confirmation by the issuer.
+`DPoPAuthExtractor` checks the proof signature, HTTP method, target URI, issue time and single-use identifier. Nimbus checks `ath` against the presented access token and matches the thumbprint of the proof’s public key to the `cnf.jkt` in that token.
 
-That is the job of `IntrospectionAuthenticator`. It authenticates the API to CAS with HTTP Basic client credentials and sends the **access token** to `/cas/oidc/introspect`. It requires an active response and compares the thumbprint from the token with the one CAS returned. On success it sets the profile ID from the introspected subject. The demo checks activity and key binding here; an API with a specific audience or required scope must enforce those conditions before accepting the profile.
+In this demo, CAS issues signed JWT access tokens. `IntrospectionAuthenticator` requires that token format and sends the same token to `/cas/oidc/introspect`, authenticating the API with HTTP Basic client credentials. CAS verifies the JWT signature, which covers `cnf.jkt` along with the other claims. The authenticator requires `active: true` and uses the subject returned by CAS as the profile ID. An API with a specific audience or required scope must also enforce those conditions.
 
 Save the following class as `pac4j-app/src/main/java/org/pac4j/demos/IntrospectionAuthenticator.java`.
 
 ```java
 package org.pac4j.demos;
 
-import com.nimbusds.jwt.JWTParser;
+import com.nimbusds.jwt.SignedJWT;
 import com.nimbusds.oauth2.sdk.TokenIntrospectionRequest;
 import com.nimbusds.oauth2.sdk.TokenIntrospectionResponse;
 import com.nimbusds.oauth2.sdk.TokenIntrospectionSuccessResponse;
 import com.nimbusds.oauth2.sdk.auth.ClientSecretBasic;
 import com.nimbusds.oauth2.sdk.auth.Secret;
-import com.nimbusds.oauth2.sdk.dpop.JWKThumbprintConfirmation;
 import com.nimbusds.oauth2.sdk.id.ClientID;
 import com.nimbusds.oauth2.sdk.token.DPoPAccessToken;
 import org.pac4j.core.context.CallContext;
@@ -663,11 +662,6 @@ public class IntrospectionAuthenticator implements Authenticator {
         if (!introspection.isActive()) {
             throw new CredentialsException("The access token is not active");
         }
-        // the DPoP proof has been checked against the key carried by the access token ("cnf" claim of the JWT):
-        // it must be the key the authorization server has bound this access token to (RFC 9449, section 6.2)
-        if (!retrieveConfirmation(accessToken).equals(introspection.getJWKThumbprintConfirmation())) {
-            throw new CredentialsException("The access token is not bound to the key it carries");
-        }
 
         final var profile = new CommonProfile();
         profile.setId(introspection.getSubject().getValue());
@@ -677,23 +671,19 @@ public class IntrospectionAuthenticator implements Authenticator {
     }
 
     private TokenIntrospectionSuccessResponse introspect(final String accessToken) {
-        final var request = new TokenIntrospectionRequest(introspectionEndpoint, clientAuthentication, new DPoPAccessToken(accessToken));
         try {
+            final var jwt = SignedJWT.parse(accessToken);
+            final var request = new TokenIntrospectionRequest(introspectionEndpoint, clientAuthentication,
+                new DPoPAccessToken(jwt.serialize()));
             final var response = TokenIntrospectionResponse.parse(request.toHTTPRequest().send());
             if (!response.indicatesSuccess()) {
                 throw new TechnicalException("Introspection refused: " + response.toErrorResponse().getErrorObject());
             }
             return response.toSuccessResponse();
+        } catch (final ParseException e) {
+            throw new CredentialsException("Expected a signed JWT access token", e);
         } catch (final IOException | com.nimbusds.oauth2.sdk.ParseException e) {
             throw new TechnicalException("Cannot introspect the access token", e);
-        }
-    }
-
-    private JWKThumbprintConfirmation retrieveConfirmation(final String accessToken) {
-        try {
-            return JWKThumbprintConfirmation.parse(JWTParser.parse(accessToken).getJWTClaimsSet());
-        } catch (final ParseException e) {
-            throw new CredentialsException("The access token is not a JWT", e);
         }
     }
 }
@@ -708,7 +698,7 @@ Open `/protected/index` in a fresh browser session, sign in at CAS and click **C
 
 1. **The API asks for its own nonce.** The extractor has a nonce secret. On the first call without a valid API nonce, the API returns HTTP 401 with a `WWW-Authenticate: DPoP` challenge carrying `use_dpop_nonce` and a `DPoP-Nonce` response header. CAS has received no introspection request for this attempt. The challenge comes from the API on port 8081, independently of the CAS nonce setting on port 8080.
 2. **The client repeats the GET once.** The interceptor uses the API nonce in a fresh proof. The key, access token, method and target URI stay the same. The proof identifier changes. Look for `Resending HTTP request` on the calling side and the proof-validation message on the receiving side.
-3. **The API asks CAS about the token.** After the proof passes, the authenticator sends the introspection POST. If CAS confirms activity and the matching key, `/api/hello` returns HTTP 200. On the result page, look for the subject in `hello` and `DirectDPoPAuthClient` in `authenticatedBy`.
+3. **The API asks CAS about the token.** After the proof passes, the authenticator sends the introspection POST. If CAS reports that the token is active, `/api/hello` returns HTTP 200. On the result page, look for the subject in `hello` and `DirectDPoPAuthClient` in `authenticatedBy`.
 
 **pac4j client — the GET and its retry.** The `OpenID provider` prefix comes from the OIDC client logger. Both GETs here target our own API on port 8081.
 
@@ -751,7 +741,7 @@ Client ID: myclient
 Service: pac4j DPoP demo
 ```
 
-CAS returned HTTP 200. Its protocol log shows the request. On the API side, the successful response for `jleleu` confirms that the authenticator received an active token with a matching key thumbprint.
+CAS returned HTTP 200. Its protocol log shows the request. On the API side, the successful response for `jleleu` confirms that the authenticator received an active response and used its subject to build the profile.
 
 ## 9) Conclusion
 
