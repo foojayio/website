@@ -1,5 +1,5 @@
 ---
-title: "New on Foojay: Thank You, Authors, and Welcome to the New Ones"
+title: "New on Foojay: Thank You, Welcome to New Authors, and improvements for JUGs, Authors, Foojay TV and Search"
 date: "2026-12-05"
 description: "Since the new Foojay went live, more articles and more new authors than ever. A thank you, the numbers on the statistics page, and what else changed."
 authors:

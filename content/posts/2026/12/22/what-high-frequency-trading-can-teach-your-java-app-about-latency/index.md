@@ -202,20 +202,3 @@ What separates a trading desk from your app isn’t physics or talent; it’s st
 - **Talk to an engineer:** [azul.com/contact](https://www.azul.com/contact/). Bring your P99.9, your throttling numbers, and your autoscaling targets.
 
 **Now go find your outliers.**
-## FAQ
-
-**What causes high P99 latency in Java applications?**\
-High P99 latency in Java usually has several owners across the stack: Kubernetes CPU limits that throttle the whole JVM, cold JVMs after deploys and scale-ups, garbage collection pauses, allocation churn, and extra network hops. Averages hide these stalls, so teams should chart P99.9 and max from full histograms. Azul Prime addresses three of the causes: ReadyNow for warm-up, the Falcon JIT compiler for machine code, and the C4 garbage collector for pauses.
-
-**How do I reduce Java warm-up time after deploys and autoscaling?**\
-Every deploy, scale-up, and reschedule starts a cold JVM that runs slowest for its first several thousand requests. Options range from warm-up requests and the OpenJDK AOT cache (Project Leyden, JDK 24 and later) to CRaC snapshots in builds such as Azul Zulu and GraalVM Native Image. Azul Prime ReadyNow reuses the JIT profile and compiler decisions recorded on earlier runs, so hot code compiles early.
-
-**Why does my Java service stall in Kubernetes when CPU use looks normal?**\
-A CPU limit set too tight can throttle the entire JVM, including its garbage collection and JIT threads, once busy thread pools burn through the quota. The stalls appear as latency spikes that profilers do not explain. To check, compare `container_cpu_cfs_throttled_periods_total` with `container_cpu_cfs_periods_total` for latency-sensitive pods, a five-minute look recommended by Azul Field Engineering.
-
-**How can I lower Java cloud costs without hurting latency?**\
-Teams that cannot trust their P99 often buy headroom instead: extra instances, CPU targets of 30 to 55 percent, and pods kept warm. Measuring the tail from full histograms lets them replace that headroom with evidence. Azul Optimizer Hub, used with Azul Prime, serves JIT profiles across a fleet and offloads compilation, and Azul reports one enterprise running more than 10,000 JVMs this way and cutting cloud costs by more than 20%.
-
-**How do I choose a JVM for low-latency Java services?**\
-Run a bake-off on your own traffic, starting with an A/A run of two identical setups to see how much the numbers move on their own. Then compare candidates on warm-up, machine code quality, and garbage collection behavior under traffic spikes. In Azul’s published Apache Kafka benchmark, Azul Prime carried 30% more traffic while keeping P99 under 200ms and reached 45% higher maximum throughput than vanilla OpenJDK. Learn more about [Azul Prime](https://www.azul.com/products/prime/).
-

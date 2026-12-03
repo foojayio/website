@@ -75,22 +75,3 @@ In the US, federal suppliers face CISA’s new risk-based directive, with 72-hou
 The only constant is change, and the amount of change for security patches in the Java runtime is likely to keep growing, at least in the short to medium term. Increased use of ever more sophisticated models will continue to identify security weaknesses of greater complexity. Combined with agentic AI’s ability to chain together more benign vulnerabilities into practical exploits, this will place a much greater workload on the DevOps teams responsible for patching.
 
 Choosing the right Java runtime distribution is even more critical to ensuring your enterprise applications maintain the maximum level of security.
-
-## FAQ
-
-**Why doesn’t updating my browser or operating system protect Java applications from a compromised certificate authority?**
-
-Java doesn’t use the browser’s or the operating system’s trust decisions. Every JDK decides which certificate authorities to trust from its own file, lib/security/cacerts, and keeps a separate blocklist in lib/security/blocked.certs, so neither changes until the JDK itself is updated. [Azul Core](https://www.azul.com/products/core/), a commercially supported Java runtime, delivered security-only updates for the eMudhra compromise on October 21 and October 24, 2026.
-
-**How do JDK distributions differ in how quickly they deliver Java security patches?**
-
-OpenJDK is a source code project, and the binaries you install come from distributions such as Azul, Amazon, Red Hat, Adoptium, and Oracle, each with different engineering teams and resources. Distributions that build only from the OpenJDK repositories can’t ship until those repositories are updated: nine days after the October 2026 update, JDK 8u512 and JDK 11.0.33 still had no general availability tags. Azul Core comes with SLAs on how quickly patches are made available, and Azul does not rely on the OpenJDK repositories, so it can deliver updated binaries before they are fully updated.
-
-**What do I need to update to protect Java applications from the eMudhra certificate compromise?**
-
-The compromise needed two fixes. The first, CVE-2026-91403 (October 21, 2026), added 16 certificates, the eight compromised eMudhra intermediates and their eight Sectigo cross-signed versions, to the JDK’s blocked.certs file. The second, CVE-2026-114820 (October 24, 2026), removed the eMudhra root certificates from the JDK cacerts keystore, so runtimes that applied only the first update need the second. Azul Core and [Azul Prime](https://www.azul.com/products/prime/) customers should update to the October 24 builds, even if they applied the October 21 builds.
-
-**What do compliance rules require for patching critical Java vulnerabilities?**
-
-In the UK, the Cyber Essentials update that took effect in April makes missing a 14-day window for critical patches an automatic certification failure, and unsupported software on an in-scope device fails outright. In the US, federal suppliers face CISA’s new risk-based directive, with 72-hour windows for the worst cases. A commercially supported distribution such as Azul Core, with SLAs on patch availability, gives teams a defined timeline to measure against those windows.
-

@@ -110,25 +110,3 @@ $ grep HugePages: /proc/meminfo
 Every “disable THP” line in a runbook was written for specific conditions: a kernel that shipped with `always`, compaction that ran in the page-fault path, and runtimes that could not ask for huge pages. All three conditions have changed.
 
 The customer separated what had burned them (`always`, synchronous `defrag`, one configuration for every architecture) from what they wanted, which was fewer TLB misses on the JVMs that could use them. They rolled out the setting that matches the current kernel and the current runtime. The result was a leaner footprint on services that never opted in and a 2 MB-backed heap on Azul Prime services that did.
-
-## FAQ
-**Should I enable Transparent Huge Pages for Java applications?**
-
-THP is not a prerequisite; JVMs run fine with it on or off. It is worth enabling for JVMs with large heaps, as long as it is opt-in: set enabled to `madvise` and `defrag` to `defer`, so only runtimes that ask for 2 MB pages get them and allocation does not wait for compaction in the page-fault path. Azul recommends THP for [Azul Prime](https://www.azul.com/products/prime/) heaps of 100 GB or more, or whenever throughput or start time is lower than expected without it ([Azul docs](https://docs.azul.com/prime/zst/about)). Azul Prime opts its Java heap in automatically when the host allows it.
-
-**What is the difference between THP always, madvise, and never?**
-
-`always` backs every anonymous mapping with 2 MB pages, whether the process asked or not, which inflates memory for processes that touch only part of a region.
-
-`never` turns THP off, so every process pays the 4 KB-page TLB cost.
-
-`madvise` gives huge pages only to mappings that a process marks with `madvise(MADV_HUGEPAGE)`.
-
-**Does enabling THP affect every process on the host?**
-
-The setting applies host-wide, but with `madvise` allocation stays opt-in per mapping. Processes that never call `madvise(MADV_HUGEPAGE)` keep using 4 KB pages. Azul Prime opts in for its Java heap with no JVM flags, and `-XX:-UseTransparentHugePages` turns that off for a single process.
-
-**Why doesn’t my Java heap use huge pages even though THP is enabled?**
-
-The enabled setting covers only anonymous memory. On x86_64, the Azul Prime heap is mapped through shared memory, so `shmem_enabled` must also be set to `advise`. It defaults to `never` on most distributions. On ARM64, Azul Prime uses tagged heap addresses with ordinary anonymous THP, so `shmem_enabled` is not needed.
-
