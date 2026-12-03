@@ -149,6 +149,8 @@ test('mermaid diagrams render to SVG, and follow the theme', async ({ page }) =>
   // genuinely has none.
   const pages = PAGES.mermaidAll ?? [];
   test.skip(!pages.length, 'no published page has a mermaid diagram');
+  // One test visits every page, so its budget must grow with each new diagram post.
+  test.setTimeout(10_000 + pages.length * 15_000);
 
   for (const url of pages) {
     await page.goto(url);
