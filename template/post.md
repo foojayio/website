@@ -236,6 +236,10 @@ one.png
 two.png
 {{< /gallery >}}
 
+With fewer images than `cols`, each picture keeps that column's width, so
+`{{< gallery cols="3" >}}` around a single image gives a small, centred
+picture. Leave `cols` out and a short gallery fills the row.
+
 Clicking an image enlarges it, so no thumbnails or links are needed.
 
 ### YouTube video

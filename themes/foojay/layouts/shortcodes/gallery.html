@@ -21,6 +21,11 @@
        reflow to fewer columns on a narrow screen, and a gallery never opens
        more columns than it has images. Default 3.
 
+       Write `cols` on a gallery with FEWER images than that and the cells
+       keep their 1/cols width (centred): `cols="3"` with one image is a
+       third-width picture, the way to ask for a small one. Leave `cols` out
+       and a short gallery fills the row.
+
        There is also a one-line form for the simple case. Note the closing `/`
        -- this template reads .Inner, so Hugo requires every call to be either
        closed (above) or self-closed (here):
@@ -47,12 +52,13 @@
 
 {{- $cols := int (.Get "cols" | default 3) -}}
 {{- if or (lt $cols 1) (gt $cols 6) }}{{ $cols = 3 }}{{ end -}}
+{{- $fixed := and (.Get "cols") (lt (len $items) $cols) -}}
 {{- /* Never open more columns than there are images, or a two-image gallery
        renders two thirds of a row wide and a third of one empty. */ -}}
-{{- if and $items (lt (len $items) $cols) }}{{ $cols = len $items }}{{ end -}}
+{{- if and $items (not $fixed) (lt (len $items) $cols) }}{{ $cols = len $items }}{{ end -}}
 
 {{- if $items -}}
-<figure class="gallery" style="--gallery-cols: {{ $cols }}">
+<figure class="gallery{{ if $fixed }} gallery--fixed{{ end }}" style="--gallery-cols: {{ $cols }}">
   {{- range $items -}}
     {{- $parts := split . "|" -}}
     {{- $file := trim (index $parts 0) " " -}}

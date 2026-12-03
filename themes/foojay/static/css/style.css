@@ -2944,6 +2944,14 @@ a.pagination__btn:hover { border-color: var(--ink); text-decoration: none; }
   grid-template-columns: repeat(auto-fit, minmax(max(180px,
       calc((100% - (var(--gallery-cols) - 1) * var(--gallery-gap)) / var(--gallery-cols))), 1fr));
 }
+/* Short gallery with an explicit cols: cells keep their 1/cols width, centred. Phones keep the fluid grid. */
+@media (min-width: 561px) {
+  .prose .gallery--fixed {
+    grid-template-columns: repeat(auto-fill,
+      calc((100% - (var(--gallery-cols) - 1) * var(--gallery-gap)) / var(--gallery-cols)));
+    justify-content: center;
+  }
+}
 .prose .gallery__item { margin: 0; }
 .prose .gallery__item img { width: 100%; height: auto; display: block; border-radius: 4px; }
 /* One caption for the whole gallery, under the grid rather than in a cell. */
