@@ -36,11 +36,11 @@ While the old and rebuilt stacks ran side by side, I moved latency measurement t
 
 I also rewrote the OpenTelemetry Demo's Recommendation service in Spring Boot 4, replacing its Python implementation.
 
-A service can return the right response while producing the wrong metric. A trace can contain every expected operation while losing the parent relationship that would explain why they happened. Neither problem necessarily stops a deployment.
+A service can return the right response and still record the wrong metric. A trace can include every expected operation and still lose the parent span that explains why they ran. Neither problem necessarily stops a deployment.
 
-There is also a naming problem worth settling before opening the build file. Spring's `org.springframework.boot:spring-boot-starter-opentelemetry` is different from `io.opentelemetry.instrumentation:opentelemetry-spring-boot-starter`. Both can send OTLP data. They do not make the same choices about instrumentation and configuration. Spring describes the alternatives in its [OpenTelemetry integration article](https://spring.io/blog/2025/11/18/opentelemetry-with-spring-boot/).
+Before opening the build file, clear up the two similar starter names. Spring ships `org.springframework.boot:spring-boot-starter-opentelemetry`, while the OpenTelemetry community maintains `io.opentelemetry.instrumentation:opentelemetry-spring-boot-starter`. Both export OTLP, but they wire instrumentation and properties differently. Spring covers the trade-offs in its [OpenTelemetry integration article](https://spring.io/blog/2025/11/18/opentelemetry-with-spring-boot/).
 
-The examples below use Spring's starter for the Micrometer path. The public Recommendation service uses the community starter. I will keep those paths explicit, because mixing their configuration is a good way to spend an afternoon looking at an empty dashboard.
+The examples below use Spring's starter for the Micrometer path, and the public Recommendation service uses the community starter. I keep the two paths separate here because mixing their properties is an easy way to spend an afternoon staring at an empty dashboard.
 
 ## Choose the API at the application boundary
 
@@ -76,9 +76,9 @@ Pass this convention directly to the intended observation. It accepts a generic 
 Observation.createNotStarted(new CalculationConvention(), registry)
         .observe(() -> calculator.run());
 ```
-Direct OpenTelemetry instrumentation also has a place. A shared library may already expose it. A cross-language system may need a particular instrument name and attribute schema. The decision then includes maintaining that contract.
+Direct OpenTelemetry instrumentation still makes sense when a shared library already exposes it or when services across languages need to agree on an exact instrument name and attribute schema. Once you pick that route, owning that contract becomes part of the maintenance cost.
 
-Do not wrap an already instrumented HTTP controller in another observation just to obtain a span. Spring's [observability reference](https://docs.spring.io/spring-boot/4.0/reference/actuator/observability.html) describes duplicate observations when annotations are added to already instrumented components. Add a business operation when it answers a separate question.
+Avoid wrapping an HTTP controller that Spring already instruments just to see another span. Spring's [observability reference](https://docs.spring.io/spring-boot/4.0/reference/actuator/observability.html) warns that annotating already-instrumented components creates duplicate observations. Add a business operation when it answers a separate question.
 
 ## Wire Spring's starter to an explicit destination
 
@@ -187,13 +187,13 @@ High-cardinality trace attributes also need a purpose. Moving an identifier from
 
 ## Follow the trace across the boundary
 
-A child span needs the active parent context at creation. A network call also needs injection on the sending side and extraction on the receiving side. Seeing spans from both services is weaker evidence than seeing them in the same trace with the intended relationships.
+A child span only links up if the parent context is active when it starts, and network calls also need injection on the sending side and extraction on the receiving side. Finding spans from both services in your backend is not enough on its own. You want to see them connected in the same trace with the right parent-child link.
 
-For Spring-managed HTTP clients, use the configured `RestClient.Builder`, `WebClient.Builder`, or `RestTemplateBuilder`. Spring's [tracing reference](https://docs.spring.io/spring-boot/4.0/reference/actuator/tracing.html) explains why constructing the client independently loses automatic propagation. That reference also describes the default sampling probability, which matters when a local request seems to have disappeared.
+With Spring-managed HTTP clients, build from the auto-configured `RestClient.Builder`, `WebClient.Builder`, or `RestTemplateBuilder`. Spring's [tracing reference](https://docs.spring.io/spring-boot/4.0/reference/actuator/tracing.html) explains why instantiating a client directly drops automatic propagation, and it also notes the default sampling rate, which catches people off guard when a local test request never shows up.
 
-At an executor boundary, test the actual executor configuration. Thread-local context does not move to another thread simply because both methods use Spring annotations.
+Across thread pools, test the real executor setup. Thread-local context will not hop to a worker thread just because both methods carry Spring annotations.
 
-The Recommendation service has a gRPC boundary. Its [interceptor configuration](https://github.com/open-telemetry/opentelemetry-demo/blob/c7b195f4f0a866bd89ceeff3d662df43e2fe69b9/src/recommendation/src/main/java/oteldemo/recommendation/GrpcTelemetryConfiguration.java) installs OpenTelemetry client and server interceptors through Spring gRPC. Its [application configuration](https://github.com/open-telemetry/opentelemetry-demo/blob/c7b195f4f0a866bd89ceeff3d662df43e2fe69b9/src/recommendation/src/main/resources/application.yaml) names the Product Catalog channel. These are explicit parts of the integration, not consequences of adding an arbitrary starter.
+The Recommendation service crosses a gRPC boundary, so its [interceptor configuration](https://github.com/open-telemetry/opentelemetry-demo/blob/c7b195f4f0a866bd89ceeff3d662df43e2fe69b9/src/recommendation/src/main/java/oteldemo/recommendation/GrpcTelemetryConfiguration.java) wires OpenTelemetry client and server interceptors through Spring gRPC while its [application configuration](https://github.com/open-telemetry/opentelemetry-demo/blob/c7b195f4f0a866bd89ceeff3d662df43e2fe69b9/src/recommendation/src/main/resources/application.yaml) names the Product Catalog channel. Both pieces are wired explicitly rather than left to starter defaults.
 
 ## Make the telemetry contract executable
 
@@ -261,6 +261,6 @@ docker compose -f compose.yaml -f compose.observability.yaml up -d
 ```
 Follow the Demo's [Docker deployment guide](https://opentelemetry.io/docs/demo/docker-deployment/) for host requirements and UI access. The [pinned service README](https://github.com/open-telemetry/opentelemetry-demo/blob/c7b195f4f0a866bd89ceeff3d662df43e2fe69b9/src/recommendation/README.md) describes its starter choice. OpenTelemetry recommends the Java agent as the default for Spring applications, with the community starter serving particular constraints described in its [starter documentation](https://opentelemetry.io/docs/zero-code/java/spring-boot-starter/).
 
-For an extension exercise, introduce a separate counter that increments once per completed RPC. Keep the existing recommendation counter. Add a test for a response with fewer than five products, and demonstrate that the two counters move differently. Then make the catalog fail and decide which instrument should record that attempt.
+If you want to try this yourself, add a second counter that increments once per completed RPC while keeping the existing recommendation counter. Write a test where the response returns fewer than five products so you can watch the two counters diverge, then force a catalog failure and decide which metric should record the failed attempt.
 
-That small change forces the useful decisions into the open: the unit, the lifecycle, and the failure behavior. Those are the decisions I want reviewed before the next dashboard is built.
+Even a small exercise like that brings the real design questions out into the open: what unit you are counting, when the lifecycle ends, and how failures show up. Those are the choices worth reviewing before anyone builds the next dashboard.
