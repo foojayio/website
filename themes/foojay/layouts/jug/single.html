@@ -17,7 +17,6 @@
         {{ partial "board-logo.html" (dict "page" . "class" "board-logo--large") }}
         {{ end }}{{ end }}
         <div class="board-profile__intro">
-          <span class="board-badge">{{ if $partner }}Community partner{{ else }}Java User Group{{ end }}</span>
           <h1>{{ .Title }}</h1>
           <p class="jug-meta">
             {{ with $jug.country }}{{ . }}{{ end }}
@@ -25,6 +24,7 @@
           </p>
           {{ with $profile }}{{ with .Params.tagline }}<p class="jug-tagline">{{ . }}</p>{{ end }}{{ end }}
         </div>
+        {{ if $partner }}{{ partial "support-badge.html" "community-partner" }}{{ end }}
       </div>
 
       {{ $links := slice }}

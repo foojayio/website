@@ -4741,3 +4741,6 @@ th[aria-sort="descending"] .sort-btn::after { content: "\2193"; opacity: 1; }
 .jug-events time { font-weight: 600; margin-right: .5rem; }
 .cluster-map--small { height: 260px; }
 .jug-edit { margin-top: 2rem; font-size: .9rem; color: var(--ink-muted); }
+
+.support-badge { margin-left: auto; align-self: flex-start; flex: 0 0 auto; }
+.support-badge img { display: block; width: 7rem; height: auto; }

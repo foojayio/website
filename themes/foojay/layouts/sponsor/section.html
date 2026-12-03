@@ -51,6 +51,7 @@
 
 <div class="layout-with-sidebar">
   <div class="content-col">
+    <p class="board-back"><a href="{{ with site.GetPage "/sponsors" }}{{ .RelPermalink }}{{ else }}/our-sponsors/{{ end }}">&larr; All Sponsors</a></p>
 
     <div class="sponsor-profile">
       {{/* Without this the article grid below wins over the sponsor's own logo
@@ -61,14 +62,11 @@
       <div class="sponsor-profile__head"{{ if not .Params.logo }} data-pagefind-meta="image:"{{ end }}>
         {{ partial "sponsor-logo.html" (dict "page" . "class" "sponsor-logo--large" "pagefindImage" true) }}
         <div class="sponsor-profile__intro">
-          {{/* `badge` from the tiers list, not `title .` + the word "Sponsor":
-               a two-word tier came out as "Community-partner Sponsor", wrong
-               twice over. See partials/sponsor-tier.html. */}}
-          {{ with .Params.tier }}<span class="sponsor-badge sponsor-badge--{{ . }}">{{ (partial "sponsor-tier.html" .).badge }}</span>{{ end }}
           <h1>{{ .Title }}</h1>
           {{ with .Params.tagline }}<p class="sponsor-profile__tagline">{{ . }}</p>{{ end }}
           {{ with partial "views.html" . }}<p class="sponsor-profile__views">{{ . | safeHTML }}</p>{{ end }}
         </div>
+        {{ with .Params.tier }}{{ partial "support-badge.html" . }}{{ end }}
       </div>
 
       {{ $links := slice }}

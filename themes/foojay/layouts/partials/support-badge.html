@@ -1,0 +1,6 @@
+{{- /* The "Foojay.io <tier>" badge, linking to the sponsors page. Takes the tier
+       STRING; renders nothing for one with no file in static/images/badges/. */ -}}
+{{- $file := printf "foojay-%s.svg" (cond (eq . "community-partner") . (printf "sponsor-%s" .)) -}}
+{{- if os.FileExists (printf "static/images/badges/%s" $file) -}}
+<a class="support-badge" href="{{ with site.GetPage "/sponsors" }}{{ .RelPermalink }}{{ else }}/our-sponsors/{{ end }}"><img src="{{ printf "images/badges/%s" $file | relURL }}" width="520" height="580" alt="Foojay.io {{ (partial "sponsor-tier.html" .).badge }}"></a>
+{{- end -}}
