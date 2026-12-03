@@ -1,6 +1,6 @@
 ---
 title: "An approval nobody is waiting for"
-date: "2026-01-01"
+date: "2026-12-14"
 description: "An operator approves a reply written hours ago, after the node that asked for it has restarted. The decision is stored, and nothing happens. Who can act on it?"
 authors:
   - "mauro-mura"

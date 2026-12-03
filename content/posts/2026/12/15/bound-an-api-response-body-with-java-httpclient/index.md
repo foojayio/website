@@ -1,12 +1,17 @@
 ---
 title: "Bound an API response body with Java HttpClient"
-date: "2026-01-01"
+date: "2026-12-15"
 description: "Cap an upstream API response before JSON parsing with Java HttpClient. A local HTTP fixture verifies the exact size boundary and an oversized response."
 authors:
   - "zhang-bo"
 image: "response-byte-limit.jpg"
 categories:
-  - "Java"
+  - "Java Core"
+related_posts:
+  - "spring-boot-4-http-interface-clients"
+  - "one-base-url-many-coding-agents-what-an-openai-compatible-gateway-looks-like-from-java-net-http"
+  - "your-java-app-is-full-of-zombies"
+  - "what-jstack-misses-when-your-java-service-uses-virtual-threads"
 ---
 
 An API lookup can return a successful status and still deliver more data than an importer is prepared to process. A worker that buffers the whole response can spend memory on data it will eventually discard. In Java, you can stream the body and enforce a limit before passing bytes to a JSON parser.
