@@ -4,7 +4,7 @@
     <h1>{{ .Title }}</h1>
     {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
     {{ partial "page-head-meta.html" (dict
-      "stats" (printf "<strong>%d</strong> Java User Groups" (len hugo.Data.jugs))
+      "stats" (printf "<strong>%d</strong> All Java User Groups" (len hugo.Data.jugs))
       "feed" . "views" .) }}
   </div>
 </div>

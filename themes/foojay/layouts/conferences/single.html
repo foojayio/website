@@ -86,21 +86,19 @@
             <th>Conference</th>
             <th>When</th>
             <th>Where</th>
-            <th>Call for papers</th>
+            <th><span class="visually-hidden">Website and call for papers</span></th>
           </tr>
         </thead>
         <tbody>
           {{ range $rows }}
           {{ $name := .name }}
           <tr>
-            <td>{{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $name }}</a>{{ else }}{{ $name }}{{ end }}</td>
+            <td>{{ $name }}</td>
             <td class="conferences-table__when">{{ .when }}</td>
             <td>{{ if .online }}Online{{ else }}{{ .city }}, {{ .country }}{{ if .hybrid }} <span class="conferences-table__tag">+ online</span>{{ end }}{{ end }}</td>
-            <td>
-              {{ if not .cfp_url }}&ndash;
-              {{ else if and .cfp_closes (lt .cfp_closes $today) }}Closed
-              {{ else }}<a href="{{ .cfp_url }}" target="_blank" rel="noopener">Open</a>{{ with .cfp_closes }}, closes {{ dateFormat "2 Jan 2006" . }}{{ end }}
-              {{ end }}
+            <td class="jugs-table__actions">
+              {{ with .url }}<a class="btn btn--sm btn--accent" href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ $name }} website (opens in a new tab)">Website</a>{{ end }}
+              {{ if and .cfp_url (not (and .cfp_closes (lt .cfp_closes $today))) }}<a class="btn btn--sm btn--ghost" href="{{ .cfp_url }}" target="_blank" rel="noopener"{{ with .cfp_closes }} title="Closes {{ dateFormat "2 Jan 2006" . }}"{{ end }} aria-label="{{ $name }} call for papers{{ with .cfp_closes }}, closes {{ dateFormat "2 Jan 2006" . }}{{ end }} (opens in a new tab)">CFP</a>{{ end }}
             </td>
           </tr>
           {{ end }}
