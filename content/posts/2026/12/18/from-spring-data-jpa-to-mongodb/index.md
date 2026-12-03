@@ -1,10 +1,15 @@
 ---
 title: "From Spring Data JPA to MongoDB"
-date: "2026-12-04"
+date: "2026-12-18"
 description: "A beginner-friendly walkthrough of the MongoDB Extension for Hibernate ORM: build a Spring Boot app with H2, then move its persistence layer to MongoDB."
 authors: ["rashmi-bhagwat"]
 image: "spring-jpa-to-mongodb-cover.jpg"
 categories: ["Spring", "Mongo", "Java Beginner", "Tutorials"]
+related_posts:
+  - "paging-dto-projections-spring-data-jpa"
+  - "batch-processing-mongodb-jakarta-ee-customer-segmentation"
+  - "build-your-first-saas-with-mongodb-ephemeral-clusters"
+  - "how-i-built-an-ai-assistant-for-my-career-with-java-spring-ai-and-mongodb"
 ---
 
 *A practical walkthrough: build a small Spring Boot app with H2, then explore what changes when Hibernate is backed by MongoDB.*
@@ -55,7 +60,9 @@ Spring Initializr generates the project skeleton. Maven downloads the dependenci
 
 ### Create the project
 
-![Screenshot of the Spring Initializr website with Project set to Maven, Language Java, Spring Boot 4.0.0, Group com.example, Artifact customer-app, Packaging Jar, and Java 17 selected, with no dependencies added yet.](spring-initializr-project-setup.png)
+{{< gallery cols="1" >}}
+spring-initializr-project-setup.jpg | | Screenshot of the Spring Initializr website with Project set to Maven, Language Java, Spring Boot 4.0.0, Group com.example, Artifact customer-app, Packaging Jar, and Java 17 selected, with no dependencies added yet.
+{{< /gallery >}}
 
 Select the following options in Spring Initializr:
 
