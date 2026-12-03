@@ -743,7 +743,7 @@ CAS returned HTTP 200. Its protocol log shows the request. On the API side, the 
 
 > **With pac4j and DPoP:**
 >
-> - your OIDC client **protects you against token theft**.
+> - binding access tokens to your OIDC client’s key **protects against the reuse of stolen tokens** by anyone who lacks the corresponding private key.
 > - **a stolen access token alone** won’t get an attacker into your API.
 
 The original walkthroughs are on the pac4j blog. [Client support](https://www.pac4j.org/blog/dpop_in_action_client_support.html) · [Server support](https://www.pac4j.org/blog/dpop_in_action_server_support.html)
