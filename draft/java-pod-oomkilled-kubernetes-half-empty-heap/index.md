@@ -67,7 +67,7 @@ I wanted the rules in jvm-fit to match what the JVM actually does, so a test sta
 
 The first one matters most in practice. A service with a 1 CPU limit or a small memory limit runs on a single-threaded collector, and nobody chose that. The app is slow, CPU usage looks low, and the cause is one line in the pod spec.
 
-The other default worth knowing: with no `-Xmx` and no `MaxRAMPercentage`, HotSpot gives the heap 25% of the limit. In a 1Gi container that is 256M, and the rest of the memory you pay for sits idle. OpenJ9 behaves differently: the same 1Gi container got a 512M heap.
+The other default worth knowing: with no `-Xmx` and no `MaxRAMPercentage`, HotSpot gives the heap 25% of the limit. Small limits are the exception, as the 256Mi row above shows. In a 1Gi container the heap gets 256M. Non-heap memory takes part of the other 768M, but usually much less than that, so a good share of the memory you pay for goes unused. OpenJ9 behaves differently: the same 1Gi container got a 512M heap.
 
 ## How much memory should a Java container get?
 
@@ -84,7 +84,7 @@ There is no single correct `MaxRAMPercentage`. Non-heap memory does not shrink w
 ## What else to check in the manifest
 
 - **A memory limit exists.** Without one the JVM takes a percentage of the whole node.
-- **The CPU limit.** Below 1 core means throttling; below 2 means SerialGC unless you set a collector yourself.
+- **The CPU limit.** Below 1 core means throttling. The JVM rounds a fractional limit up, so 1.5 counts as 2 cores. With 1 core, or with less than about 1792Mi of memory, it picks SerialGC unless you set a collector yourself. `-Xlog:gc` prints the one it chose at startup.
 
 - **`ActiveProcessorCount`** is not higher than the CPU limit.
 - **A startup probe.** A liveness probe with a short initial delay kills a JVM that is still starting.
@@ -103,7 +103,7 @@ jvm-fit scan ./charts/payments -f values.yaml  # Helm chart
 jvm-fit explain JVM007                         # why it matters, how to fix it
 ```
 
-It collects flags in the order the JVM applies them (`JAVA_TOOL_OPTIONS`, then `JDK_JAVA_OPTIONS`, then the command line), has 12 rules, and outputs text, JSON or SARIF for CI.
+It collects flags in the order the JVM applies them (`JAVA_TOOL_OPTIONS`, then `JDK_JAVA_OPTIONS`, then the command line), has 13 rules, and outputs text, JSON or SARIF for CI.
 
 ## What it doesn't do
 
