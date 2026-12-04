@@ -2,7 +2,6 @@
 title: "Masking a JVM thread dump without breaking the analysis"
 date: "2026-09-09T07:32:00+00:00"
 description: "A few weeks ago I posted on r/java about detecting virtual thread pinning from a plain thread dump. The technical discussion was fine. The comment that…"
-canonical: "https://dev.to/maschiojv/masking-a-jvm-thread-dump-without-breaking-the-analysis-c0b"
 authors:
   - "felipe-maschio"
 image: "foojay-featured-thread-dump-anonymizer.png"
