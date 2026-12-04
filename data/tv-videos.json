@@ -106,6 +106,41 @@
     "avatar" : "images/tv/otaviojava.jpg"
   } ],
   "videos" : [ {
+    "id" : "hlFZiG8HIMQ",
+    "channel" : "coffeesoftware",
+    "title" : "The DataDog State of Java 2026 Report",
+    "published" : "2026-12-04T01:11:03+00:00"
+  }, {
+    "id" : "TaCp3_byAjA",
+    "channel" : "azulsystems",
+    "title" : "Build AI Agents the JAX RS with Jakara Agentic AI",
+    "published" : "2026-12-03T20:40:57+00:00"
+  }, {
+    "id" : "W7rk89pAisQ",
+    "channel" : "intellijidea",
+    "title" : "IntelliJ IDEA Customer Interview | Joost Baas",
+    "published" : "2026-12-03T17:01:58+00:00"
+  }, {
+    "id" : "7Fe3TQP1ctg",
+    "channel" : "cbrjar",
+    "title" : "5 Hibernate Pitfalls Even Senior Engineers Miss",
+    "published" : "2026-12-03T14:26:16+00:00"
+  }, {
+    "id" : "mKEyFbl0UAg",
+    "channel" : "NLJUG1",
+    "title" : "Aftermovie J Fall 2026",
+    "published" : "2026-12-03T12:29:29+00:00"
+  }, {
+    "id" : "1LnpBJ6TLLc",
+    "channel" : "java",
+    "title" : "Building and Securing MCP Servers for Java Developers",
+    "published" : "2026-12-03T11:30:38+00:00"
+  }, {
+    "id" : "fbWIp9HZKto",
+    "channel" : "coffeesoftware",
+    "title" : "The New Spring AI Agent Module",
+    "published" : "2026-12-03T10:42:04+00:00"
+  }, {
     "id" : "BtJq-EU25Eg",
     "channel" : "Kotlin",
     "title" : "Advent of Code in Kotlin 2026. Day 2",
@@ -1176,11 +1211,6 @@
     "title" : "KMP Contest Winners | KotlinConfersations 2026",
     "published" : "2026-10-12T13:00:27+00:00"
   }, {
-    "id" : "Ijdk06qjtdo",
-    "channel" : "intellijidea",
-    "title" : "Bootiful IntelliJ IDEA by Josh Long | IntelliJ IDEA Conf 2026",
-    "published" : "2026-10-12T11:00:06+00:00"
-  }, {
     "id" : "P5E1nSYNfq0",
     "channel" : "sivalabs",
     "title" : "Scaffolding Spring Boot Application using Progen CLI",
@@ -1384,11 +1414,6 @@
     "id" : "iyksnw_2C_s",
     "channel" : "NLJUG1",
     "title" : "AI agents won’t save you productivity – human agent collaboration will -Sven Peters",
-    "published" : "2026-09-03T15:37:36+00:00"
-  }, {
-    "id" : "jOW0WBBB5Pc",
-    "channel" : "NLJUG1",
-    "title" : "The Agentic shift  From Isolated Prompting to Autonomous Software factories - Maik Kingma",
     "published" : "2026-09-03T15:37:36+00:00"
   }, {
     "id" : "qMQgCMe0kh0",
@@ -1796,5 +1821,5 @@
     "title" : "Volcano Airtour",
     "published" : "2008-12-06T22:37:13+00:00"
   } ],
-  "shorts" : [ "-KxB_z5HEUY", "0PaX1ZEJkXE", "0WmtbS_ZgGg", "0ZqvxvecXEM", "21M2E7Ugqrw", "25p0SDaiDmI", "2B1N8j5ZO2g", "2NS7YOIT20M", "2Wm9OM6kHWY", "2udyOpSIOpw", "3AyOI_DjymM", "3KYWHdHfs5E", "3L78Fn4L-KQ", "3VBWQ6e9NpM", "45fVUuD9owU", "47owZK_H6ZY", "4CBp35oIEco", "4IDbT7v34jk", "4RFBnffdqTk", "4_O2OBqQSUA", "73h12ueZ9P4", "7jpKk_VpZRA", "8B09y3sIHcA", "8uN-7kAUpTk", "8uWgeiL-OR8", "90t1XSZXI2U", "9S9UNVME4tQ", "9aBbgZyhErk", "A2ZlLpGeYF0", "A_BuSmy7hvk", "C23h92PuJdY", "ChNwHH1Slyk", "D02vkzlsaKQ", "DPDtoczO1cE", "DZbMIfk3wM8", "DhT8RPkRYe4", "DmDqTefHWM0", "ETugI1_TKr0", "EZqaeauSSYw", "F2wE6D9Cwxo", "FDjIcUdpT8U", "FNFoDMbOBMg", "FdulTWCQfTQ", "GWtUXkUXezY", "H3QoqwGU2_E", "H5-JUndlPW8", "Hb-gca46_bg", "HdMSqgtD3yE", "Hf6TsYiopIM", "Hpuw221pcMA", "Ixu8ZK8ENio", "J1ugbLGIjT0", "J9bXhsZMG9k", "JpO1xa0NN5k", "KHW61Pw3vn8", "KJBBI5SkLgQ", "KQBygmRGtTM", "KbMfm62U4G4", "Ljs5tPckQlM", "LniA--xQUvE", "LqjuQQMHVJw", "LuVFCPV3AVE", "LviLcfX_qWM", "M0Wha6RdIPY", "MbmYmGRaFO0", "MeH0ivmDz5A", "NHQ1plrPB5c", "NOvx9jRmZME", "NRGlFwlzw30", "N_djt-XsdZs", "Nj-Kw9FZ-Vs", "OAaOcs4rC1s", "OyraC_WwubA", "P0mkJY4DIzo", "PdS6RBMfBCk", "Pjt59ulIaGg", "PuiM2awGqHo", "Pxb0PDKMbJo", "Q8fK7Pa5pXU", "QRXAO4lzz0k", "QXXxXIfr610", "QkbpRZ5jFo8", "Qp5JMH5aBl4", "RBqm-_HZckI", "RH5vUC9KlOs", "RJrYJ70uZkE", "Ro8btyplk7U", "S7fhzShnHxw", "S9IEOyHPOc0", "SsP25dSp6Gs", "Sz-rSzL2pGM", "TBDJX9M0AfM", "TFQakAJH6HE", "TRlYZ06JR0s", "V6QDeG9iD5k", "V89NJidQs1Y", "W8Ypm3MS50c", "WRL8lZnw9tA", "XA5M6alBlYc", "X_Z2sYRtEQw", "XcA2hqil034", "XsbLyD3ZBcs", "Y0Qc8WpY4tM", "YcbjNnylTm8", "YljdZUBvs9Y", "ZrB2d9l8LGY", "Zvv5pu2OeZA", "_pjajf-5eJg", "a792mHg66mI", "bUIrCAHPFFQ", "bZvE9XrTLD4", "boC8-3tqdb8", "bxG6ifY0cik", "dKQLbWmM7Jw", "dUlEECmrveI", "djH8eWBTlCE", "dnDlZW3Jcdk", "dzJLnx0nl1o", "e3D1FHlwfwc", "eDcrmX7TNDc", "eFevIfscMVc", "eFnl-SnxpYk", "eHcph5zC-SQ", "eTZMVXvq1yA", "etp_3ntK23o", "fKYWemlL9rc", "fNGMDUcJv1E", "g3PMDDdPLJc", "gBuwkNsnQoI", "gNfCER2cAnc", "hFQFBLYdeZI", "hJ4VjlMWhrg", "iv_-3yw-cGA", "jX7F7Kh-qkM", "jd9709mCtk0", "jpWqkgomt7M", "k7H-9eZTnyY", "kzq9Tx8-xfE", "lQ_Crk2egQQ", "lRneS3XyVTo", "ltYoxdDGjsM", "lzedPyhUueg", "mCS5EvRYE2s", "mIAmR7iGAKA", "nF-fbILi_q8", "oE8HegdLjKc", "o_3fKlij9Zo", "obIiJgMzxR8", "pXPywSj7pdI", "pZwOqnTIrhc", "p_ZJnGwcTtY", "piTR9wKwDnQ", "pk3nsX3HglI", "q3_9wgmL4kU", "qY-3gqnh92s", "raWUwKT6Rh4", "rasIV4YYW20", "sdm8-0hN5QA", "sphT6eY3nP4", "sxgBRsBVhPo", "tJCZCw2I1Lk", "tnbVA_Qv8nA", "uuMKKmi-haw", "vTLdYCYfg1A", "vWCPN_qvGh4", "vcbFO6c68xY", "vzCsYFnE2OM", "wbzv4Iy_bGQ", "wpKTaVUYFUA", "wq28DQiVO-8", "x8sqcgjqtBQ", "xJgXvjk6Wa4", "xnwxO_wUjC8", "y2S4umRR5oc", "y59MbR899RI", "yHLONags7Ps", "yahutvKx6vQ", "yf5DVtg-vjU", "yjvTmiJlTJE", "ziRbJg4w3W8", "zmTVH8A6lZY" ]
+  "shorts" : [ "-KxB_z5HEUY", "0PaX1ZEJkXE", "0WmtbS_ZgGg", "0ZqvxvecXEM", "21M2E7Ugqrw", "25p0SDaiDmI", "2B1N8j5ZO2g", "2NS7YOIT20M", "2Wm9OM6kHWY", "2udyOpSIOpw", "3AyOI_DjymM", "3KYWHdHfs5E", "3L78Fn4L-KQ", "3VBWQ6e9NpM", "45fVUuD9owU", "47owZK_H6ZY", "4CBp35oIEco", "4IDbT7v34jk", "4RFBnffdqTk", "4_O2OBqQSUA", "73h12ueZ9P4", "7jpKk_VpZRA", "8B09y3sIHcA", "8uN-7kAUpTk", "8uWgeiL-OR8", "90t1XSZXI2U", "9S9UNVME4tQ", "9aBbgZyhErk", "A2ZlLpGeYF0", "A_BuSmy7hvk", "C23h92PuJdY", "ChNwHH1Slyk", "D02vkzlsaKQ", "DPDtoczO1cE", "DZbMIfk3wM8", "DhT8RPkRYe4", "DmDqTefHWM0", "ETugI1_TKr0", "EZqaeauSSYw", "F2wE6D9Cwxo", "FDjIcUdpT8U", "FNFoDMbOBMg", "FdulTWCQfTQ", "GWtUXkUXezY", "H3QoqwGU2_E", "H5-JUndlPW8", "Hb-gca46_bg", "HdMSqgtD3yE", "Hf6TsYiopIM", "Hpuw221pcMA", "Ixu8ZK8ENio", "J1ugbLGIjT0", "J9bXhsZMG9k", "JpO1xa0NN5k", "KHW61Pw3vn8", "KJBBI5SkLgQ", "KQBygmRGtTM", "KbMfm62U4G4", "Ljs5tPckQlM", "LniA--xQUvE", "LqjuQQMHVJw", "LuVFCPV3AVE", "LviLcfX_qWM", "M0Wha6RdIPY", "MbmYmGRaFO0", "MeH0ivmDz5A", "NHQ1plrPB5c", "NOvx9jRmZME", "NRGlFwlzw30", "N_djt-XsdZs", "Nj-Kw9FZ-Vs", "OAaOcs4rC1s", "OyraC_WwubA", "P0mkJY4DIzo", "PdS6RBMfBCk", "Pjt59ulIaGg", "PuiM2awGqHo", "Pxb0PDKMbJo", "Q8fK7Pa5pXU", "QRXAO4lzz0k", "QXXxXIfr610", "QkbpRZ5jFo8", "Qp5JMH5aBl4", "RBqm-_HZckI", "RH5vUC9KlOs", "RJrYJ70uZkE", "Ro8btyplk7U", "S7fhzShnHxw", "S9IEOyHPOc0", "SsP25dSp6Gs", "Sz-rSzL2pGM", "TBDJX9M0AfM", "TFQakAJH6HE", "TRlYZ06JR0s", "V6QDeG9iD5k", "V89NJidQs1Y", "W8Ypm3MS50c", "WRL8lZnw9tA", "XA5M6alBlYc", "X_Z2sYRtEQw", "XcA2hqil034", "XsbLyD3ZBcs", "Y0Qc8WpY4tM", "YcbjNnylTm8", "YljdZUBvs9Y", "ZrB2d9l8LGY", "Zvv5pu2OeZA", "_pjajf-5eJg", "a792mHg66mI", "abSnPm8KesI", "bUIrCAHPFFQ", "bZvE9XrTLD4", "boC8-3tqdb8", "bxG6ifY0cik", "dKQLbWmM7Jw", "dUlEECmrveI", "djH8eWBTlCE", "dnDlZW3Jcdk", "dzJLnx0nl1o", "e3D1FHlwfwc", "eDcrmX7TNDc", "eFevIfscMVc", "eFnl-SnxpYk", "eHcph5zC-SQ", "eTZMVXvq1yA", "etp_3ntK23o", "fKYWemlL9rc", "fNGMDUcJv1E", "g3PMDDdPLJc", "gBuwkNsnQoI", "gNfCER2cAnc", "hFQFBLYdeZI", "hJ4VjlMWhrg", "iv_-3yw-cGA", "jX7F7Kh-qkM", "jd9709mCtk0", "jpWqkgomt7M", "k7H-9eZTnyY", "kzq9Tx8-xfE", "lQ_Crk2egQQ", "lRneS3XyVTo", "ltYoxdDGjsM", "lzedPyhUueg", "mCS5EvRYE2s", "mIAmR7iGAKA", "nF-fbILi_q8", "oE8HegdLjKc", "o_3fKlij9Zo", "obIiJgMzxR8", "pXPywSj7pdI", "pZwOqnTIrhc", "p_ZJnGwcTtY", "piTR9wKwDnQ", "pk3nsX3HglI", "q3_9wgmL4kU", "qY-3gqnh92s", "raWUwKT6Rh4", "rasIV4YYW20", "sdm8-0hN5QA", "sphT6eY3nP4", "ssXXB3aXBRA", "sxgBRsBVhPo", "tJCZCw2I1Lk", "tnbVA_Qv8nA", "uuMKKmi-haw", "vTLdYCYfg1A", "vWCPN_qvGh4", "vcbFO6c68xY", "vzCsYFnE2OM", "wbzv4Iy_bGQ", "wpKTaVUYFUA", "wq28DQiVO-8", "x8sqcgjqtBQ", "xJgXvjk6Wa4", "xnwxO_wUjC8", "y2S4umRR5oc", "y59MbR899RI", "yHLONags7Ps", "yahutvKx6vQ", "yf5DVtg-vjU", "yjvTmiJlTJE", "ziRbJg4w3W8", "zmTVH8A6lZY" ]
 }
