@@ -1,6 +1,6 @@
 ---
 title: "In Wasmtime's Slipstream: Native Wasm Speed from a Plain JAR"
-date: "2026-01-01"
+date: "2026-12-16"
 description: "Wasmtime still crossed the line first, but Redline finished in its slipstream, side by side with wazero, with no native library to install."
 authors:
   - "andrea-peruffo"
@@ -68,13 +68,17 @@ We didn't use a quiet lab machine. Everything ran on GitHub-hosted runners: shar
 
 Eleven of the benchmarks run long enough to measure well, between 45 ms and 5.6 s per iteration. On those, Redline ran at 73% to 81% of Wasmtime's speed, depending on the run: the geometric mean of its execution time came out at 1.23x to 1.37x Wasmtime's. wazero, a pure-Go runtime that also compiles Wasm to machine code, came in at 1.33x to 1.52x. The order of the averages was the same in every run: Wasmtime, then Redline, a little ahead of wazero.
 
-![Dot plot of four benchmark runs, each on a different GitHub-hosted runner. Wasmtime is the baseline at 1.0x in every run. Redline's geometric mean execution time is 1.37x, 1.23x, 1.36x and 1.36x Wasmtime's; wazero's is 1.49x, 1.33x, 1.46x and 1.52x.](redline-four-runs.png)
+{{< gallery cols="1" >}}
+redline-four-runs.png | | Dot plot of four benchmark runs, each on a different GitHub-hosted runner. Wasmtime is the baseline at 1.0x in every run. Redline's geometric mean execution time is 1.37x, 1.23x, 1.36x and 1.36x Wasmtime's; wazero's is 1.49x, 1.33x, 1.46x and 1.52x.
+{{< /gallery >}}
 
 The other five benchmarks take under 30 ms per iteration, and their timings scatter about three times as much. On those, Redline and wazero both came out ahead of Wasmtime on average, so counting them brings the averages down to 1.09x to 1.23x for Redline and 1.14x to 1.32x for wazero.
 
 Here are the actual timings from the fourth run. Redline came within 20% of Wasmtime on five of the eleven. The gap is widest on matrix, seqhash, sieve and ed25519, which trailed Wasmtime by 1.4x to 2.1x in every run, and on ctype in three runs out of four.
 
-![Dot plot, on a log scale, of execution time per iteration for 11 benchmarks in the fourth run, comparing Wasmtime, Redline and wazero. Redline's time divided by Wasmtime's ranges from 0.99x on random to 1.93x on matrix. For example, matrix takes 150 ms on Wasmtime and 289 ms on Redline, and ed25519 takes 2.85 s and 4.92 s.](redline-execution-time.png)
+{{< gallery cols="1" >}}
+redline-execution-time.jpg | | Dot plot, on a log scale, of execution time per iteration for 11 benchmarks in the fourth run, comparing Wasmtime, Redline and wazero. Redline's time divided by Wasmtime's ranges from 0.99x on random to 1.93x on matrix. For example, matrix takes 150 ms on Wasmtime and 289 ms on Redline, and ed25519 takes 2.85 s and 4.92 s.
+{{< /gallery >}}
 
 Some of the gap comes from the checks described above. Redline's code checks every memory access against the memory's current size, where Wasmtime, on 64-bit platforms, lets guard pages in virtual memory catch out-of-bounds accesses instead. It checks for interruption at every function entry and loop iteration, which Wasmtime's default configuration doesn't. And even a direct call goes through a table of function pointers, with a trap check when it returns. The pipelines differ too: Cranelift turns its own intermediate representation into machine code, and Redline feeds it through its own Wasm translator, written in Java, with an older Cranelift release than Wasmtime 51 uses. We haven't measured how much each of these costs, and that's where we're looking next.
 
