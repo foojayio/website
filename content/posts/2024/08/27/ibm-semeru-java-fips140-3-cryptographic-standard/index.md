@@ -4,7 +4,7 @@ date: "2024-08-27T08:55:26+00:00"
 description: "IBM Semeru Runtimes for Java 11+ includes FIPS 140-3 cryptography certified by the U.S. National Institute of Standards and Technology (NIST)."
 authors:
   - "laura-cowen"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Security"
 related_posts:

@@ -5,7 +5,7 @@ description: "A discussion on the usage of JDK Flight Recorder and that it’s p
 canonical: "https://blog.arkey.fr/2020/06/28/using-jdk-flight-recorder-and-jdk-mission-control/"
 authors:
   - "brice-dutheil"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "JDK Flight Recorder"
 related_posts:

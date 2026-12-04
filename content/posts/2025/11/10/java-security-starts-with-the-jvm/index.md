@@ -5,7 +5,7 @@ description: "When it comes to Java security, the first thing that comes to mind
 canonical: "https://www.azul.com/blog/java-security-starts-with-the-jvm/"
 authors:
   - "anthony-layton"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Core"
   - "Performance"

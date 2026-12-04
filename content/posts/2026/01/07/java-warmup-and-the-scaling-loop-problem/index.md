@@ -5,7 +5,7 @@ description: "In cloud environments with auto-scaling, a “scaling loop” can 
 canonical: "https://www.azul.com/blog/java-warmup-and-the-scaling-loop-problem/"
 authors:
   - "frankdelporte"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Performance"
 related_posts:

@@ -5,7 +5,7 @@ description: "The most significant new feature in JDK 15, and the only change to
 canonical: "https://www.azul.com/jdk-15-release-64-new-features-and-apis/"
 authors:
   - "simonritter"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Sealed Classes"
 related_posts:

@@ -4,7 +4,7 @@ date: "2021-09-24T09:15:05+00:00"
 description: "Learn how using compact strings can help you reclaim 25% of Java heap memory and lower your Cloud bills... very easily."
 authors:
   - "bazlur-rahman"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Core"
 related_posts:

@@ -4,7 +4,7 @@ date: "2023-09-14T14:17:33+00:00"
 description: "IBM extends availability for Semeru Runtimes V11 from Oct 2024 to Nov 2026. IBM Semeru Runtimes support page is now updated to reflect this."
 authors:
   - "laura-cowen"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Release Notes"
 related_posts:

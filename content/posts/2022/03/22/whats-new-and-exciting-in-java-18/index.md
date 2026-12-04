@@ -4,7 +4,7 @@ date: "2022-03-22T07:23:21+00:00"
 description: "Java 18 is here and in this article we explore the most important changes and, in my humble opinion, this release is an important one!"
 authors:
   - "miro-wengner"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Release Notes"
 related_posts:

@@ -4,7 +4,7 @@ date: "2021-12-24T16:23:07+00:00"
 description: "Santa Claus has issued a security advisory for the popular holiday celebration."
 authors:
   - "erikcostlow"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Foojay"
 related_posts:

@@ -4,7 +4,7 @@ date: "2021-01-22T08:03:25+00:00"
 description: "Now that 2021 is well underway, many prominent Java developers have taken the time to predict what 2021 may bring to the Java universe!"
 authors:
   - "kevinfarnham"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Performance"
   - "Security"

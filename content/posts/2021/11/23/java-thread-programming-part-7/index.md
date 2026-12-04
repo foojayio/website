@@ -4,7 +4,7 @@ date: "2021-11-23T10:10:53+00:00"
 description: "Can we create as many Java threads as we want? I will try to come up with an answer via an exercise, so bear with me!"
 authors:
   - "bazlur-rahman"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Tutorials"
 related_posts:

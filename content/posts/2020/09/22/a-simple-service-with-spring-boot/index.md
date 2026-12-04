@@ -4,7 +4,7 @@ date: "2020-09-22T12:59:42+00:00"
 description: "How to create a simple Web Service using Spring Boot, making it effortless to develop Web Services, so long as the appropriate dependencies are in place."
 authors:
   - "josh-juneau"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Beginner"
   - "Spring"

@@ -4,7 +4,7 @@ date: "2021-02-23T15:19:02+00:00"
 description: "Did you know \"var\" won’t work with a null assignment because no specific type can be inferred and we cannot declare a variable of null type?"
 authors:
   - "simonritter"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Core"
 related_posts:

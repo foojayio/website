@@ -5,7 +5,7 @@ description: "In this part, we continue with even more harmful attacks and show 
 canonical: "https://snyk.io/blog/serialization-and-deserialization-in-java/"
 authors:
   - "bmvermeer"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Security"
 related_posts:

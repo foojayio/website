@@ -4,7 +4,7 @@ date: "2020-08-10T11:33:00+00:00"
 description: "Every advance in creating a better performing JVM will increase the performance of every program ever developed in any JVM language."
 authors:
   - "kevinfarnham"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Opinion"
 related_posts:

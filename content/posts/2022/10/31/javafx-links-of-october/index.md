@@ -4,7 +4,7 @@ date: "2022-10-31T16:15:24+00:00"
 description: "When I (re)started the JavaFX Links Of The Week in September, I was wondering if there would be enough material to share every week..."
 authors:
   - "frankdelporte"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "JavaFX"
 related_posts:

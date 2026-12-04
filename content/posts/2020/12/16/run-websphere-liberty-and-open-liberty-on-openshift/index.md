@@ -4,6 +4,7 @@ date: "2020-12-16T14:45:23+00:00"
 description: "We are very happy to announce the availability of initial guidance to run IBM WebSphere Liberty and Open Liberty on Azure Red Hat OpenShift."
 authors:
   - "m-reza-rahman"
+image: "header-card.jpg"
 categories:
   - "Release Notes"
 related_posts:

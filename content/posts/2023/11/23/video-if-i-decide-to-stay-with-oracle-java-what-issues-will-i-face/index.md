@@ -5,7 +5,7 @@ description: "Simon Ritter and Gerrit Grunwald answer a question that they hear 
 authors:
   - "gerrit-grunwald"
   - "simonritter"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Core"
   - "Videos"

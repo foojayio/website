@@ -4,7 +4,7 @@ date: "2021-02-09T07:39:53+00:00"
 description: "For Java developers and architects who design, build, and run applications, there are two core take-aways to the SolarWinds hack..."
 authors:
   - "erikcostlow"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "JDK Flight Recorder"
   - "Security"

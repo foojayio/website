@@ -5,7 +5,7 @@ description: "The new throughput management mechanism in JFR gets fine details a
 canonical: "https://withent.blogspot.com/2021/01/improved-jfr-allocation-profiling-in.html"
 authors:
   - "jaroslav-bachorik"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "JDK Flight Recorder"
 related_posts:

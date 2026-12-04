@@ -5,7 +5,7 @@ description: "This is the fourth blog post in a series on faster Java applicatio
 canonical: "https://www.azul.com/blog/improve-your-java-applications-startup-and-compilation-speed-with-optimizer-hub/"
 authors:
   - "frankdelporte"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Performance"
 related_posts:

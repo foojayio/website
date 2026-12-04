@@ -5,7 +5,7 @@ description: "The first rule of password hashing algorithms is: Don't write your
 canonical: "https://snyk.io/blog/password-hashing-java-applications/"
 authors:
   - "bmvermeer"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Security"
 related_posts:

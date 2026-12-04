@@ -4,7 +4,7 @@ date: "2024-10-23T09:37:04+00:00"
 description: "JEP-477 can be considered an example of the symbiotic development of multiple JEPs together, similar to the result of the development of the Java platform."
 authors:
   - "miro-wengner"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Beginner"
   - "JDK 23"

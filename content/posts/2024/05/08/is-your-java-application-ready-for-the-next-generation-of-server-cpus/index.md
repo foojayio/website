@@ -4,7 +4,7 @@ date: "2024-05-08T08:03:53+00:00"
 description: "With every major cloud provider now offering Arm-based instances, it’s time to start looking at what you need to do to migrate your Java applications to Aarch64."
 authors:
   - "michael-hall"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Cloud"
   - "DevOps"

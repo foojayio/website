@@ -4,7 +4,7 @@ date: "2021-11-30T10:29:17+00:00"
 description: "JReleaser streamlines releases, creating GitHub/GitLab/Gitea releases and packaging binaries for Homebrew, Snapcraft, Docker, and more!"
 authors:
   - "gerrit-grunwald"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "DevOps"
   - "Release Notes"

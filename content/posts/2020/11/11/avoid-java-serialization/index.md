@@ -4,7 +4,7 @@ date: "2020-11-11T08:48:37+00:00"
 description: "If you need to Deserialize an inputstream yourself, you should use an ObjectsInputStream with restrictions."
 authors:
   - "bmvermeer"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Security"
 related_posts:

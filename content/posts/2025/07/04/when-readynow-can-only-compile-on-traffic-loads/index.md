@@ -5,7 +5,7 @@ description: "This is the fifth and final blog post in a series on faster Java a
 canonical: "https://www.azul.com/blog/when-readynow-can-only-compile-on-traffic-loads/"
 authors:
   - "frankdelporte"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Performance"
 related_posts:

@@ -4,7 +4,7 @@ date: "2020-12-30T09:03:00+00:00"
 description: "Wrapping up a series with a list of brief predictions from a wide variety of leading members of the Java community!"
 authors:
   - "geertjan-wielenga"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Opinion"
 related_posts:

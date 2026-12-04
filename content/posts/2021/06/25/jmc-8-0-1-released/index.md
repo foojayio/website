@@ -4,7 +4,7 @@ date: "2021-06-25T18:10:26+00:00"
 description: "The 8.0.1-ga tag was just set in the jmc8 repository on GitHub, a patch update release, and will therefore not include any new features."
 authors:
   - "hirt"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "JDK Flight Recorder"
   - "Release Notes"

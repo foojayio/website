@@ -4,7 +4,7 @@ date: "2021-05-25T12:10:16+00:00"
 description: "Changelog and release notes. Learn More."
 authors:
   - "almasbaimagambetov"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Game Development"
   - "JavaFX"

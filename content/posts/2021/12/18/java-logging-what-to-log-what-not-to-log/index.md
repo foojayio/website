@@ -5,7 +5,7 @@ description: "A pragmatic guide to Java logging—what should we log, what shoul
 canonical: "https://snyk.io/blog/java-logging-what-should-you-log-and-what-not/"
 authors:
   - "bmvermeer"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Security"
 related_posts:

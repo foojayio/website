@@ -4,7 +4,7 @@ date: "2025-11-07T05:58:39+00:00"
 description: "You learn by comparing to what you already know. I was recently bitten by assuming Rust worked as Java regarding transitive dependency version resolution."
 authors:
   - "nicolas-frankel"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Dependency Management"
 related_posts:

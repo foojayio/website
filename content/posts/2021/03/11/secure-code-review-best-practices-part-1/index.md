@@ -5,7 +5,7 @@ description: "Code reviews are hard to do well. Particularly when you’re not e
 canonical: "https://snyk.io/blog/secure-code-review/"
 authors:
   - "bmvermeer"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Security"
 related_posts:

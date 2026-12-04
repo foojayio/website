@@ -4,7 +4,7 @@ date: "2023-08-17T14:00:34+00:00"
 description: "Erik Österlund summed up the problems with my previous JEP proposal quite nicely, and here are my responses!"
 authors:
   - "johannes-bechberger"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Core"
 related_posts:

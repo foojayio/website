@@ -5,7 +5,7 @@ description: "In the two previous articles, I described Vue and Alpine. We confi
 canonical: "https://blog.frankel.ch/ajax-ssr/5/"
 authors:
   - "nicolas-frankel"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Research"
 related_posts:

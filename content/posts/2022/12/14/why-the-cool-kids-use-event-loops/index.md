@@ -4,7 +4,7 @@ date: "2022-12-14T10:17:48+00:00"
 description: "Check out some of the key points to consider, as well as a full code sample, when choosing to use event Loops!"
 authors:
   - "rob-austin"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Core"
 related_posts:

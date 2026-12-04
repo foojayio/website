@@ -5,7 +5,7 @@ description: "Sometimes you need to make code more trivial to see the higher-lev
 canonical: "https://bmuskalla.github.io/blog/2021-06-28-simplify-protocol/"
 authors:
   - "bmuskalla"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Tutorials"
 related_posts:

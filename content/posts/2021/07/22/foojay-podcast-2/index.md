@@ -6,7 +6,7 @@ authors:
   - "erikcostlow"
   - "frankdelporte"
   - "johan-vos"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Foojay"
   - "Pi4J"

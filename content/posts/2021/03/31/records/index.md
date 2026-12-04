@@ -5,7 +5,7 @@ description: "Record classes provide a way to model data in Java, simplifying co
 canonical: "https://jfeatures.com/blog/records"
 authors:
   - "vipin-sharma"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Records"
 related_posts:

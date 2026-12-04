@@ -4,7 +4,7 @@ date: "2020-07-22T13:07:29+00:00"
 description: "Everything about JVM vendors & OpenJDK distributions, upgrading from one Java release to the next, and information on where to get the JDK Flight Recorder."
 authors:
   - "hirt"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Core"
 related_posts:

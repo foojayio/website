@@ -4,7 +4,7 @@ date: "2025-01-09T11:49:51+00:00"
 description: "We often hear the phrase \"Make the life of your client easier\". But, what about the developers? Make the life of your developer client's easier with smart builders."
 authors:
   - "maximillian-arruda"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Tutorials"
 related_posts:

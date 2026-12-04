@@ -4,7 +4,7 @@ date: "2021-07-20T11:23:27+00:00"
 description: "The FXGL game engine is now at 11.17. Most of the changes in this release focus on internal code quality and fixes."
 authors:
   - "almasbaimagambetov"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Game Development"
   - "JavaFX"

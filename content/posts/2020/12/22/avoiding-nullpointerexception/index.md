@@ -5,7 +5,7 @@ description: "The terrible NullPointerException (NPE) is the most frequent Java 
 canonical: "https://victorrentea.ro/blog/avoiding-null-pointer-exception/"
 authors:
   - "victor-rentea"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Core"
 related_posts:

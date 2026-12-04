@@ -4,7 +4,7 @@ date: "2023-09-14T14:09:56+00:00"
 description: "How to test your application architecture, and make life easier for those joining the team later on."
 authors:
   - "simon-verhoeven"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Testing"
   - "Tutorials"

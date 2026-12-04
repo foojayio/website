@@ -4,6 +4,7 @@ date: "2022-01-24T11:25:13+00:00"
 description: "There are some edge cases where you want to access Spring Beans in a static method, while you should always try to avoid this."
 authors:
   - "tom-cools"
+image: "header-card.jpg"
 categories:
   - "Spring"
 related_posts:

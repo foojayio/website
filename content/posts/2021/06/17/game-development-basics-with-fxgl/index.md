@@ -4,7 +4,7 @@ date: "2021-06-17T08:48:28+00:00"
 description: "Learn the fundamental concepts of FXGL to abstract away complex details that are present in modern games and help simplify development."
 authors:
   - "almasbaimagambetov"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Game Development"
   - "JavaFX"

@@ -4,7 +4,7 @@ date: "2020-10-05T06:14:16+00:00"
 description: "The Java virtual machine is a system whereby any code could be run on any machine or operating system that supports a JVM."
 authors:
   - "kevinfarnham"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Opinion"
 related_posts:

@@ -4,7 +4,7 @@ date: "2025-09-30T13:23:18+00:00"
 description: "Last time, we created a vector search index in a local MongoDB Atlas cluster. Now, let’s put it to work with a real case: building an AI-powered movie recommender that suggests films similar to The Matrix–without any shared keywords."
 authors:
   - "arekborucki"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "AI"
   - "Mongo"

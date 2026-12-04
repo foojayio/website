@@ -4,7 +4,7 @@ date: "2020-10-16T14:03:40+00:00"
 description: "Unlike sealed classes, hidden classes (JEP 371) are a JVM rather than a language-level feature, aiming not to change the Java language."
 authors:
   - "simonritter"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "JEPs"
 related_posts:

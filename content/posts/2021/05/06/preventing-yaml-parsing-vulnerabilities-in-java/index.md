@@ -5,7 +5,7 @@ description: "With anchors, you can create a YAML bomb! The tremendous amount of
 canonical: "https://snyk.io/blog/java-yaml-parser-with-snakeyaml/"
 authors:
   - "bmvermeer"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Kubernetes"
   - "Security"

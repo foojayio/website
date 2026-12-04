@@ -5,6 +5,7 @@ description: "We are delighted to announce the availability of a major release f
 canonical: "https://techcommunity.microsoft.com/t5/azure-marketplace/weblogic-on-azure-virtual-machines-major-release-available/ba-p/1681175"
 authors:
   - "m-reza-rahman"
+image: "header-card.jpg"
 categories:
   - "Release Notes"
 related_posts:

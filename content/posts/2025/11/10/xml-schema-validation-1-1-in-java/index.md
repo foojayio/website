@@ -5,7 +5,7 @@ description: "This week, I received an interesting task: dusting off a legacy Ja
 canonical: "https://blog.frankel.ch/xml-schema-validation-1-1/"
 authors:
   - "nicolas-frankel"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Core"
 related_posts:

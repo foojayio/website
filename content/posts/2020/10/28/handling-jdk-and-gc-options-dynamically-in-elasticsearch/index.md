@@ -4,7 +4,7 @@ date: "2020-10-28T07:48:08+00:00"
 description: "We dive into the startup of Elasticsearch, parse configurable JVM options, and ergonomically switch between JVM options on startup."
 authors:
   - "alexander-reelsen"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Elastic"
 related_posts:

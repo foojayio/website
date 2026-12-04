@@ -4,7 +4,7 @@ date: "2022-02-07T12:23:15+00:00"
 description: "Java on Raspberry Pi has always been possible, but SDKMAN makes the getting-started process a lot easier. It's as easy as pi..."
 authors:
   - "frankdelporte"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Embedded"
   - "Raspberry Pi"

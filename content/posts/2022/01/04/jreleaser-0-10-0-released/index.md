@@ -4,7 +4,7 @@ date: "2022-01-04T13:30:48+00:00"
 description: "JReleaser v0.10.0 is the last push towards 1.0.0. We'll concentrate on bug fixing and polishing from now on."
 authors:
   - "gerrit-grunwald"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "DevOps"
   - "Release Notes"

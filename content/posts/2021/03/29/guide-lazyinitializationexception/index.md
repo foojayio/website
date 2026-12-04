@@ -5,7 +5,7 @@ description: "Posts that have been written about Hibernate's LazyInitializationE
 canonical: "https://blog.frankel.ch/guide-lazyinitializationexception/"
 authors:
   - "nicolas-frankel"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Performance"
 related_posts:

@@ -4,7 +4,7 @@ date: "2021-03-10T18:20:13+00:00"
 description: "In the previous post, I briefly introduced unified logging and a simple GC configuration. For the savvy GC tuners, there are many options."
 authors:
   - "brice-dutheil"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Core"
 related_posts:

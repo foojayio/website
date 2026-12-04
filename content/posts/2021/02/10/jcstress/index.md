@@ -5,7 +5,7 @@ description: "Writing concurrent programs is hard, testing concurrent programs i
 canonical: "https://jfeatures.com/blog/jcstress"
 authors:
   - "vipin-sharma"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Tools"
 related_posts:

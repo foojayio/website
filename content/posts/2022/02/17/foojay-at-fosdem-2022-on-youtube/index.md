@@ -4,7 +4,7 @@ date: "2022-02-17T09:52:49+00:00"
 description: "Last weekend, FOSDEM 2022 was held, with the Friends Of OpenJDK putting together an awesome program on the tools and editors around OpenJDK."
 authors:
   - "geertjan-wielenga"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Events"
 related_posts:

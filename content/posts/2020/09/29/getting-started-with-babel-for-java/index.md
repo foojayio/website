@@ -5,7 +5,7 @@ description: "Introdudcing frgaal, a retrofitting Java compiler, letting you use
 canonical: "https://medium.com/@toni.epple/use-next-generation-java-today-d3394efb8c24"
 authors:
   - "eppleton"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Tutorials"
 related_posts:

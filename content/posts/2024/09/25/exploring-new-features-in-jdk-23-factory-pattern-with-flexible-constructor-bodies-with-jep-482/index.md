@@ -4,7 +4,7 @@ date: "2024-09-25T11:14:01+00:00"
 description: "Let's take a look at one particular brand new preview feature added to the latest JDK release 23 [2], JEP-482: Flexible Constructor Bodies in its second iteration."
 authors:
   - "miro-wengner"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "JEPs"
 related_posts:

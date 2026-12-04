@@ -5,7 +5,7 @@ description: "I think the Java community handled this crisis poorly and needs to
 canonical: "https://betterprojectsfaster.com/guide/java-full-stack-report-2022-01-editorial"
 authors:
   - "karsten-silz"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Security"
 related_posts:

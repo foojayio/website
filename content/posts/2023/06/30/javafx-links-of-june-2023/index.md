@@ -5,7 +5,7 @@ description: "Again a lot has been shared this month in the jfx-central.com #Lin
 canonical: "https://webtechie.be/post/2023-06-30-javafx-links-of-june-2023/"
 authors:
   - "frankdelporte"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "JavaFX"
 related_posts:

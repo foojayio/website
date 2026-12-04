@@ -4,7 +4,7 @@ date: "2021-12-14T11:14:33+00:00"
 description: "Let's continue the discussion and share a few more thread-safe classes that we can use in our day-to-day coding!"
 authors:
   - "bazlur-rahman"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Tutorials"
 related_posts:

@@ -5,7 +5,7 @@ description: "To celebrate the OpenJDK and Foojay.io, we’re kicking off the Vi
 authors:
   - "ari-waller"
   - "geertjan-wielenga"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Campaigns"
   - "Events"

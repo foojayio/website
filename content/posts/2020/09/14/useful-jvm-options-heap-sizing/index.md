@@ -5,7 +5,7 @@ description: "The HotSpot JVM has a lot of options available. I have summed up h
 canonical: "https://jpbempel.github.io/2012/11/15/the-useful-jvm-options.html"
 authors:
   - "jpbempel"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Performance"
 related_posts:

@@ -5,7 +5,7 @@ description: "Java 14 (Java SE 14) and its Java Development Kit 14 (JDK 14) is n
 canonical: "https://www.azul.com/blog/whats-new-in-jdk14-latest-release/"
 authors:
   - "simonritter"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Performance"
 related_posts:

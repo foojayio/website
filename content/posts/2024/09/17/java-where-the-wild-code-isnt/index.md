@@ -4,7 +4,7 @@ date: "2024-09-17T08:41:00+00:00"
 description: "The OpenJDK community has made Java safer for users and developers while making it easier to design, build, and run applications quickly."
 authors:
   - "erikcostlow"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Security"
 related_posts:

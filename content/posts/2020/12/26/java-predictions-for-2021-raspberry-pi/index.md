@@ -4,7 +4,7 @@ date: "2020-12-26T09:06:38+00:00"
 description: "To celebrate Java and predict highlights for 2021, several key Foojay participants will share their thoughts, starting with Frank Delporte!"
 authors:
   - "frankdelporte"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "JavaFX"
   - "Pi4J"

@@ -4,7 +4,7 @@ date: "2020-11-23T08:14:52+00:00"
 description: "Tip: By distinguishing between the SQL code and the parameter data, the query can’t be hijacked by malicious input."
 authors:
   - "bmvermeer"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Security"
 related_posts:

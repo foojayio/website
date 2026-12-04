@@ -4,7 +4,7 @@ date: "2022-11-23T12:37:13+00:00"
 description: "While having a class that directly extends Throwable is surprising, it is allowed and is also useful for providing additional information."
 authors:
   - "peter-lawrey"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Developer Tools"
   - "Java Core"

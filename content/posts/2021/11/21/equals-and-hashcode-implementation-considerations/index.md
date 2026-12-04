@@ -5,7 +5,7 @@ description: "I always struggled with how to implement equals and hashcode, unti
 canonical: "https://www.wimdeblauwe.com/blog/2021/04/26/equals-and-hashcode-implementation-considerations/"
 authors:
   - "wim-deblauwe"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Core"
 related_posts:

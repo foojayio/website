@@ -5,7 +5,7 @@ description: "On Dec.10, 2021, a new, critical Log4j vulnerability was disclos
 canonical: "https://snyk.io/blog/log4j-rce-log4shell-vulnerability-cve-2021-4428/"
 authors:
   - "bmvermeer"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Security"
 related_posts:

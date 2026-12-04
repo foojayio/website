@@ -4,7 +4,7 @@ date: "2021-12-22T09:23:41+00:00"
 description: "Let's learn about BlockingQueue, one of the essential concurrent collections available in the concurrent package in the JDK."
 authors:
   - "bazlur-rahman"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Core"
 related_posts:

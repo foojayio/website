@@ -4,7 +4,7 @@ date: "2021-05-22T07:43:06+00:00"
 description: "SecurityManager, foundation to build secure software, on its own is insufficient to limit users & software to the least privilege principle."
 authors:
   - "peter-firmstone"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "JEPs"
   - "Security"

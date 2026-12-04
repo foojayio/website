@@ -5,7 +5,7 @@ description: "Recently, we described several criteria to look at to choose a cac
 canonical: "https://blog.frankel.ch/choose-cache/2/"
 authors:
   - "nicolas-frankel"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Performance"
 related_posts:

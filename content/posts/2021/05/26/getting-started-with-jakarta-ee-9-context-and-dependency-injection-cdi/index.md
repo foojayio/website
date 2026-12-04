@@ -6,7 +6,7 @@ canonical: "https://blog.payara.fish/getting-started-with-jakarta-ee-9-context-a
 authors:
   - "jadon-ortlepp"
   - "rudy-de-busscher"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Jakarta EE"
   - "Microservices"

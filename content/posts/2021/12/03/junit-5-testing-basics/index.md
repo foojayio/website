@@ -5,7 +5,7 @@ description: "Continuing the series on JUnit 5, this artcle shows examples of a 
 canonical: "https://cguntur.me/2019/07/13/using-junit5-part-2/"
 authors:
   - "c-guntur"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Testing"
 related_posts:

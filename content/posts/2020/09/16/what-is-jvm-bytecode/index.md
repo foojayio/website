@@ -4,7 +4,7 @@ date: "2020-09-16T03:55:43+00:00"
 description: "Everyone who programs in Java is familiar with the term \"bytecode\". But how many of us understand what JDK bytecode actually is?"
 authors:
   - "kevinfarnham"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Performance"
 related_posts:

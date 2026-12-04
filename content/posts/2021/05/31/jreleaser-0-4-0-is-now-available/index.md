@@ -4,7 +4,7 @@ date: "2021-05-31T20:11:44+00:00"
 description: "JReleaser streamlines releases for Homebrew, Snapcraft, Docker, Chocolatey, JBang, Twitter, SdkMan, Zulip, Gitter, Slack, Teams, etc."
 authors:
   - "andres-almiray"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Release Notes"
 related_posts:

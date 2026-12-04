@@ -4,7 +4,7 @@ date: "2021-02-24T08:34:58+00:00"
 description: "Modules, Modules, Modules, Modules, everywhere... when will you publish your first Java module to Maven Central?"
 authors:
   - "sormuras"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Core"
 related_posts:

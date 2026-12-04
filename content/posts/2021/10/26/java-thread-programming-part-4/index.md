@@ -4,7 +4,7 @@ date: "2021-10-26T13:04:40+00:00"
 description: "We need to be very careful when using the \"volatile\" keyword, and we should use it only where it’s required, and definitely not everywhere."
 authors:
   - "bazlur-rahman"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Core"
 related_posts:

@@ -4,7 +4,7 @@ date: "2021-06-21T08:22:42+00:00"
 description: "To get a general idea of what the community would like to see in JavaFX in the future, I have asked developers to share their thoughts!"
 authors:
   - "almasbaimagambetov"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "JavaFX"
   - "Research"

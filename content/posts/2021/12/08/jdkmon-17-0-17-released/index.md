@@ -4,7 +4,7 @@ date: "2021-12-08T09:11:22+00:00"
 description: "Point JDKMon to the folder where all your JavaFX SDK's are installed and it will check if there are any updates available."
 authors:
   - "gerrit-grunwald"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Developer Tools"
   - "JavaFX"

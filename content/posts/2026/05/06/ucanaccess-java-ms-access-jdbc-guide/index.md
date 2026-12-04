@@ -5,7 +5,7 @@ updated: "2026-10-23T20:00:00+00:00"
 description: "Learn how to connect Java applications to Microsoft Access (.accdb/.mdb) using UCanAccess. A pure-Java, open-source JDBC driver for cross-platform database access."
 authors:
   - "markus-spann"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Databases"
   - "Java Core"

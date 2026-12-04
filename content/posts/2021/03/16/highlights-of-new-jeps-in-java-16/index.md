@@ -4,7 +4,7 @@ date: "2021-03-16T18:02:43+00:00"
 description: "The JDK Enhancement Proposal (or JEP) is a community process for proposals for enhancements to the OpenJDK. Which ones made it into Java 16?"
 authors:
   - "geertjan-wielenga"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Records"
   - "Sealed Classes"

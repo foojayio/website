@@ -4,7 +4,7 @@ date: "2023-01-24T15:27:51+00:00"
 description: "Java bytecode may be modified to provide functionality, profile code, or obfuscate it. We'll examine examples in this brief article."
 authors:
   - "bazlur-rahman"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Core"
 related_posts:

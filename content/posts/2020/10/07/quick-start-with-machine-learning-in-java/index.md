@@ -4,7 +4,7 @@ date: "2020-10-07T01:21:00+00:00"
 description: "So you're a Java developer and you want to do some machine learning. Meet JSR 381, a standard Java API for Visual Recognition using machine learning."
 authors:
   - "zoran-sevarac"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Deep Netts"
   - "Machine Learning"

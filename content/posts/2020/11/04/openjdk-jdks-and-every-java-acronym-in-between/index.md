@@ -5,7 +5,7 @@ description: "The Java SE landscape is strewn with acronyms picked up over the l
 canonical: "https://www.helenjoscott.com/posts/the-java-ecosystem"
 authors:
   - "helenjoscott"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Core"
 related_posts:

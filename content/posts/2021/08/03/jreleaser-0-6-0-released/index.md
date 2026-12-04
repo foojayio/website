@@ -4,7 +4,7 @@ date: "2021-08-03T18:15:49+00:00"
 description: "JReleaser is a tool that streamlines creating releases for [Java] projects. It can create a GitHub/GitLab/Gitea release, and much much more!"
 authors:
   - "andres-almiray"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "DevOps"
   - "Release Notes"

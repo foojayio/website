@@ -4,7 +4,7 @@ date: "2021-10-07T10:07:29+00:00"
 description: "To be able to execute a piece of code requires an execution environment. In Java, a thread is an executing environment."
 authors:
   - "bazlur-rahman"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Core"
 related_posts:

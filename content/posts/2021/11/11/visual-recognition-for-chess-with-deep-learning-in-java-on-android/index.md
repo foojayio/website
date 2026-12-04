@@ -5,7 +5,7 @@ description: "Learn about Deep Netts, a lightweight Java-native library, easy to
 authors:
   - "krasimir-topchiyski"
   - "zoran-sevarac"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Deep Netts"
   - "Machine Learning"

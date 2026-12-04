@@ -5,7 +5,7 @@ description: "When you containerize a Java application, make sure your base JDK 
 canonical: "https://spring-gcp.saturnism.me/deployment/docker/container-awareness"
 authors:
   - "saturnism"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Performance"
 related_posts:

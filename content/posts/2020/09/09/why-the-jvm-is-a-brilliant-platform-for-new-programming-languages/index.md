@@ -4,7 +4,7 @@ date: "2020-09-09T05:07:34+00:00"
 description: "The capability of the JVM to overcome problems related to hardware and operating systems is why we're seeing inventions of new languages on top of the JVM."
 authors:
   - "kevinfarnham"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Performance"
 related_posts:

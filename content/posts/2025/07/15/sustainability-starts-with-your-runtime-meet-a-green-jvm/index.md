@@ -5,7 +5,7 @@ description: "Whether you’re a sustainability lead, a FinOps architect, or a J
 canonical: "https://www.azul.com/blog/sustainability-starts-with-your-runtime-meet-a-green-jvm/"
 authors:
   - "anthony-layton"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Cloud"
   - "Java Core"

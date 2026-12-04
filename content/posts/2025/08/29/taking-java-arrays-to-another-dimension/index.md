@@ -5,7 +5,7 @@ description: "Explore the intricacies of Java’s multidimensional arrays with t
 canonical: "https://thenewstack.io/multi-dimensional-array-java/"
 authors:
   - "simonritter"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Beginner"
   - "Java Core"

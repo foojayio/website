@@ -4,7 +4,7 @@ date: "2020-08-28T05:45:52+00:00"
 description: "PDF files are the world's most common file format, defining 70% of the world's documents. But they are also complex and poorly supported by Java. Tips!"
 authors:
   - "mark-stephens"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Library"
 related_posts:

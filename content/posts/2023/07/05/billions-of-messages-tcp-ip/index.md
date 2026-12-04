@@ -4,7 +4,7 @@ date: "2023-07-05T21:05:08+00:00"
 description: "Chronicle Wire has had new features added to permit communication with other components across a TCP/IP network."
 authors:
   - "george-ball"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Core"
   - "JavaFX"

@@ -4,7 +4,7 @@ date: "2023-07-26T13:00:04+00:00"
 description: "On placing a higher value on things that you've either made yourself, or to which you’ve contributed towards making!"
 authors:
   - "peter-lawrey"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Chronicle Software"
   - "Opinion"

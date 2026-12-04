@@ -5,7 +5,7 @@ description: "I thought it’d be fun to write a post that provides people with 
 canonical: "https://developer.okta.com/blog/2018/12/11/learning-java-first-language"
 authors:
   - "matt-raible"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Tutorials"
 related_posts:

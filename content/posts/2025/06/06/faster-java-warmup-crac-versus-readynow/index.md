@@ -5,7 +5,7 @@ description: "This is the first blog post in a series on faster Java application
 canonical: "https://www.azul.com/blog/faster-warmup-of-your-java-applications-crac-versus-readynow/"
 authors:
   - "frankdelporte"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "CRaC"
   - "Performance"

@@ -4,7 +4,7 @@ date: "2022-01-03T10:43:05+00:00"
 description: "Game developers unite around Java and JavaFX! Version 17 of the FXGL game engine brings a number of improvements in many areas."
 authors:
   - "almasbaimagambetov"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Game Development"
   - "JavaFX"

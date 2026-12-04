@@ -4,7 +4,7 @@ date: "2021-08-21T07:41:59+00:00"
 description: "One of the things that distinguishes a decent API from one that is a pleasure to work with is robust error handling."
 authors:
   - "wim-deblauwe"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Spring"
 related_posts:

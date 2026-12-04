@@ -4,7 +4,7 @@ date: "2026-03-25T08:30:21+00:00"
 description: "Grails graduated to a Top-Level Apache project in 2025. Here's what the 18-month migration, Grails 7 release, and Spring Boot alignment mean for teams still running it."
 authors:
   - "steve-poole"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Developer Tools"
   - "Interviews"

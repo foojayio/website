@@ -5,6 +5,7 @@ description: "Our research team found a correlation between socially trending vu
 canonical: "https://snyk.io/blog/snyk-social-trends-fix-security-vulnerabilities/"
 authors:
   - "bmvermeer"
+image: "header-card.jpg"
 categories:
   - "Security"
   - "Snyk"

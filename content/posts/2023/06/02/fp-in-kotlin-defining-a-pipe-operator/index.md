@@ -4,7 +4,7 @@ date: "2023-06-02T15:18:13+00:00"
 description: "There's no support for the pipe operator |> in Kotlin, so we have to come up with a custom and clean implementation for this function."
 authors:
   - "tobias-briones"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Kotlin"
 related_posts:

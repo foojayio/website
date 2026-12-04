@@ -5,7 +5,7 @@ description: "In this short video, Rudy de Busscher demonstrates how to use Micr
 canonical: "https://blog.payara.fish/microprofile-opentracing-with-jaeger"
 authors:
   - "jadon-ortlepp"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Microservices"
   - "Videos"

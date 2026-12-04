@@ -4,7 +4,7 @@ date: "2022-10-12T14:15:06+00:00"
 description: "Learn the basics of serialization in an article that discusses some of the key advantages of the open source Chronicle Wire."
 authors:
   - "rob-austin"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "DevOps"
   - "Java Core"

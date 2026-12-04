@@ -5,7 +5,7 @@ description: "To celebrate the OpenJDK and Foojay.io as a community platform for
 authors:
   - "ari-waller"
   - "geertjan-wielenga"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Apache Cassandra"
   - "Campaigns"

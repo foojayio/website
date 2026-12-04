@@ -4,7 +4,7 @@ date: "2022-12-05T12:02:21+00:00"
 description: "Let's virtually travel to a Java User Group (JUG) to learn how they organize their events and learn from their experiences!"
 authors:
   - "frankdelporte"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Foojay"
   - "JUGs"

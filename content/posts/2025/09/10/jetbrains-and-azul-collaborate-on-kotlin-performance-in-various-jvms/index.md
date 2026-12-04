@@ -5,7 +5,7 @@ description: "On May 20, JetBrains and Azul announced a strategic technical col
 canonical: "https://www.azul.com/blog/jetbrains-and-azul-collaborate-on-kotlin-performance-in-various-jvms/"
 authors:
   - "jiri-holusa"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Developer Tools"
   - "Events"

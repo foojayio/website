@@ -4,7 +4,7 @@ date: "2025-07-16T06:45:38+00:00"
 description: "Spring Boot API documentation with Redocusaurus: from exporting your OpenAPI spec to setting up a beautiful developer portal in minutes."
 authors:
   - "vincent-vauban"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Spring"
 related_posts:

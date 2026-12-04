@@ -4,7 +4,7 @@ date: "2020-12-17T15:31:43+00:00"
 description: "Organizations included in setting up the Foojay dev room, all active on Foojay.io in one way or another, are Azul, JFrog, Payara, and Snyk."
 authors:
   - "geertjan-wielenga"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Foojay"
 related_posts:

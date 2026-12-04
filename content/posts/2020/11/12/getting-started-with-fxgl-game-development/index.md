@@ -6,7 +6,7 @@ canonical: "https://webtechie.be/post/2020-05-07-getting-started-with-fxgl/"
 authors:
   - "almasbaimagambetov"
   - "frankdelporte"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Game Development"
   - "JavaFX"

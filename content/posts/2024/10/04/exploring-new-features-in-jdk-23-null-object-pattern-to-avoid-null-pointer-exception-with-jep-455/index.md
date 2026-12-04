@@ -4,7 +4,7 @@ date: "2024-10-04T06:19:18+00:00"
 description: "A null object pattern, in our case a NULL_SENSOR instance, can easily contribute to the process flow of a running program while remaining consistent and type-safe."
 authors:
   - "miro-wengner"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "JEPs"
 related_posts:

@@ -4,7 +4,7 @@ date: "2020-07-02T14:12:00+00:00"
 description: "As a language, Java has evolved over the last 25 years in a way that has provided excellent backwards compatibility. Here's an overview of the highlights!"
 authors:
   - "simonritter"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Core"
 related_posts:

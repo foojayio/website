@@ -4,7 +4,7 @@ date: "2021-12-05T12:00:03+00:00"
 description: "The upcoming FOSDEM, 5 and 6 February 2022, will be virtual and everything will be prerecorded, submit to the \"Friends Of OpenJDK devroom\"!"
 authors:
   - "geertjan-wielenga"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Events"
 related_posts:

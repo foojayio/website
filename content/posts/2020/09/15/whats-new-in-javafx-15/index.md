@@ -4,7 +4,7 @@ date: "2020-09-15T13:26:28+00:00"
 description: "A couple of weeks ago, JavaFX version 15 was released. These are some of the highlights and improvements we’ve selected for you to understand its scope."
 authors:
   - "bruno-lowagie"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "JavaFX"
   - "Release Notes"

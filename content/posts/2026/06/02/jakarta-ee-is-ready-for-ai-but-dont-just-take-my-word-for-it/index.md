@@ -4,7 +4,7 @@ date: "2026-06-02T11:41:01+00:00"
 description: "Five talks from OCX26 Brussels 2026 explore how Jakarta EE handles AI integration, local inference, agentic systems, and API design — with no framework gymnastics required."
 authors:
   - "dominika-tasarz"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "AI"
   - "Conference"

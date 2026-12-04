@@ -4,7 +4,7 @@ date: "2021-04-29T17:10:33+00:00"
 description: "Let’s see how we can integrate security and secure development into IntelliJ IDEA using the new Snyk vulnerability scanner plugin!"
 authors:
   - "bmvermeer"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "IntelliJ IDEA"
   - "Security"

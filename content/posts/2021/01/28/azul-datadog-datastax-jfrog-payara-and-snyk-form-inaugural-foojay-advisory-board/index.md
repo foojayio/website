@@ -4,7 +4,7 @@ date: "2021-01-28T13:56:10+00:00"
 description: "Foojay.io today named the companies who will make up its advisory board—Azul, Datadog, DataStax, JFrog, Payara, and Snyk."
 authors:
   - "geertjan-wielenga"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Apache Cassandra"
   - "Press"

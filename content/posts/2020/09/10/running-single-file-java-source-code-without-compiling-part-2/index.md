@@ -5,7 +5,7 @@ description: "Let's continue this series, by looking at JEP 330, Launch Single-F
 canonical: "https://www.infoq.com/articles/single-file-execution-java11/"
 authors:
   - "mohamed-taman"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Core"
 related_posts:

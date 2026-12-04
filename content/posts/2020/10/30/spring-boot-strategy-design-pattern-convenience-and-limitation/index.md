@@ -4,7 +4,7 @@ date: "2020-10-30T09:22:41+00:00"
 description: "with a few changes in our code we can easily solve the problem of having different strategies which using the same keys in our code."
 authors:
   - "karl-heinz-marbaise"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Spring"
 related_posts:

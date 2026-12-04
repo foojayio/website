@@ -4,7 +4,7 @@ date: "2021-11-02T12:12:29+00:00"
 description: "JReleaser streamlines creating releases for [Java] projects, creates GitHub/GitLab/Gitea releases, while packaging binaries for Homebrew, etc."
 authors:
   - "gerrit-grunwald"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "DevOps"
   - "Release Notes"

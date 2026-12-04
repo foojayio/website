@@ -5,7 +5,7 @@ description: "This week's article is the third and final in my series about runn
 canonical: "https://www.loft.sh/blog/pull-request-testing-on-kubernetes"
 authors:
   - "nicolas-frankel"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Developer Tools"
   - "DevOps"

@@ -4,7 +4,7 @@ date: "2021-11-10T11:56:19+00:00"
 description: "Optional is a mystery box, a wrapping paper: it may not contain value. When we specify that in a signature, we assume the box might be empty."
 authors:
   - "bazlur-rahman"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Core"
 related_posts:

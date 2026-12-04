@@ -4,7 +4,7 @@ date: "2022-11-02T10:45:07+00:00"
 description: "Learn how to create huge persisted queues while retaining predictable and consistent low latency using open-source Chronicle Queue!"
 authors:
   - "per-minborg"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "DevOps"
   - "Java Core"

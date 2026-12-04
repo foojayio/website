@@ -4,7 +4,7 @@ date: "2025-07-17T15:57:05+00:00"
 description: "Get hands-on experience with the exact code examined in this article, along with exercises, debugging techniques, and best practices for production deployment."
 authors:
   - "david-parry"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Beginner"
   - "Machine Learning"

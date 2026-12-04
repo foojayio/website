@@ -5,6 +5,7 @@ description: "The Java 17 LTS release brings you significant improvements to pre
 canonical: "https://snyk.io/blog/new-java-17-features-for-improved-security-and-serialization/"
 authors:
   - "bmvermeer"
+image: "header-card.jpg"
 categories:
   - "JEPs"
   - "Security"

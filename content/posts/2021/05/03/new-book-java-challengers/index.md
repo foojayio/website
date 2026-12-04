@@ -4,7 +4,7 @@ date: "2021-05-03T07:03:36+00:00"
 description: "Newly released \"Java Challenges\" book is a way for you to challenge yourself with fun code challenges so you will be a better Java developer."
 authors:
   - "rafael-del-nero"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Book Announcement"
   - "Books"

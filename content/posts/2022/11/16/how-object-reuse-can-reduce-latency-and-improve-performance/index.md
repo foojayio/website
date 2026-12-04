@@ -4,7 +4,7 @@ date: "2022-11-16T15:33:41+00:00"
 description: "Write more performant code with less latency by becoming familiar with the art of object reuse in multi-threaded Java applications."
 authors:
   - "per-minborg"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Java Core"
   - "Performance"

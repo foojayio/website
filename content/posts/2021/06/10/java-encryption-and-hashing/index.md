@@ -5,7 +5,7 @@ description: "What is a strong encryption algorithm today, might be a weak algor
 canonical: "https://snyk.io/blog/10-java-security-best-practices/"
 authors:
   - "bmvermeer"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Security"
 related_posts:

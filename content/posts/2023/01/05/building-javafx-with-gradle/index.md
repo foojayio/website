@@ -4,7 +4,7 @@ date: "2023-01-05T11:32:24+00:00"
 description: "I decided to create two Gradle build scripts that apply to modular and non-modular Java projects. Take a look -- what do you think?"
 authors:
   - "michael-gasche"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Eclipse"
   - "Gradle"

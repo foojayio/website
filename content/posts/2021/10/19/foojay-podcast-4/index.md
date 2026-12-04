@@ -5,7 +5,7 @@ description: "In this podcast, we explore the topic of why there are so many JDK
 authors:
   - "erikcostlow"
   - "simonritter"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Podcast"
 related_posts:

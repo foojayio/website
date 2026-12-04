@@ -5,7 +5,7 @@ description: "Learn how to start your Langchain4j journey in several incremental
 canonical: "https://blog.frankel.ch/langchain4j-musings/"
 authors:
   - "nicolas-frankel"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Spring"
   - "Tutorials"

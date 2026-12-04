@@ -7,7 +7,7 @@ authors:
   - "ivar-grimstad"
   - "josh-juneau"
   - "rudy-de-busscher"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Jakarta EE"
   - "Podcast"

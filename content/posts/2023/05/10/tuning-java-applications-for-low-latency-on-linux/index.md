@@ -5,7 +5,7 @@ description: "An introduction to some approaches that can be taken when we want 
 canonical: "https://chronicle.software/tuning-for-low-latency/"
 authors:
   - "george-ball"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Performance"
 related_posts:

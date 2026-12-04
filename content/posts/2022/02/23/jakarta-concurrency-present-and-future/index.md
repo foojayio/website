@@ -5,7 +5,7 @@ description: "Jakarta Concurrency is a small, but fundamental, specification in 
 canonical: "https://blog.payara.fish/jakarta-concurrency-present-and-future"
 authors:
   - "steve-millidge"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Jakarta EE"
   - "Performance"

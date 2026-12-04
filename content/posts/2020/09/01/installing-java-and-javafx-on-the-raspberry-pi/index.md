@@ -5,6 +5,7 @@ description: "One of the most read articles on my blog is on the installation of
 canonical: "https://webtechie.be/post/2020-04-08-installing-java-and-javafx-on-raspberry-pi/"
 authors:
   - "frankdelporte"
+image: "header-card.jpg"
 categories:
   - "JavaFX"
   - "Raspberry Pi"

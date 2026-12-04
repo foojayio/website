@@ -4,7 +4,7 @@ date: "2023-09-15T18:46:59+00:00"
 description: "Have you been thinking of moving away from the Oracle JDK to OpenJDK? The book \"OpenJDK Migration for Dummies\", written by Simon Ritter of Azul, provides…"
 authors:
   - "josh-juneau"
-image: "Favicon-3-2.png"
+image: "header-card.jpg"
 categories:
   - "Book Review"
   - "Books"
