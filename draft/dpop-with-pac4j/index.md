@@ -9,6 +9,7 @@ categories:
   - "Java"
   - "Security"
   - "Tutorials"
+  - "Identity"
 ---
 
 **Here is the problem:** Our Spring Boot application signs a user in with OpenID Connect and receives a bearer access token. If someone copies that token, they can call UserInfo with the same permissions until the token expires. Now consider our own API. It can ask the issuer whether a token is active, but the answer will be the same for the original token and the stolen copy. How can the client keep a copied token from being reused, and how can the API tell who is presenting it?
