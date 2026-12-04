@@ -14,6 +14,18 @@
 # An entry with no `main` is a flat "Best of Foojay.io" roundup, which has
 # no lead article. Newest edition first.
 
+- date: '2026-12-03'
+  title: Comparing Java Formatters with Guillaume Laforge
+  url: https://www.jvm-weekly.com/p/comparing-java-formatters-with-guillaume
+  subtitle: Foojay roundup time! Guillaume Laforge compares five Java formatters on JDK 25, with AI agents in mind.
+  main: comparing-java-formatters-why-open-java-format-is-my-new-favorite
+  articles:
+  - my-love-hate-relationship-with-java-formatters
+  - foojay-podcast-106
+  - ahead-of-time-method-profiling
+  - finally-final-embracing-jep-500
+  - how-i-got-a-thread-dump-from-a-timed-out-github-actions-test
+  - one-does-not-simply-vibe-code-my-executor
 - date: '2026-11-05'
   title: 'Optimizing Nanosecond Operations: When the CPU Cache Matters with Andrey Minogin'
   url: https://www.jvm-weekly.com/p/optimizing-nanosecond-operations
