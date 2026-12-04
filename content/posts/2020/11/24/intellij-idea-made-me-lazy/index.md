@@ -5,7 +5,7 @@ description: "Being lazy isn't a bad thing, it's an efficiency gain for focusing
 canonical: "https://www.helenjoscott.com/posts/intellij-idea-made-me-lazy"
 authors:
   - "helenjoscott"
-image: "https://helenjoscott-blogs.s3.eu-west-2.amazonaws.com/lazy-cat.jpg"
+image: "header-card.jpg"
 categories:
   - "IntelliJ IDEA"
 related_posts:
