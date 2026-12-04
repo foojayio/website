@@ -108,6 +108,12 @@ loic.png | The author page of Loïc Magnette, organizer of the Belgian Java User
 Want your Foojay Television channel linked to your profile? Add the `youtube:` link to your [author profile](https://github.com/foojayio/website/blob/main/template/author.md). The channel itself is added in [`tv-channels.yaml`](https://github.com/foojayio/website/blob/main/data/tv-channels.yaml).
 {{< /tip >}}
 
+### First Code Contribution
+
+[Jurrie Overgoor](https://github.com/Jurrie) reported that the diagrams in [Diagrams as Code: Mermaid Support on Foojay](/today/diagrams-as-code-mermaid-support-on-foojay/) were broken for visitors with the "reduced motion" preference enabled in their operating system. Our CSS then shortens every animation to 0.01 ms, and Mermaid measures its diagrams in that first fraction of a moment, so the text ended up far too small.
+
+He didn't stop at the [issue](https://github.com/foojayio/website/issues/530): his [pull request](https://github.com/foojayio/website/pull/531) turns off transitions inside SVGs, and he confirmed that the page renders properly again. It's the first code fix for the site itself from the community. Thank you!
+
 ### Featured Authors
 
 I rotated the featured authors. After Geertjan Wielenga and Ricardo Mello in November, December belongs to [Markus Spann](/today/author/markus-spann/) and [Angelo Rubini](/today/author/angelo-rubini/). Read more in the [overview for December](/today/featured-foojay-authors-for-december-2026/).
