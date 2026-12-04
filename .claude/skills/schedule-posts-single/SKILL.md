@@ -221,6 +221,42 @@ grep -rl --include=index.md --include=index.adoc -E '^\s*-\s*"?SLUG"?\s*$|author
 
 The oldest folder date is their first post. Longstanding authors get no Slack paragraph.
 
+### Fill in the author's GitHub link
+
+When the PR was opened by one of the post's authors and that author's
+`content/authors/SLUG/_index.md` has an empty or missing `github:`, set it to
+`github: "https://github.com/LOGIN"`, the form every filled entry uses. Take the
+login from the PR (see the next step for the command) and confirm it is the
+author: `gh api users/LOGIN --jq .name` must match the profile `title:`
+case-insensitively. If the name is empty or differs, ask the maintainer rather
+than guess. Never overwrite a `github:` that is already filled. Commit it
+together with the post, and mention it in the PR comment.
+
+### Invite a new author as a collaborator
+
+Do this **before posting the PR comment**, so the comment can mention it.
+For a **new or recent author** (same test as the Slack paragraph), invite the
+GitHub account that opened the PR, so their next post can be a branch here
+instead of a fork. Take the login from the PR, not from the author file, whose
+`github:` can be empty or stale:
+
+```
+gh pr view N --repo foojayio/website --json author --jq .author.login
+gh api repos/foojayio/website/collaborators/LOGIN --silent && echo "already a collaborator"
+gh api -X PUT repos/foojayio/website/collaborators/LOGIN -f permission=push
+```
+
+Skip it when the login is a bot, the `gh api .../collaborators/LOGIN` check
+succeeds (they already have access), or the PR came from a branch in this repo.
+The PUT sends an invitation that the author has to accept, and `main` stays
+protected by the ruleset, so write access still means "open a PR". Add this
+paragraph to the PR comment after the Slack one, only when an invitation was
+sent:
+
+```
+We also sent you an invitation to the repository with write access, so you can push your next article as a branch here instead of a fork. Accept it from your GitHub notifications or https://github.com/foojayio/website/invitations. Changes to `main` still go through a pull request.
+```
+
 `gh` needs the sandbox disabled (TLS). Take the first name from the author's
 `content/authors/SLUG/_index.md` title. For a co-written post, comment once and
 link every author.
