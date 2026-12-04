@@ -2275,6 +2275,10 @@ a.pagination__btn:hover { border-color: var(--ink); text-decoration: none; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  /* Not even .01ms inside SVG: transition-property defaults to `all`, so a
+     geometry change (width/height) would lag a frame. Mermaid, measuring
+     straight after setting it, laid diagrams out ~10x too large. */
+  svg * { transition: none !important; }
 }
 
 /* --------------------------------------------------- added components ---- */
