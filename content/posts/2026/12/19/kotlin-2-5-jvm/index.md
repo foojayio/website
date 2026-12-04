@@ -1,6 +1,6 @@
 ---
 title: "Kotlin 2.5 Through a Java Developer’s Eyes. Which Account Did We Just Debit?"
-date: "2026-01-01"
+date: "2026-12-19"
 description: "See how Kotlin 2.5’s name-based destructuring and unused return value warnings help Java developers catch two subtle bugs in a JVM payment service."
 authors:
   - "mikhail-polivakha"
