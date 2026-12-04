@@ -4049,7 +4049,9 @@ th[aria-sort="descending"] .sort-btn::after { content: "\2193"; opacity: 1; }
    beside the snapped one. */
 .promo-carousel .promo-carousel__track {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-auto-flow: column; grid-auto-columns: 100%;
+  /* `none` overrides `.sidebar ul`'s explicit 1fr first column, which collapses to 0
+     beside the 100% auto columns and spilled slide 1 over slide 2. */
+  display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 100%;
   overflow-x: auto; overscroll-behavior-x: contain;
   /* Explicitly hidden: `overflow-x: auto` alone computes overflow-y to auto too,
      which is what would add a vertical scrollbar once the height below starts
