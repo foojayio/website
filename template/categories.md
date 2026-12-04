@@ -48,6 +48,7 @@ frontmatter.
 - Graph
 - Hazelcast
 - Hilla
+- Identity
 - IntelliJ IDEA
 - Interviews
 - Jakarta EE

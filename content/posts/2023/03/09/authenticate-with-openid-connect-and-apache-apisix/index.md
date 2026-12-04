@@ -9,6 +9,7 @@ image: "eye-gd82fef23c.jpg"
 categories:
   - "Cloud"
   - "Security"
+  - "Identity"
   - "Tools"
 related_posts:
   - "apisix-api-gateway"

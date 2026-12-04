@@ -7,6 +7,7 @@ authors:
 image: "openid4vp-pac4j.jpg"
 categories:
   - "Security"
+  - "Identity"
   - "Tutorials"
 ---
 

@@ -8,6 +8,7 @@ authors:
 image: "VaadinLogo_RGB_1000x310.png"
 categories:
   - "Security"
+  - "Identity"
   - "Spring"
   - "Vaadin"
 related_posts:

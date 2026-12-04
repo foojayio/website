@@ -8,6 +8,7 @@ authors:
 image: "eye-2771174.jpg"
 categories:
   - "DevOps"
+  - "Identity"
   - "Spring"
 related_posts:
   - "apache-apisix-loves-rust"

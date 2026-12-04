@@ -7,6 +7,7 @@ authors: ["huseyin-akdogan"]
 image: "authzen-cover.jpg"
 categories:
   - "Security"
+  - "Identity"
   - "Spring"
 related_posts:
   - "dpop-what-it-is-how-it-works-and-why-bearer-tokens-arent-enough"

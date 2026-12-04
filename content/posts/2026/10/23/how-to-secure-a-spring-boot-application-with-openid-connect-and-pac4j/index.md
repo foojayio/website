@@ -8,6 +8,7 @@ image: "spring-boot-oidc-pac4j.jpg"
 categories:
   - "Spring"
   - "Security"
+  - "Identity"
   - "Tutorials"
 canonical: "https://www.pac4j.org/how-to-secure-a-java-application-with-oidc.html"
 ---
