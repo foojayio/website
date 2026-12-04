@@ -19,7 +19,6 @@ Two weeks ago I wrote that [Shopify was wrong to dump React Native for two nativ
 
 <aside style="border-left: 4px solid #007aff; padding: 14px 18px; margin: 24px 0; border-radius: 4px; font-size: 0.95em;"><strong>What is Codename One?</strong> Codename One is an open-source framework for building native iOS, Android, desktop, and web apps from a single Java or Kotlin codebase. Learn more at <a href="https://www.codenameone.com/">codenameone.com</a>.</aside>
 
-
 We built Shopify. Not the mobile app. All of it.
 
 A shopper app. A merchant back office on phone, tablet, desktop, and web. A point of sale that keeps selling when the network dies. A marketplace admin. A server-rendered web store that search engines index. A blog. An app platform with OAuth installs, webhooks, UI extensions and checkout functions. Inventory across locations, invoicing, B2B price lists, subscriptions, loyalty, marketing journeys and an AI assistant. One Java codebase and one Java backend, running on SQLite, PostgreSQL, MySQL, or MariaDB.
@@ -34,24 +33,6 @@ It took three days of work. The first commit landed on Friday, November 20, ever
 - **[1,877 files is small.](#1877-files-is-small)** For a mobile app, back office, register, website, extension platform, docs, tests and demo data, it's tiny.
 - **[Shopify went backwards.](#agents-should-raise-the-abstraction-not-lower-it)** Every decade of computing raised the abstraction. Agents are a reason to climb higher, not to climb down.
 - **[What your customers want has nothing to do with your toolchain.](#native-isnt-what-your-customers-want)** Stability, fast fixes, speed, reach and a great look. All of them come easier from a high level platform.
-
-## Coming This Week
-
-- **Saturday, November 28:** [Open, Edit, Spell Check and Present Word and PowerPoint Files Inside Your App](https://www.codenameone.com/blog/word-documents-and-presentations-in-your-app/). DOCX, ODT, RTF, PPTX, ODP, PPT and Keynote.
-- **Sunday, November 29:** [Open Photoshop, Sketch and Figma Files in Your App, and Play Rive Animations](https://www.codenameone.com/blog/photoshop-sketch-figma-and-rive-in-your-app/). Plus live SVG and a drawing editor.
-- **Monday, November 30:** [Sixteen New Components, and Charts You Can Touch](https://www.codenameone.com/blog/sixteen-components-and-charts-you-can-touch/). Carousels, coach marks, chips, color pickers and 19 chart types that animate and zoom.
-- **Tuesday, December 1:** [Stop Debuggers, Hooking Tools and Keyloggers Before They Reach Your Users' Money](https://www.codenameone.com/blog/stop-debuggers-hooks-and-keyloggers/). The defenses a bank app needs.
-- **Wednesday, December 2:** [Oracle, SQL Server and Your Own Map Server, From One Java Backend](https://www.codenameone.com/blog/oracle-sql-server-and-your-own-map-server/). Plus `io_uring` under virtual threads.
-- **Thursday, December 3:** [Let Your Agent Freeze Time in the Simulator, and Run the Phone's Own AI Model](https://www.codenameone.com/blog/agents-that-freeze-time-and-on-device-ai/). Gemini Nano and Apple Foundation Models from Java.
-
-
-{{< gallery cols="2" >}}
-slides-presenter-7168b44528.png | Presenter mode. | Presenter mode with the next slide, notes and a clock
-art-editor-7052466853.png | Layers and effects. | The drawing editor with layers and an inspector
-chart-sankey-e1338381d0.png | Sankey and 18 more. | A Sankey chart
-components-coach-marks-0a25a79382.png | Coach marks. | A coach mark tour highlighting a button
-{{< /gallery >}}
-
 
 ## What three days bought
 
