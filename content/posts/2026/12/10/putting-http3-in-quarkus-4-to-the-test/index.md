@@ -1,6 +1,6 @@
 ---
 title: "Putting HTTP/3 in Quarkus 4 to the Test"
-date: "2026-01-01"
+date: "2026-12-10"
 description: "The experimental HTTP/3 extension of Quarkus 4 measured against HTTP/1.1 and HTTP/2: header compression, round trips and the defects found."
 authors:
   - "nicolas-duminil"
@@ -42,13 +42,17 @@ HTTP/2, standardized in RFC 9113, multiplexes many concurrent requests on a sing
 
 TCP offers an ordered byte stream. When a segment is lost, the receiving TCP stack withholds every subsequent byte from the application until the retransmission of the lost segment has arrived, even when those subsequent bytes belong to other HTTP/2 streams that are complete. This phenomenon is called *transport level head of line blocking*. On a reliable network it remains invisible, but on a network that loses packets, a single loss delays every response multiplexed on the connection.
 
-![Head of line blocking in TCP compared with independent QUIC streams](03-head-of-line-blocking.png)
+{{< gallery cols="1" >}}
+03-head-of-line-blocking.png | | Head of line blocking in TCP compared with independent QUIC streams
+{{< /gallery >}}
 
 ### HTTP/3 and QUIC
 
 QUIC moves stream multiplexing into the transport itself. Each HTTP/3 request travels on its own QUIC stream, and QUIC delivers the bytes of each stream in order as soon as they arrive. A loss on one stream delays only that stream. QUIC integrates TLS 1.3 into its own handshake, so that a single exchange establishes both the transport state and the encryption keys. QUIC is implemented in user space on top of UDP, which allows it to evolve without changes to operating system kernels, at the cost of a higher processing load than the kernel implementation of TCP.
 
-![Protocol stacks of HTTP/1.1, HTTP/2 and HTTP/3](01-protocol-stacks.png)
+{{< gallery cols="1" >}}
+01-protocol-stacks.png | | Protocol stacks of HTTP/1.1, HTTP/2 and HTTP/3
+{{< /gallery >}}
 
 QUIC provides several further mechanisms which we're referencing later. Connection identifiers allow a connection to survive a change of the client address, for example when a mobile device moves from a wireless network to a cellular network, a mechanism called connection migration. Session resumption with 0-RTT allows a client that has already connected to a server to send its first request together with its first handshake packet. Address validation allows a server to verify that a client really owns the source address of its packets before the server sends large amounts of data to that address.
 
@@ -62,7 +66,9 @@ Alt-Svc: h3=":8443"; ma=3600
 
 This field states that the same origin is reachable with the protocol identified as `h3` on port 8443 of the same host, and that the client may remember this information for 3600 seconds. RFC 7838 also defines an `ALTSVC` frame for HTTP/2, which conveys the same information outside any response header block. Browsers use the advertisement for subsequent requests, which explains why the first page load of a new site usually happens over HTTP/2 and the following ones over HTTP/3.
 
-![Discovery of HTTP/3 through the Alt-Svc response header](02-alt-svc-discovery.png)
+{{< gallery cols="1" >}}
+02-alt-svc-discovery.png | | Discovery of HTTP/3 through the Alt-Svc response header
+{{< /gallery >}}
 
 ## Header compression: HPACK and QPACK
 
@@ -98,7 +104,9 @@ QUIC delivers each stream independently. If HTTP/3 reused HPACK, a header block 
 
 QPACK, defined in RFC 9204, resolves this problem by separating the modification of the dynamic table from its use. The encoder sends table insertions on a dedicated unidirectional stream, called the encoder stream, and the decoder acknowledges them on another unidirectional stream, called the decoder stream. Each header block declares the number of insertions it requires, the Required Insert Count. A request stream whose header block references entries that have not yet arrived is blocked, and only that stream waits. The decoder announces how many streams it accepts to block through the setting `SETTINGS_QPACK_BLOCKED_STREAMS`, and the size of its dynamic table through `SETTINGS_QPACK_MAX_TABLE_CAPACITY`. The encoder may also decide to reference only entries already acknowledged, which avoids blocking entirely at the cost of a lower compression ratio. QPACK provides a larger static table than HPACK, with 99 entries, and keeps Huffman coding.
 
-![QPACK encoder and decoder streams, and the behaviour of Vert.x 5.2.3](06-qpack-streams.png)
+{{< gallery cols="1" >}}
+06-qpack-streams.png | | QPACK encoder and decoder streams, and the behaviour of Vert.x 5.2.3
+{{< /gallery >}}
 
 ### QPACK in Quarkus 4.0.1
 
@@ -484,7 +492,9 @@ The number of round trips that precede the RTT is, together with header compress
 
 Before a client receives the first byte of a response, it exchanges a number of messages with the server, and each exchange costs one round trip time. Over TCP and TLS 1.3, the TCP handshake costs one round trip, the TLS handshake costs a second round trip, and the request and its response cost a third. QUIC combines the transport handshake and the TLS handshake, so a new HTTP/3 connection costs one round trip for the handshake and a second one for the request. With 0-RTT, a client that resumes a previous session sends its request in its first packet, and the response arrives after a single round trip.
 
-![Round trips of a new TCP and TLS 1.3 connection compared with QUIC](05-handshake-rtt.png)
+{{< gallery cols="1" >}}
+05-handshake-rtt.png | | Round trips of a new TCP and TLS 1.3 connection compared with QUIC
+{{< /gallery >}}
 
 ### Address validation and the Retry packet
 
@@ -526,17 +536,23 @@ The time to the first response byte of cold connections across all profiles conf
 
 The report of the benchmark draws these medians as a chart, in which each bar splits the time to the first response byte into three parts: the connection, up to `time_connect`, the TLS or QUIC handshake, up to `time_appconnect`, and the request, up to the first response byte. With `BASIC`, the first packet of the server is the Retry packet, so the connection part already lasts one round trip and the handshake needs a second one. With `NONE`, the first packets of the server already carry the handshake, which completes almost immediately after them.
 
-![Time to the first response byte of cold connections, by profile and protocol](rtt.png)
+{{< gallery cols="1" >}}
+rtt.png | | Time to the first response byte of cold connections, by profile and protocol
+{{< /gallery >}}
 
 On the local profile, where a round trip costs about 0.1 millisecond, the four configurations remain within one millisecond of each other, and the processing time dominates. On the three emulated networks, the medians stay at three round trips for TCP and for HTTP/3 with `BASIC`, and at two round trips for HTTP/3 with `NONE`, because most handshakes of a sample of 50 encounter no loss. Losses appear in the 95th percentile. With 5 percent loss, it reaches 1638 milliseconds for HTTP/1.1, 1358 milliseconds for HTTP/2 and 1414 milliseconds for HTTP/3 with `BASIC`, which is consistent with the initial retransmission timeout of one second. HTTP/3 with `NONE` reaches 351 milliseconds, and the present measurements leave the cause of this difference open. In addition, up to four HTTP/3 requests out of 50 exceeded the time limit in the groups measured with loss, 21 requests out of 600 in total, a consequence of the defect described in the subsection "HTTP/3 requests that never complete" of the benchmark results.
 
 Resumed connections give the same medians as cold connections for every protocol, within one millisecond on the wide area network and within six milliseconds on the networks with loss. For TCP this result follows from TLS 1.3 itself, whose session resumption saves the certificate exchange and its verification but keeps the same number of round trips. The chart of resumed connections therefore reproduces the chart of cold connections:
 
-![Time to the first response byte of resumed connections, by profile and protocol](rtt-resumed.png)
+{{< gallery cols="1" >}}
+rtt-resumed.png | | Time to the first response byte of resumed connections, by profile and protocol
+{{< /gallery >}}
 
 Early data connections give the same medians as well, within the same margins. `curl` reports `tls_earlydata` equal to zero for every connection, consistent with the fact that Vert.x never enables early data on its QUIC server, whatever the configuration. The request therefore waits for the end of the handshake, as in a cold connection, and 0-RTT stays unused:
 
-![Time to the first response byte of early data connections, by profile and protocol](rtt-earlydata.png)
+{{< gallery cols="1" >}}
+rtt-earlydata.png | | Time to the first response byte of early data connections, by profile and protocol
+{{< /gallery >}}
 
 ## The benchmark
 
@@ -546,7 +562,9 @@ The benchmark compares HTTP/1.1, HTTP/2 and HTTP/3 on the demonstration applicat
 
 The benchmark runs in Docker Compose. The service container receives a sidecar container that shares its network namespace, and a benchmark container hosts `h2load` and `curl`, both built from source with HTTP/3 support. `curl` 8.23.0 and `h2load` 1.71.0 implement QUIC with the `ngtcp2` 1.26.0 library and HTTP/3 with the `nghttp3` 1.19.0 library, and both rely on OpenSSL 3.6.5 for the TLS 1.3 handshake and the packet protection. Both sides of the connection pass through an emulated wide area network, which the next section describes.
 
-![Topology of the benchmark](04-benchmark-topology.png)
+{{< gallery cols="1" >}}
+04-benchmark-topology.png | | Topology of the benchmark
+{{< /gallery >}}
 
 ### Emulating the wide area network
 
@@ -658,7 +676,9 @@ On the wide area network, HTTP/2 and HTTP/3 deliver about nine times the rate of
 
 The `qlog` traces recorded by `h2load` and `curl` show the same sequence for every request that failed. The client receives the complete response body, and the packet that follows the body is lost. When a sender receives no acknowledgement within a delay that QUIC derives from the measured round trip time, called the probe timeout, it sends a probe packet to provoke one. The server then sends only probes containing a PING frame, which requests an acknowledgement and carries no data, and the stream never ends, so that the request remains pending until the client gives up.
 
-![A lost end of stream that quiche never retransmits](07-lost-fin.png)
+{{< gallery cols="1" >}}
+07-lost-fin.png | | A lost end of stream that quiche never retransmits
+{{< /gallery >}}
 
 The cause lies in `quiche`, at the revision `be47c50` that Netty 4.2.20 4.2.21 still bundle. QUIC carries the bytes of each stream in STREAM frames, each of which states the offset of its bytes in the stream. Vert.x ends each response with a separate STREAM frame that carries no data and only the FIN flag, which marks the end of the stream. The defect unfolds in three steps.
 

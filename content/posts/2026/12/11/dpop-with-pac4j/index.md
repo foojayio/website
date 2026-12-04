@@ -1,6 +1,6 @@
 ---
 title: "DPoP with pac4j: from OpenID Connect login to a protected Java API"
-date: "2026-01-01"
+date: "2026-12-11"
 description: "Use pac4j and Spring Boot to obtain a DPoP-bound access token from CAS, call UserInfo and verify proof of possession in your own Java API."
 authors:
   - "jerome-leleu"
@@ -10,6 +10,11 @@ categories:
   - "Security"
   - "Tutorials"
   - "Identity"
+related_posts:
+  - "dpop-what-it-is-how-it-works-and-why-bearer-tokens-arent-enough"
+  - "eudi-wallets-openid4vp-pac4j"
+  - "openid-federation-with-pac4j-and-cas"
+  - "how-to-secure-a-spring-boot-application-with-openid-connect-and-pac4j"
 ---
 
 **Here is the problem:** Our Spring Boot application signs a user in with OpenID Connect and receives a bearer access token. If someone copies that token, they can call UserInfo with the same permissions until the token expires. Now consider our own API. It can ask the issuer whether a token is active, but the answer will be the same for the original token and the stolen copy. How can the client keep a copied token from being reused, and how can the API tell who is presenting it?
@@ -22,7 +27,9 @@ We'll follow one login through both sides of the exchange, first in the pac4j an
 
 Our pac4j v6.7.0 and Spring Boot application is the **Client**. CAS v8.1.0-RC3 is the **Authorization server** that issues the access token. CAS also acts as the **Resource server** when its UserInfo endpoint accepts that token and returns the user’s profile.
 
-![The pac4j client exchanges the code and a DPoP proof with CAS for an access token, then sends the token and a second proof to CAS UserInfo.](client-flow.png)
+{{< gallery cols="1" >}}
+client-flow.png | | The pac4j client exchanges the code and a DPoP proof with CAS for an access token, then sends the token and a second proof to CAS UserInfo.
+{{< /gallery >}}
 
 When pac4j exchanges the authorization code for tokens, it signs a DPoP proof with its private key and includes the public key in the proof header. CAS puts the thumbprint of that key in the access token's `cnf.jkt` claim. See the specification ([RFC 9449](https://www.rfc-editor.org/rfc/rfc9449.html)) for the details of the key binding.
 
@@ -512,7 +519,9 @@ DEBUG [org.apereo.cas.support.oauth.validator.DefaultOAuth20ProofOfPossessionVal
 
 So far, CAS has both issued the token and received it at UserInfo. Now we will send that same token to our own API at `GET /api/hello`. CAS remains the **Authorization server**. For this API call, the pac4j application plays two roles. Its `callApi()` controller is the **Client** that sends the request. Its `/api/hello` endpoint is the **Resource server** that receives it.
 
-![After login, the browser opens /protected/call-api from the protected page. The pac4j client calls /api/hello with its access token and proof. The API checks the token with CAS and the client forwards the response to the browser.](api-flow.png)
+{{< gallery cols="1" >}}
+api-flow.jpg | | After login, the browser opens /protected/call-api from the protected page. The pac4j client calls /api/hello with its access token and proof. The API checks the token with CAS and the client forwards the response to the browser.
+{{< /gallery >}}
 
 As the resource server, our API makes two checks on each call.
 

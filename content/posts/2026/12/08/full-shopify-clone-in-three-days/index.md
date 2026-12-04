@@ -1,14 +1,19 @@
 ---
 title: "We Built a Full Shopify Clone in Three Days"
-date: "2026-12-04"
+date: "2026-12-08"
 description: "Two weeks ago I said Shopify was wrong to answer React Native with two native codebases. So we built Bazaar: a shopper app, a merchant back office, a point..."
 authors: ["shai-almog"]
 image: "full-shopify-clone-in-three-days-3654fe415b.jpg"
-categories: ["Java"]
+categories:
+  - "Java"
+  - "Codename One"
+related_posts:
+  - "shopify-was-wrong-and-right-to-dump-react-native"
+  - "embedded-linux-ui-in-18-mb"
+  - "rewrite-everything-in-java-not-rust"
+  - "create-an-uber-clone-in-1-minute"
 canonical: "https://www.codenameone.com/blog/full-shopify-clone-in-three-days/"
 ---
-
-![A full Shopify clone in three days](full-shopify-clone-in-three-days-3654fe415b.jpg)
 
 Two weeks ago I wrote that [Shopify was wrong to dump React Native for two native codebases](https://www.codenameone.com/blog/shopify-was-wrong-and-right-to-dump-react-native/). Plenty of people told me it's easy to criticize a company that ships. Fair. So I put my money where my mouth is.
 
@@ -40,12 +45,12 @@ It took three days of work. The first commit landed on Friday, November 20, ever
 - **Thursday, December 3:** [Let Your Agent Freeze Time in the Simulator, and Run the Phone's Own AI Model](https://www.codenameone.com/blog/agents-that-freeze-time-and-on-device-ai/). Gemini Nano and Apple Foundation Models from Java.
 
 
-<div class="release-screenshots" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px;align-items:start;margin:24px 0">
-<figure style="margin:0"><a href="https://www.codenameone.com/blog/word-documents-and-presentations-in-your-app/"><img src="slides-presenter-7168b44528.png" alt="Presenter mode with the next slide, notes and a clock" loading="lazy" style="width:100%;height:auto" /></a><figcaption>Presenter mode.</figcaption></figure>
-<figure style="margin:0"><a href="https://www.codenameone.com/blog/photoshop-sketch-figma-and-rive-in-your-app/"><img src="art-editor-7052466853.png" alt="The drawing editor with layers and an inspector" loading="lazy" style="width:100%;height:auto" /></a><figcaption>Layers and effects.</figcaption></figure>
-<figure style="margin:0"><a href="https://www.codenameone.com/blog/sixteen-components-and-charts-you-can-touch/"><img src="chart-sankey-e1338381d0.png" alt="A Sankey chart" loading="lazy" style="width:100%;height:auto" /></a><figcaption>Sankey and 18 more.</figcaption></figure>
-<figure style="margin:0"><a href="https://www.codenameone.com/blog/sixteen-components-and-charts-you-can-touch/"><img src="components-coach-marks-0a25a79382.png" alt="A coach mark tour highlighting a button" loading="lazy" style="width:100%;height:auto" /></a><figcaption>Coach marks.</figcaption></figure>
-</div>
+{{< gallery cols="2" >}}
+slides-presenter-7168b44528.png | Presenter mode. | Presenter mode with the next slide, notes and a clock
+art-editor-7052466853.png | Layers and effects. | The drawing editor with layers and an inspector
+chart-sankey-e1338381d0.png | Sankey and 18 more. | A Sankey chart
+components-coach-marks-0a25a79382.png | Coach marks. | A coach mark tour highlighting a button
+{{< /gallery >}}
 
 
 ## What three days bought
@@ -127,7 +132,9 @@ The **sales pipeline** puts every open cart next to every open order on one boar
 
 Every cart on that board carries a **purchase intent score**, built from product views, return visits, time on product pages, cart value and past orders, with the reasons written in words on the card. A merchant knows which cart to chase before lunch.
 
-![The Bazaar sales pipeline on the desktop](bazaar-merchant-pipeline-desktop-5359eb9ba7.png)
+{{< gallery cols="1" >}}
+bazaar-merchant-pipeline-desktop-5359eb9ba7.jpg | | The Bazaar sales pipeline on the desktop
+{{< /gallery >}}
 
 The **assistant** answers from the store's own numbers, through a fixed set of queries the model calls as tools. The owner picks the provider (OpenAI, Anthropic, Gemini or any compatible server) and the key never leaves the server. With no provider at all, the same screens answer by rules.
 
@@ -184,11 +191,11 @@ So product, collection, cart, checkout and account pages are server-rendered tem
 Each page sends a Content Security Policy built from script hashes and a per-request nonce. Third-party widgets run in sandboxed frames, and scripts in an optional category load only after the visitor accepts that category in the cookie banner.
 
 
-<div class="release-screenshots" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;align-items:start;margin:24px 0">
-<figure style="margin:0"><img src="bazaar-web-store-6b0d067e8a.png" alt="A Bazaar store's home page in the browser" loading="lazy" style="width:100%;height:auto" /><figcaption>A store's home page.</figcaption></figure>
-<figure style="margin:0"><img src="bazaar-web-product-21078ffad0.png" alt="A product page with variants and reviews" loading="lazy" style="width:100%;height:auto" /><figcaption>Product pages.</figcaption></figure>
-<figure style="margin:0"><img src="bazaar-web-checkout-f6caf1ead5.png" alt="The one-page web checkout" loading="lazy" style="width:100%;height:auto" /><figcaption>One-page checkout.</figcaption></figure>
-</div>
+{{< gallery cols="3" >}}
+bazaar-web-store-6b0d067e8a.jpg | A store's home page. | A Bazaar store's home page in the browser
+bazaar-web-product-21078ffad0.jpg | Product pages. | A product page with variants and reviews
+bazaar-web-checkout-f6caf1ead5.jpg | One-page checkout. | The one-page web checkout
+{{< /gallery >}}
 
 
 
@@ -264,10 +271,10 @@ d.write(out, Document.Format.PDF);
 `com.codename1.presentation` opens PPTX, ODP, PPT and Keynote files, edits them in `SlideView`, and plays them in `SlideShow` with builds, transitions and a presenter mode. Why put presentations in a mobile framework? Convergence. Apps can't be islands that do one small thing anymore. The field service app needs the inspection report. The sales app needs the deck. Saturday's [article](https://www.codenameone.com/blog/word-documents-and-presentations-in-your-app/) has the details.
 
 
-<div class="release-screenshots" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;align-items:start;margin:24px 0">
-<figure style="margin:0"><img src="document-review-cf7e90f5be.png" alt="A document with spelling and grammar marks, tracked changes, a highlight and a table" loading="lazy" style="width:100%;height:auto" /><figcaption>Proofing and tracked changes.</figcaption></figure>
-<figure style="margin:0"><img src="document-pages-3bc1c01ed9.png" alt="A page with a table of contents, a floating chart, a hanging indent and balanced columns" loading="lazy" style="width:100%;height:auto" /><figcaption>Floats, columns and a table of contents.</figcaption></figure>
-</div>
+{{< gallery cols="2" >}}
+document-review-cf7e90f5be.png | Proofing and tracked changes. | A document with spelling and grammar marks, tracked changes, a highlight and a table
+document-pages-3bc1c01ed9.jpg | Floats, columns and a table of contents. | A page with a table of contents, a floating chart, a hanging indent and balanced columns
+{{< /gallery >}}
 
 
 ### Photoshop, Sketch, Figma and live SVG
@@ -279,7 +286,9 @@ ArtDocument doc = ArtFormats.read(in);        // SVG, PSD, Sketch, Figma or .cn1
 Image image = ArtRenderer.toImage(doc, 2.0);  // two pixels per document unit
 ```
 
-![The drawing editor with toolbar, layers and inspector](art-editor-7052466853.png)
+{{< gallery cols="1" >}}
+art-editor-7052466853.png | | The drawing editor with toolbar, layers and inspector
+{{< /gallery >}}
 
 Sunday's [article](https://www.codenameone.com/blog/photoshop-sketch-figma-and-rive-in-your-app/) shows both.
 
@@ -287,7 +296,9 @@ Sunday's [article](https://www.codenameone.com/blog/photoshop-sketch-figma-and-r
 
 Skeleton loaders, carousels with page dots, coach marks, empty states, range sliders, chips, a color picker, circular progress, audio waveforms, expandable text, activity timelines, an emoji picker, a mention field and a masonry layout are all in core now. The new `com.codename1.ui.chart` package draws 19 series types, from bars to Sankey, treemaps and candlesticks, with animation, pan, zoom, tooltips and screen reader support. You can see it in every Bazaar dashboard. Monday's [article](https://www.codenameone.com/blog/sixteen-components-and-charts-you-can-touch/) has the gallery.
 
-![The new chart package showing revenue against a target](chart-first-5ec060c9fd.png)
+{{< gallery cols="1" >}}
+chart-first-5ec060c9fd.png | | The new chart package showing revenue against a target
+{{< /gallery >}}
 
 ### Defenses for banking apps
 
@@ -300,7 +311,9 @@ if (DeviceIntegrity.isThirdPartyKeyboardActive(DeviceIntegrity.wellKnownKeyboard
 }
 ```
 
-![The secure keyboard with scrambled keys](secure-keyboard-scrambled-1c30ee9c57.png)
+{{< gallery cols="1" >}}
+secure-keyboard-scrambled-1c30ee9c57.png | | The secure keyboard with scrambled keys
+{{< /gallery >}}
 
 Tuesday's [security article](https://www.codenameone.com/blog/stop-debuggers-hooks-and-keyloggers/) covers every signal.
 
