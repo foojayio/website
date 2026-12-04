@@ -10,6 +10,10 @@
 
   `rss = true` means the URL is Hugo's to work out, not the config's: it
   follows [outputs] home and the RSS format's baseName.
+
+  `ketch = true` marks the Privacy Choices control: ketch-preferences.js turns
+  the click into Ketch's modal, and the link stays a plain one to the policy's
+  cookie section where Ketch is blocked. It also carries the CCPA opt-out icon.
 */}}
 {{- $url := .URL -}}
 {{- if .Params.rss -}}
@@ -20,5 +24,8 @@
 {{- if $url -}}
   <a href="{{ $url }}"
      {{- with .Params.rel }} rel="{{ . }}"{{ end }}
-     {{- if or (hasPrefix .URL "http") .Params.rss }} target="_blank"{{ end }}>{{ .Name }}</a>
+     {{- if .Params.ketch }} data-ketch-preferences{{ end }}
+     {{- if or (hasPrefix .URL "http") .Params.rss }} target="_blank"{{ end }}>{{ .Name }}
+     {{- if .Params.ketch }} <img class="privacy-icon" src="{{ "images/privacyoptions.svg" | relURL }}" alt="" width="30" height="14">{{ end -}}
+  </a>
 {{- end -}}
