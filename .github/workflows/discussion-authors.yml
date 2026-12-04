@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  discussions: read
 
 jobs:
   notify:
@@ -24,6 +25,7 @@ jobs:
       - name: Tell Slack
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_CONTENT }}
+          GITHUB_TOKEN: ${{ github.token }}
           TITLE: ${{ github.event.discussion.title }}
           URL: ${{ github.event.discussion.html_url }}
         run: jbang scripts/notify/DiscussionAuthors.java "$TITLE" "$URL"

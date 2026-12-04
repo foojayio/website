@@ -10,6 +10,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 /**
@@ -21,12 +23,16 @@ import java.util.stream.Stream;
  * post slug, so that is all it takes to find the post and its `authors:`. The
  * authors are named in a Slack message ($SLACK_WEBHOOK_URL), never in a comment
  * on the discussion: giscus shows that thread under the article to every reader.
+ * giscus also creates the discussion when a reader only reacts, so the message
+ * says which it was, read from the API after giscus has had time to add the comment.
  * Secret unset, or `--dry-run`, and the message is printed instead.
  * Only posts are handled: other sections' terms are `<section>/<slug>`.
  */
 public class DiscussionAuthors {
 
-    record Author(String slug, String name) {}
+    record Author(String slug, String name, String github) {}
+
+    static final Pattern DISCUSSION = Pattern.compile("github\\.com/([^/]+)/([^/]+)/discussions/(\\d+)");
 
     static final HttpClient HTTP = HttpClient.newHttpClient();
 
@@ -55,8 +61,36 @@ public class DiscussionAuthors {
             return;
         }
 
-        String names = String.join(", ", authors.stream().map(Author::name).toList());
-        slack("*New discussion on " + slug + "*\n" + url + "\nAuthor(s): " + names, dryRun);
+        String names = String.join(", ", authors.stream().map(DiscussionAuthors::mention).toList());
+        slack(headline(slug, url, dryRun) + "\n" + url + "\nAuthor(s): " + names, dryRun);
+    }
+
+    static String mention(Author a) {
+        return a.github().isEmpty() ? a.name() : a.name() + " (<https://github.com/" + a.github() + "|@" + a.github() + ">)";
+    }
+
+    static String headline(String slug, String url, boolean dryRun) throws Exception {
+        String token = System.getenv("GITHUB_TOKEN");
+        Matcher m = DISCUSSION.matcher(url);
+        if (dryRun || token == null || token.isBlank() || !m.find()) return "*New discussion on " + slug + "*";
+
+        int comments = 0, reactions = 0;
+        for (int i = 0; i < 4 && comments == 0; i++) {
+            Thread.sleep(i == 0 ? 5000 : 10000);
+            String q = "{repository(owner:\"" + m.group(1) + "\",name:\"" + m.group(2) + "\"){discussion(number:"
+                    + m.group(3) + "){comments{totalCount} reactions{totalCount}}}}";
+            HttpResponse<String> r = HTTP.send(HttpRequest.newBuilder(URI.create("https://api.github.com/graphql"))
+                    .header("Authorization", "Bearer " + token)
+                    .POST(HttpRequest.BodyPublishers.ofString("{\"query\":" + quote(q) + "}")).build(),
+                    HttpResponse.BodyHandlers.ofString());
+            Matcher c = Pattern.compile("\"comments\":\\{\"totalCount\":(\\d+)").matcher(r.body());
+            Matcher x = Pattern.compile("\"reactions\":\\{\"totalCount\":(\\d+)").matcher(r.body());
+            if (!c.find() || !x.find()) return "*New discussion on " + slug + "*";
+            comments = Integer.parseInt(c.group(1));
+            reactions = Integer.parseInt(x.group(1));
+        }
+        return comments > 0 ? "*New comment on " + slug + "* (" + comments + ")"
+                : "*Reactions only on " + slug + "* (" + reactions + "), no comment";
     }
 
     static void slack(String text, boolean dryRun) throws Exception {
@@ -83,9 +117,11 @@ public class DiscussionAuthors {
 
     static Author readAuthor(String slug) throws IOException {
         Path file = Path.of("content/authors", slug, "_index.md");
-        if (!Files.exists(file)) return new Author(slug, slug);
+        if (!Files.exists(file)) return new Author(slug, slug, "");
         String name = frontmatterValue(file, "title");
-        return new Author(slug, name.isEmpty() ? slug : name);
+        String gh = frontmatterValue(file, "github").replaceAll("/+$", "");
+        gh = gh.substring(gh.lastIndexOf('/') + 1).replaceFirst("^@", "");
+        return new Author(slug, name.isEmpty() ? slug : name, gh);
     }
 
     /** Frontmatter lines only: stops at the closing `---`, since bodies can repeat a key at column 0. */
