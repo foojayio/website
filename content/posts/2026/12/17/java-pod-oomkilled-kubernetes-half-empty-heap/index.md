@@ -1,6 +1,6 @@
 ---
 title: "Why a Java Pod Gets OOMKilled in Kubernetes With a Half-Empty Heap"
-date: "2026-01-01"
+date: "2026-12-17"
 description: "A container memory limit covers the whole JVM, not just the heap. Where the rest goes, measured on real JDKs, and how to size the limit."
 authors:
   - "andrii-zhukovskyi"
@@ -8,7 +8,11 @@ image: "preview.jpg"
 categories:
   - "Kubernetes"
   - "Performance"
-related_posts: []
+related_posts:
+  - "why-every-jvm-in-your-fleet-warms-up-alone"
+  - "warm-up-fast-run-lean-vertical-scaling-for-java-on-kubernetes-with-azul-prime-and-kedify"
+  - "jvm-on-unikernel-nanos-gc-trade-offs-and-heap-uncommit"
+  - "aot-cache-sigill"
 canonical: "https://zhukovskyi.space/blog/jvm-oomkilled-kubernetes/"
 ---
 
@@ -24,10 +28,8 @@ Because the limit is on the container, and the heap is one of several things in 
 
 - **Metaspace**: class metadata. Grows with the number of loaded classes, which in a Spring Boot app is a lot.
 - **Thread stacks**: each thread reserves its own stack.
-
 - **Code cache**: machine code produced by the JIT compiler.
 - **Direct buffers**: off-heap memory used by NIO and Netty-based clients and servers.
-
 - **The GC's own structures** and other native memory.
 
 None of that is counted by `-Xmx`. If the heap is allowed to take 900Mi of a 1Gi container, everything else has to fit in what is left, and it doesn't.
@@ -75,7 +77,6 @@ Work it out as a sum, not a percentage:
 
 - **Start from the heap the app needs**, taken from real usage if you have it.
 - **Add non-heap.** About 350Mi is a typical figure for a Spring Boot service, more if it uses many threads or large direct buffers. This is an estimate, so measure your own app when you can.
-
 - **Set the limit to the sum**, with some headroom.
 - **Then express the heap as `MaxRAMPercentage`** so it follows the limit when someone changes it. Values above 80 rarely leave enough room.
 
@@ -85,10 +86,8 @@ There is no single correct `MaxRAMPercentage`. Non-heap memory does not shrink w
 
 - **A memory limit exists.** Without one the JVM takes a percentage of the whole node.
 - **The CPU limit.** Below 1 core means throttling. The JVM rounds a fractional limit up, so 1.5 counts as 2 cores. With 1 core, or with less than about 1792Mi of memory, it picks SerialGC unless you set a collector yourself. `-Xlog:gc` prints the one it chose at startup.
-
 - **`ActiveProcessorCount`** is not higher than the CPU limit.
 - **A startup probe.** A liveness probe with a short initial delay kills a JVM that is still starting.
-
 - **Memory request equals the limit**, so the scheduler places the pod where the memory really is.
 
 ## Checking it before deploy
