@@ -10,13 +10,13 @@ categories:
   - "Java Core"
 ---
 
-A stationery shop has three pencils and twelve notebooks left. Its buyer wants to know which items have fewer than five units in stock. In a single Java application, that is a predicate over two entries. Give the buyer a separate reporting application and the predicate still fits on one line. The interesting part is how it reaches the stock.
+A stationery shop has three pencils and twelve notebooks left. Its buyer wants to know which items have fewer than five units in stock. In one Java app, that takes a filter over two entries. If the buyer runs the report in a separate app, how does the filter reach the stock?
 
-We maintain AppRook, a Java backend framework. We built its cache and messaging on top of the same cluster membership because a reporting feature should not oblige the team to maintain a second directory of services or design a request protocol for reading inventory. Here is what that decision buys us, and what the application still has to decide. [AppRook design background](https://github.com/approok/AppRook/blob/cefaea7b5e12fb8491c3951165e6aff16d28dd48/docs/developer/overview/README.md)
+We maintain AppRook, a Java backend framework. The reporting node asks for stock by cache name. The runtime finds the node that holds it. We built cache and messaging on the same cluster membership so the team can add a report without maintaining another service directory or writing a protocol to read inventory. [AppRook design background](https://github.com/approok/AppRook/blob/cefaea7b5e12fb8491c3951165e6aff16d28dd48/docs/developer/overview/README.md)
 
 ## Start with the stock on the same node
 
-The local example creates an in-memory cache named `stock`, with integer values. These three lines from the launcher are enough to express the business rule. `ExampleSupport.await` is the example's helper for waiting on the launcher thread.
+The local example creates an in-memory cache named `stock`, with integer values. We add both items, then ask for quantities below five. `ExampleSupport.await` is the example's helper for waiting on the launcher thread.
 
 ```java
 ExampleSupport.await(stock.put("pencils", 3));
@@ -31,7 +31,7 @@ The result is `[pencils=3]`. For an application that owns its inventory and read
 
 ## Give reporting its own node
 
-The second launcher creates three AppRook runtimes in one JVM. Each has its own cluster TCP address on loopback. The discovery node also exposes an HTTP discovery endpoint. The inventory node and the reporting node use the same cluster name and discovery URL to join. This lets us exercise actual node-to-node messages on a laptop.
+The second launcher creates three AppRook runtimes in one JVM. Each has its own cluster TCP address on loopback. The discovery node also exposes an HTTP discovery endpoint. The inventory node and the reporting node use the same cluster name and discovery URL to join. This lets us exercise actual node-to-node messages on a laptop. Keep these cluster TCP listeners on loopback for the demo. If you run the nodes on separate hosts, restrict their cluster ports to trusted peers on a private network.
 
 The inventory node creates the cache and chooses where the data belongs. In this excerpt, `CACHE_NAME` is `"stock"` and `STORE_NODE` is `"cache-store"`.
 
@@ -42,11 +42,11 @@ var config = new CacheConfig<Integer>(CACHE_NAME)
 config.setValueType(Integer.class);
 ```
 
-That last placement decision matters. Both pencils and notebooks live on the designated inventory node in this example. The reporting node joins **after** those entries have been written. During the join it receives the cache descriptor, including its name and configuration. It can now look up `stock` by name while its own local store is empty. The application supplied one discovery URL and a placement rule. It has no file of inventory hostnames to keep current. [Distributed cache example](https://github.com/approok/AppRook/blob/cefaea7b5e12fb8491c3951165e6aff16d28dd48/approok-examples/src/main/java/com/approok/examples/cache/DistributedCacheExample.java)
+The placement rule determines where the stock entries live. Both pencils and notebooks live on the designated inventory node in this example. The reporting node joins **after** those entries have been written. During the join it receives the cache descriptor, including its name and configuration. It can now look up `stock` by name while its own local store is empty. The application supplied one discovery URL and a placement rule. It has no file of inventory hostnames to keep current. [Distributed cache example](https://github.com/approok/AppRook/blob/cefaea7b5e12fb8491c3951165e6aff16d28dd48/approok-examples/src/main/java/com/approok/examples/cache/DistributedCacheExample.java)
 
 ## Follow one query through the runtime
 
-For the remote query, we express the threshold as data that can travel to the store. This is the reporting node’s code from the example. The lookup and query excerpts omit the intervening check that the descriptor arrived.
+For the remote query, we send the threshold as data so the inventory node can apply it. This is the reporting node’s code from the example. The lookup and query excerpts omit the intervening check that the descriptor arrived.
 
 ```java
 WiCache<Integer> stock = app.caching().getCache(CACHE_NAME);
@@ -61,7 +61,7 @@ The cache looks up eligible store nodes using the runtime's view of the cluster.
 
 Our favourite assertion in the example is the one about the reporting node’s *own* cache. The launcher checks that the reply identifies exactly one matching item from two stored entries, then checks that the reporting node still holds zero entries. It also asks for a scalar count using the same predicate. The store returns `1`. That is a useful option for a dashboard that only displays the number of items to reorder.
 
-There is a cost to this placement. The buyer's report now depends on a reachable inventory node. With the sole designated store unavailable, an empty reporting cache cannot answer the question from a local copy. Discovery and messaging take care of finding and contacting the configured store. The application team still owns the decision about where stock should live.
+The buyer's report now needs the inventory node to be reachable. With the sole designated store unavailable, an empty reporting cache cannot answer the question from a local copy. Discovery and messaging take care of finding and contacting the configured store. The application team still owns the decision about where stock should live.
 
 ## Run both examples
 
