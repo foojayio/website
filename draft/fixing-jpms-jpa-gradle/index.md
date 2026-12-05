@@ -130,9 +130,9 @@ The SPI resolution layer adapts between modular runtimes (using `ServiceLoader.l
 
 Custom provider settings such as SQL dialects and naming strategies can be passed via Gradle's `@Input @Optional MapProperty<String, Object>` configuration blocks.
 
-## Try It in Your Gradle Build (Zero Configuration)
+## Try It in Your Gradle Build
 
-All JPersist plugins are Configuration Cache-compliant and published on the Gradle Plugin Portal. Applying the Hibernate aggregate plugin automatically configures `persistence.xml` generation, static metamodel generation, bytecode enhancement, entity model linting, JPQL validation, and GraalVM native-image metadata out-of-the-box:
+All JPersist plugins are Configuration Cache-compliant and published on the Gradle Plugin Portal. Applying the Hibernate aggregate plugin configures `persistence.xml` generation, static metamodel generation, bytecode enhancement, entity model linting, JPQL validation, and GraalVM native-image metadata:
 
 ```groovy
 plugins {
@@ -143,7 +143,15 @@ dependencies {
     jpa platform('org.hibernate.orm:hibernate-platform:6.6.56.Final')
     implementation 'org.hibernate.orm:hibernate-core'
 }
+
+// Required for JPMS projects when static metamodel generation is enabled:
+// prevents @Generated from requiring `requires static java.compiler;` in module-info.java
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs += ['-AaddGeneratedAnnotation=false']
+}
 ```
+
+> **JPMS Note:** When using static metamodel generation (`jpamodelgen`) in a modular project, Hibernate's annotation processor emits `@Generated` by default. Passing `-AaddGeneratedAnnotation=false` disables that annotation so your `module-info.java` stays completely untouched (alternatively, you can add `requires static java.compiler;` to `module-info.java`).
 
 *(Aggregate plugins for EclipseLink (`io.github.jpersist.eclipse-persistence`) and OpenJPA (`io.github.jpersist.openjpa-persistence`) are also available, alongside standalone Maven Central libraries under `io.github.jpersist.tools`.)*
 
