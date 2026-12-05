@@ -105,4 +105,4 @@ Distributed cache example verified
 
 On Windows, the distributed launcher also logged socket closures during shutdown. It verified the query and exited with status 0.
 
-If you want to see where the reporting rule is applied, change the threshold in the remote row query from five to three. Predict the returned rows before running it again. The example's assertion still expects pencils and will fail, giving you a place to inspect the reply. The discovery address, the cache placement and the cluster message handler can all stay as they are.
+To see how the store applies the threshold, change the row query in `DistributedCacheExample.java` from `Q.val().lt(5)` to `Q.val().lt(3)`. Predict which rows will match. Rerun `mvn -pl approok-examples -am -DskipTests package` to compile the edit, then launch the distributed example again with the same classpath. The strict threshold excludes pencils at exactly three. The example still expects `pencils=3`, so its assertion fails.
