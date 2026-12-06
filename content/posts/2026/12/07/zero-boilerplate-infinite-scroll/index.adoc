@@ -54,7 +54,7 @@ The https://start.flowlogix.com[Flow Logix starter] already includes the data-mo
 
 Ordinary lazy loading often uses offsets. To get a row far down the list, the database may have to walk past all the earlier rows. Cursor pagination asks for rows after the last row the user saw instead.
 
-Flow Logix adds cursor pagination to the same model with one `cursor(...)` call. Each field pairs a JPA static metamodel attribute with its getter, so the compiler checks that they match. Here the primary key is the default cursor and tie-breaker, and `name` is also allowed as a sort field:
+Turning on cursor pagination takes one `cursor(...)` call. You list each field by its metamodel attribute and its getter, so the compiler checks them and there are no strings to mistype. Here the primary key is the default cursor and tie-breaker, and `name` is also allowed as a sort field:
 
 .CustomerView.java - cursor pagination
 [source,java]
@@ -72,6 +72,44 @@ void initialize() {
 The unique `id` keeps the order stable when multiple customers have the same name. Index the fields you enable for cursor sorting. If the table requests a sort field that is not configured for cursor use, the model falls back to offset pagination.
 
 That combination is the point: cursor pagination, ordinary PrimeFaces sorting and filtering, and JPA row handling all work through the same injected model. It is also serializable for clustered sessions, even when the JPA entities themselves are not.
+
+== Make it editable
+
+An editable table takes a few more lines of XHTML and one method. Mark the table `editable`, wrap each column's value in a `<p:cellEditor>`, and add a `<p:rowEditor>` column for the edit and save buttons:
+
+.customers.xhtml - editable rows
+[source,xhtml]
+----
+<p:dataTable value="#{customerView.customers}" var="customer"
+             lazy="true" scrollable="true" virtualScroll="true"
+             rows="40" scrollRows="20" editable="true">
+    <p:ajax event="rowEdit" listener="#{customerView.save}" />
+    <p:column headerText="Name"
+              sortBy="#{customer.name}"
+              filterBy="#{customer.name}">
+        <p:cellEditor>
+            <f:facet name="output"><h:outputText value="#{customer.name}" /></f:facet>
+            <f:facet name="input"><p:inputText value="#{customer.name}" /></f:facet>
+        </p:cellEditor>
+    </p:column>
+    <p:column>
+        <p:rowEditor />
+    </p:column>
+</p:dataTable>
+----
+
+Saving is a `@Transactional` method that merges the edited entity, using the model's own `EntityManager`:
+
+.CustomerView.java - saving an edited row
+[source,java]
+----
+@Transactional
+public void save(RowEditEvent<Customer> event) {
+    customers.getEntityManager().get().merge(event.getObject());
+}
+----
+
+There is still no DAO and no service class: the table edits the entity, and one method saves it.
 
 == What makes the Flow Logix lazy model different
 
@@ -110,15 +148,15 @@ void initialize() {
 
 The catch is that the model keeps everything you passed to its builder: the entity manager supplier, the row key converter and the filter. They are saved along with the model, so each of them, and everything they refer to, must be serializable. That is the same unchecked promise as with entities.
 
-Flow Logix keeps the recipe instead of the result. You pass a lambda, `builder -> builder...build()`, that describes how to build the model. The converters, filters, sorters and entity manager it creates are not saved. When the model is restored, it runs the lambda again and builds them fresh. Only the lambda has to be serializable, and it usually refers just to your view bean, which is serializable already.
+Flow Logix keeps the recipe instead of the result. You pass a lambda, `builder -> builder...build()`, that describes how to build the model. The converters, filters, sorters and entity manager it creates are not saved. When the model is restored, it runs the lambda again and builds them fresh. The lambda itself is still saved, along with anything it uses. In practice that's just your view bean, which is serializable anyway.
 
 == How it compares
 
-PrimeFaces ships its own `JpaLazyDataModel`, and OptimusFaces offers a `PagedDataModel` on top of OmniPersistence. Both are great libraries. They make different trade-offs:
+PrimeFaces ships its own `JPALazyDataModel`, and OptimusFaces offers a `PagedDataModel` on top of OmniPersistence. Both are great libraries. They make different trade-offs:
 
 [cols="1,1,1,1"]
 |===
-| |Flow Logix |PrimeFaces `JpaLazyDataModel` |OptimusFaces with OmniPersistence
+| |Flow Logix |PrimeFaces `JPALazyDataModel` |OptimusFaces with OmniPersistence
 
 |Getting a model
 |`@Inject`
@@ -127,13 +165,13 @@ PrimeFaces ships its own `JpaLazyDataModel`, and OptimusFaces offers a `PagedDat
 
 |Extra classes
 |None
-|None
+|Possibly: a subclass, for customizations the builder doesn't cover
 |A service extending `BaseEntityService` for each entity, and entities extending `BaseEntity`
 
 |Serializable entities
 |Not required
 |Required whenever the view bean is serialized, because the loaded page is part of the model state
-|Required, because every entity implements the serializable `Identifiable`
+|Required, because every entity extends `BaseEntity`, which is `Serializable`
 
 |Cursor pagination
 |Yes, per configured field
@@ -154,7 +192,7 @@ The https://docs.flowlogix.com/lazy-data-model[Flow Logix documentation] include
 
 == How the screenshot was made
 
-The table at the top of this article is a real application, and it took only a few minutes to build. https://start.flowlogix.com[JStarter] generated the project with PrimeFaces and the lazy data model already set up:
+The table at the top of this article is a real application, and it took under a minute to build. https://start.flowlogix.com[JStarter] generated the project with PrimeFaces and the lazy data model already set up:
 
 [source,shell]
 ----
@@ -169,6 +207,8 @@ One command builds the application, starts it on a local Payara server and opens
 ----
 ./mvnw package server:dev
 ----
+
+From then on, https://docs.flowlogix.com/dev-mode[Flow Logix Dev Mode] reloads the page every time you save, so changes to the table show up right away.
 
 == About the author
 
