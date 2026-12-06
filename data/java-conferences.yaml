@@ -835,7 +835,18 @@
   online: true
   hybrid: false
   cfp_url: https://sessionize.com/jchampions-conference-2027/
-  cfp_closes: '2026-10-28'
+  cfp_closes: '2026-10-30'
+- slug: fosdem-2027
+  name: FOSDEM
+  url: https://fosdem.org/2027/
+  start: '2027-01-30'
+  end: '2027-01-31'
+  online: false
+  hybrid: false
+  city: Brussels
+  country: Belgium
+  latitude: 50.8503
+  longitude: 4.3517
 - slug: quarkus-dev-2027
   name: Quarkus:Dev
   url: https://github.com/quarkusio/quarkus/discussions/57248
@@ -857,6 +868,16 @@
   longitude: 18.0686
   cfp_url: https://sessionize.com/jfokus-2027/
   cfp_closes: '2026-09-30'
+- slug: developerweek-2027
+  name: DeveloperWeek
+  url: https://www.developerweek.com/
+  start: '2027-02-09'
+  end: '2027-02-11'
+  online: false
+  hybrid: true
+  city: Santa Clara
+  country: United States
+  cfp_url: https://www.developerweek.com/speakers/apply-to-speak/
 - slug: voxxed-days-ticino-2027
   name: Voxxed Days Ticino
   url: https://ticino.voxxeddays.ch/
@@ -1040,7 +1061,6 @@
   latitude: 37.9838
   longitude: 23.7275
   cfp_url: https://dvgr27.cfp.dev/
-  cfp_closes: '2026-11-30'
 - slug: digital-crafts-day-2027
   name: Digital Crafts Day
   url: https://dc-nordoberpfalz.de/DigitalCraftsDay/2027
@@ -1053,7 +1073,7 @@
   latitude: 49.6781
   longitude: 12.1652
   cfp_url: https://sessionize.com/digital-crafts-day-2027
-  cfp_closes: '2026-10-31'
+  cfp_closes: '2026-11-07'
 - slug: java-day-istanbul-2027
   name: Java Day Istanbul
   url: https://javaday.istanbul
@@ -1066,7 +1086,6 @@
   latitude: 41.0082
   longitude: 28.9784
   cfp_url: https://bilgi711.wixforms.com/f/7479128754174821378
-  cfp_closes: '2026-10-31'
 - slug: kotlinconf-2027
   name: KotlinConf
   url: https://kotlinconf.com/
@@ -1077,7 +1096,6 @@
   city: Kraków
   country: Poland
   cfp_url: https://sessionize.com/kotlinconf-2027
-  cfp_closes: '2026-11-27'
 - slug: jcon-europe-2027
   name: JCON EUROPE
   url: https://2027.europe.jcon.one/
@@ -1163,6 +1181,18 @@
   country: Scotland
   latitude: 55.9533
   longitude: -3.1883
+- slug: makeit-ai-jcon-slovenia-2027
+  name: MakeIT AI (JCON Slovenia)
+  url: https://makeit.si/
+  start: '2027-05-24'
+  end: '2027-05-26'
+  online: false
+  hybrid: false
+  city: Portorož
+  country: Slovenia
+  latitude: 45.5149
+  longitude: 13.5946
+  cfp_url: https://sessionize.com/makeit-ai-jcon-2027/
 - slug: jnation-2027
   name: JNation
   url: https://jnation.pt/
@@ -1186,6 +1216,53 @@
   country: Netherlands
   latitude: 52.0907
   longitude: 5.1214
+- slug: devoxx-poland-2027
+  name: Devoxx Poland
+  url: https://devoxx.pl/
+  start: '2027-06-16'
+  end: '2027-06-18'
+  online: false
+  hybrid: false
+  city: Krakow
+  country: Poland
+  latitude: 50.0647
+  longitude: 19.945
+  cfp_url: https://devoxx.pl/cfp
+- slug: voxxed-days-luxembourg-2027
+  name: Voxxed Days Luxembourg
+  url: https://luxembourg.voxxeddays.com/
+  start: '2027-06-21'
+  end: '2027-06-22'
+  online: false
+  hybrid: false
+  city: Luxembourg
+  country: Luxembourg
+  latitude: 49.6116
+  longitude: 6.1319
+  cfp_url: https://voxxedlu2027.cfp.dev/
+- slug: devbcn-2027
+  name: DevBcn
+  url: https://www.devbcn.com
+  start: '2027-07-06'
+  end: '2027-07-07'
+  online: false
+  hybrid: false
+  city: Barcelona
+  country: Spain
+  latitude: 41.3874
+  longitude: 2.1686
+  cfp_url: https://www.devbcn.com/2027/cfp
+- slug: java-forum-stuttgart-2027
+  name: Java Forum Stuttgart
+  url: https://www.java-forum-stuttgart.de/
+  start: '2027-07-15'
+  end: '2027-07-15'
+  online: false
+  hybrid: false
+  city: Stuttgart
+  country: Germany
+  latitude: 48.7758
+  longitude: 9.1829
 - slug: jcrete-2027
   name: JCrete®
   url: https://www.jcrete.org
@@ -1197,6 +1274,24 @@
   country: Greece
   latitude: 35.5138
   longitude: 24.018
+- slug: kcdc-2027
+  name: KCDC
+  url: https://www.kcdc.info/
+  start: '2027-08-05'
+  end: '2027-08-06'
+  online: false
+  hybrid: false
+  city: Kansas City
+  country: United States of America
+  latitude: 39.0997
+  longitude: -94.5786
+- slug: xtremej-online-conference-2027
+  name: XtremeJ Online Conference
+  url: https://xtremej.dev/2027/
+  start: '2027-09-21'
+  end: '2027-09-21'
+  online: true
+  hybrid: false
 - slug: devoxx-belgium-2027
   name: Devoxx Belgium
   url: https://devoxx.be
@@ -1208,3 +1303,25 @@
   country: Belgium
   latitude: 51.2194
   longitude: 4.4025
+- slug: baselone-2027
+  name: BaselOne
+  url: https://baselone.org/
+  start: '2027-10-27'
+  end: '2027-10-28'
+  online: false
+  hybrid: false
+  city: Basel
+  country: Switzerland
+  latitude: 47.5596
+  longitude: 7.5886
+- slug: porto-tech-hub-2027
+  name: Porto Tech Hub
+  url: https://portotechhub.com/conference-2027/
+  start: '2027-11-03'
+  end: '2027-11-03'
+  online: false
+  hybrid: false
+  city: Porto
+  country: Portugal
+  latitude: 41.1579
+  longitude: -8.6291
