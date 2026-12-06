@@ -85,9 +85,11 @@ Nothing in that class knows where the bytes end up. The same goes for a consumer
 ### The acknowledgement is slower
 
 A message is confirmed once it is written to a bucket or a database, which is further away than a
-local disk. Each write costs a few milliseconds more. Orders, invoices, stock movements, logs and
-telemetry absorb that without anyone noticing. A trading engine that counts in microseconds should
-stay on local disks.
+local disk. How much slower depends on the service and on its storage. A database in the same
+network adds a few milliseconds per write. A service that groups records before writing them to
+object storage can add several hundred. Ask the provider for its produce latency, then measure it
+with your own client: orders, invoices or telemetry usually tolerate the delay, and a trading engine
+that counts in microseconds does not.
 
 For the client, this shifts two settings. `linger.ms` and `batch.size` matter more, because a larger
 batch spreads the cost of one storage write over more records. And a producer that calls `get()`
@@ -129,10 +131,12 @@ what it relies on:
 
 ## Where the messages are
 
-Since the brokers store nothing, the messages stay in the storage you point the cluster at: your
-account and the region you chose, under your own encryption keys. A team that has to
-explain its data flows to an auditor can answer with the policy of one bucket.
+Since the brokers store nothing, the messages are in the storage the cluster is configured with.
+Where that storage is yours, they stay in your account and in the region you chose, under your own
+encryption keys. Check this for the service you use, because designs differ: some write to several
+buckets, and some keep metadata such as offsets outside your account. List every storage location
+and the keys that protect it before you describe your data flows to an auditor.
 
-The design gives up a few milliseconds per write and gets a cluster whose brokers have
+The design gives up some write latency and gets a cluster whose brokers have
 no data to move. The reasoning behind that choice is laid out in a longer piece,
 [Kafka without disks](https://blog.camelx.io/kafka-without-disks/).
