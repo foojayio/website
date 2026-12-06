@@ -1,5 +1,5 @@
 ---
-title: "Why rulii"
+title: "Why I built rulii, an open-source rule engine for Java"
 date: "2026-01-01"
 description: "Why I wrote a rule engine in plain Java, why not if/else or a bigger engine, and where rulii draws its lines."
 authors:
@@ -63,8 +63,14 @@ You can test them in isolation too. You stop worrying about "how do I get this d
 A rule in rulii is a condition and what to do when it holds. You write it as a Java class with a few annotations, or as a couple of lambdas. That's it. The compiler checks it, your IDE refactors it, and you test it with JUnit like everything else you write. Here's one:
 
 ```java
-// condition(...) and action(...) are static imports:
-// org.rulii.model.condition.Conditions and org.rulii.model.action.Actions
+import java.math.BigDecimal;
+
+import org.rulii.rule.Rule;
+import org.rulii.rule.RuleResult;
+
+import static org.rulii.model.action.Actions.action;
+import static org.rulii.model.condition.Conditions.condition;
+
 public class Shipping {
 
     static class Order {
