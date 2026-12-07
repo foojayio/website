@@ -91,11 +91,13 @@ live on the next scheduling run.
 **Merge**
 
 ```
-gh pr merge N --repo foojayio/website --merge
+gh pr merge N --repo foojayio/website --merge --admin
 ```
 
 Use the merge strategy the history already shows (`Merge pull request #N from
-...`), so `--merge`. Post nothing.
+...`), so `--merge`. `--admin` is needed because the ruleset requires one
+approval that a single maintainer cannot give; it is authorised for PRs that
+reach this outcome. Post nothing.
 
 **Request changes** - one review, holding every required change as a
 numbered list, each with the line or section and the concrete fix. Say what is
