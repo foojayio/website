@@ -1,12 +1,18 @@
 ---
 title: "Java EventBus Request-Reply with AppRook"
-date: "2026-01-01"
+date: "2026-12-23"
 description: "Run a Java 25 request-reply example in one JVM, then trace an EventBus request to a consumer on another AppRook node."
 authors:
   - "engin-arif-yilmazturk"
 image: "eventbus-request-reply.png"
 categories:
   - "Java Core"
+  - "Microservices"
+related_posts:
+  - "discovery-messaging-and-caching-in-one-java-runtime"
+  - "reactive-messaging-on-quarkus"
+  - "cloud-agnostic-microservices-with-halyx"
+  - "distributed-cache-invalidation-patterns"
 ---
 
 An HTTP handler that needs a price quote has three outcomes to handle. The pricing rule can accept the request, reject it, or fail to return a reply before the caller's deadline. Start with the first two outcomes in one JVM. Then move the consumer to another node and check what a network hop adds to the same exchange.
