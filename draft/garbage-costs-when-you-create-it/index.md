@@ -144,6 +144,6 @@ Less garbage can't take us much further. Every kept byte must be copied at least
 
 ## What to take away
 
-If hot code creates temporary objects, look at the GC log, but do not stop there: here the pauses saved 1.3 s, while the batches got 9 s faster. The rest of the cost is in your own thread, at the moment it creates the objects. The GC pays for what you keep, not for what you throw away.
+If hot code creates temporary objects, look at the GC log, but do not stop there: here the pauses saved 1.3 s of the 9 s. The objects cost most in your own thread, at the moment it creates them. The GC pays for what you keep, not for what you throw away.
 
 TickSnick shows both halves of this: where the garbage is created, and that the speed-up belongs to the thread, not to the GC.
