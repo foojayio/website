@@ -65,7 +65,7 @@ My last experiment was to run the `/markdown` skill, which migrates an AsciiDoc 
 
 Despite my initial experience, I'm pretty happy replacing Claude Code with Vibe — except for my genealogy project.
 
-Hence, I'm trying to close this final gap: I'm asking Claude Code to refine both instructions and skills in loops, so that Vibe can achieve similar results. I keep document transcription on Claude Code with Opus for the moment; with a Pro account, progress is slow as each session is time-boxed to 5 hours. I hope I'll finish in two weeks. When that is done, I'll consider the migration done.
+Hence, I'm trying to close this final gap: I'm asking Claude Code to refine both instructions and skills in loops, so that Vibe can achieve similar results. I keep document transcription on Claude Code with Opus for the moment; with a Pro account, progress is slow as the usage quota resets only every five hours. I hope I'll finish in two weeks. When that is done, I'll consider the migration done.
 
 My only remaining complaint is the speed. I felt that Claude Code was (much) faster. I believe European sovereignty is worth a bit of waiting.
 
