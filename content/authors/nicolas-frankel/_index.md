@@ -6,7 +6,7 @@ bio: "Technologist focusing on cloud-native technologies, DevOps, CI/CD pipeline
 bluesky: "https://bsky.app/profile/frankel.ch"
 mastodon: "https://mastodon.top/@frankel"
 linkedin: ""
-github: ""
+github: "https://github.com/nfrankel"
 youtube: "https://www.youtube.com/playlist?list=PL0EuBuKK-s1EL-K3okpYwR0QZbAPRVmEG"
 website: "https://x.com/nicolas_frankel"
 ---
