@@ -117,7 +117,14 @@ Push the changes to this PR and we will have another look."
 PR, with the link (`https://github.com/foojayio/website/pull/N`), the finding
 in a sentence, and a recommendation. Take no action on that PR.
 
-### 5. Report
+### 5. Schedule what was merged
+
+When at least one PR was merged, run `git pull` on `main` once all merges are
+done, then start `schedule-multiple-posts` for the new drafts (or
+`schedule-posts-single` when there is only one). Skip this when nothing was
+merged, and in a dry run.
+
+### 6. Report
 
 End with one table: PR number as a link, author, title, outcome (merged /
 changes requested / needs your decision / skipped), and the one-line reason.
