@@ -1,10 +1,15 @@
 ---
 title: "MongoDB Extension for Hibernate ORM Is Now GA: What Java Developers Should Know"
-date: "2026-12-08"
+date: "2026-12-09"
 description: "The MongoDB Extension for Hibernate ORM is now GA. See how JOIN support, optimistic locking, and HQL queries bring familiar Hibernate concepts to MongoDB."
 authors: ["ricardo-mello"]
 image: "hibernate-orm-ga-mongodb-cover.jpg"
-categories: ["Databases", "Mongo", "Java", "Release Notes"]
+categories: ["Databases", "Mongo", "Java Core", "Release Notes"]
+related_posts:
+  - "getting-started-with-hibernate-orm-and-mongodb"
+  - "modeling-relationships-with-hibernate-orm-and-mongodb"
+  - "from-spring-data-jpa-to-mongodb"
+  - "batch-processing-mongodb-jakarta-ee-customer-segmentation"
 ---
 
 MongoDB recently announced the General Availability (GA) of the MongoDB Extension for Hibernate ORM. In this article, we'll explore the key features Java developers should know about.

@@ -1,6 +1,6 @@
 ---
 title: "Why I built rulii, an open-source rule engine for Java"
-date: "2026-01-01"
+date: "2026-12-17"
 description: "Why I wrote a rule engine in plain Java, why not if/else or a bigger engine, and where rulii draws its lines."
 authors:
   - "max-arulananthan"
@@ -10,6 +10,10 @@ categories:
   - "Java Core"
   - "Opinion"
 canonical: "https://rulii.org/why/"
+related_posts:
+  - "rulebox-20-business-rules-without-the-business-logic-mess"
+  - "enforce-java-module-boundaries-with-modulith-rules"
+  - "build-enforced-rules-for-ai-written-java"
 ---
 
 I've been a software consultant for about 25 years, a lot of it in the financial sector. If there's one rule I've learned, it's that rules change. And when they do, we spend hours trying to find them, change them and retest the system.

@@ -1,6 +1,6 @@
 ---
 title: "I Built a Free Library of 5,000+ Java Interview Questions. Here Is How Each Answer Is Put Together"
-date: "2026-01-01"
+date: "2026-12-22"
 description: "How I built a free Java interview library, how its answers teach the reasoning, and what automated checks can and cannot establish."
 authors:
   - "srinivas-reddy-gouru"
@@ -10,6 +10,10 @@ categories:
   - "Spring"
   - "Interviews"
   - "Developer Tools"
+related_posts:
+  - "java-new-features-in-production"
+  - "how-i-built-an-ai-assistant-for-my-career-with-java-spring-ai-and-mongodb"
+  - "spring-boot-jpa-vs-jdbc"
 ---
 
 Most Java interview question lists give you one line per question. You read the line, it sounds right, and you move on to the next one. Then an interviewer asks "why?" and that one line is all you have.

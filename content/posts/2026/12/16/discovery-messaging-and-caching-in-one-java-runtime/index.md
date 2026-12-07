@@ -1,6 +1,6 @@
 ---
 title: "Why We Built Discovery, Messaging, and Caching into One Java Runtime"
-date: "2026-01-01"
+date: "2026-12-16"
 description: "Follow a low-stock query from a Java reporting node to the node that holds the inventory, then check what each node stores."
 authors:
   - "muharrem-ugurelli"
@@ -8,6 +8,11 @@ image: "stock-cache-cover.jpg"
 categories:
   - "Microservices"
   - "Java Core"
+related_posts:
+  - "distributed-cache-invalidation-patterns"
+  - "when-should-you-use-a-cache-with-mongodb"
+  - "cloud-agnostic-microservices-with-halyx"
+  - "reactive-messaging-on-quarkus"
 ---
 
 A stationery shop has three pencils and twelve notebooks left. Its buyer wants to know which items have fewer than five units in stock. In one Java app, that takes a filter over two entries. If the buyer runs the report in a separate app, how does the filter reach the stock?

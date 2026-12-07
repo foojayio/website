@@ -1,6 +1,6 @@
 ---
 title: "What Changes for a Java Client When Kafka Brokers Hold No Data"
-date: "2026-01-01"
+date: "2026-12-14"
 description: "Some Kafka-compatible services keep messages in object storage and nothing on the brokers. What a Java producer or consumer keeps, and what changes."
 authors:
   - "williams-penka"
@@ -9,7 +9,11 @@ categories:
   - "Kafka"
   - "Streaming"
   - "Cloud"
-related_posts: []
+related_posts:
+  - "reactive-messaging-on-quarkus"
+  - "event-driven-architecture-in-java-and-kafka"
+  - "testing-kafka-consumer-recovery-contracts-with-testcontainers-and-junit"
+  - "when-not-to-use-event-driven-architecture-eda"
 ---
 
 For a Java developer, Kafka is a client library and a protocol: `KafkaProducer`, `KafkaConsumer`,
