@@ -1,5 +1,5 @@
 ---
-name: review-pull-requests
+name: foojay-review-pull-requests
 description: Review the open article pull requests on foojayio/website, using CodeRabbit's findings, then merge, request changes, or ask the maintainer. Use when asked to review, triage or merge the pending PRs / merge requests, or to "check what is waiting".
 ---
 
@@ -9,7 +9,7 @@ Authors send posts as PRs that add `draft/<slug>/` (and for a new author,
 `content/authors/<slug>/`). CodeRabbit reviews most of them automatically, as
 far as the free OSS allowance allows. This task reads that review, decides, and
 acts. Dates, categories, headers and `related_posts` are fixed afterwards by
-`schedule-posts-single`, so they are not reasons to hold a PR.
+`foojay-schedule-posts-single`, so they are not reasons to hold a PR.
 
 `gh` needs the sandbox disabled here (TLS). Always pass `--repo foojayio/website`.
 Filter the `hint: ... gh event listen` lines out of the output with
@@ -120,8 +120,8 @@ in a sentence, and a recommendation. Take no action on that PR.
 ### 5. Schedule what was merged
 
 When at least one PR was merged, run `git pull` on `main` once all merges are
-done, then start `schedule-multiple-posts` for the new drafts (or
-`schedule-posts-single` when there is only one). Skip this when nothing was
+done, then start `foojay-schedule-multiple-posts` for the new drafts (or
+`foojay-schedule-posts-single` when there is only one). Skip this when nothing was
 merged, and in a dry run.
 
 ### 6. Report

@@ -46,16 +46,16 @@ root. They cover the second half of the pipeline: date the draft, move it into
 
 | Skill | Use it when | Example request |
 |---|---|---|
-| `schedule-posts-single` | one draft, one date | `Schedule draft/my-slug for 2026-12-03` |
-| `schedule-multiple-posts` | several drafts, spread over days or weeks | `Schedule the posts in /draft for the next weeks, except waiting-for-feedback-x` |
-| `mastodon-account-moderation` | a sign-up on foojay.social, unrelated to articles | `Review the pending Mastodon registrations` |
+| `foojay-schedule-posts-single` | one draft, one date | `Schedule draft/my-slug for 2026-12-03` |
+| `foojay-schedule-multiple-posts` | several drafts, spread over days or weeks | `Schedule the posts in /draft for the next weeks, except waiting-for-feedback-x` |
+| `foojay-mastodon-account-moderation` | a sign-up on foojay.social, unrelated to articles | `Review the pending Mastodon registrations` |
 
 What the article skills do for each draft: validate the frontmatter, check the
 categories and `related_posts`, make sure the header image exists (generating
 a card when it is missing), strip the template comments, set `date:` (a day,
 **no time**), `git mv` the folder to match, resize images, turn body images
 into galleries, write missing alt text and run
-`jbang scripts/validate/Frontmatter.java`. `schedule-multiple-posts` also
+`jbang scripts/validate/Frontmatter.java`. `foojay-schedule-multiple-posts` also
 builds the calendar (max 3 posts a day, Monday to Friday, never the same author
 twice in a day, no two posts on one topic back to back), commits once as
 `New posts from draft: schedule N posts for <range>`, and **comments on every

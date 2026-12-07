@@ -1,11 +1,11 @@
 ---
-name: schedule-multiple-posts
+name: foojay-schedule-multiple-posts
 description: Schedule several drafts from /draft over the coming days and weeks, spreading them by author and topic, then comment on each delivering pull request. Use when asked to schedule "the posts in /draft", a batch of drafts, or "for the next weeks" or "for the next days".
 ---
 
 # Schedule multiple draft posts
 
-Batch version of `schedule-posts-single`: that skill dates and moves ONE draft and
+Batch version of `foojay-schedule-posts-single`: that skill dates and moves ONE draft and
 holds the per-post steps (frontmatter, images, galleries, validation). This one
 decides the calendar, runs those steps for each draft, then tells the authors.
 
@@ -24,7 +24,7 @@ frontmatter: `title`, `authors`, `categories`, `image`, `related_posts`.
 Drafts missing `index.md` are not ready: report them, do not schedule them.
 
 Find each draft's pull request, using the lookup in "Comment on the pull request"
-in `schedule-posts-single`.
+in `foojay-schedule-posts-single`.
 
 ## 2. Build the calendar
 
@@ -46,7 +46,7 @@ Fill the earliest free weekday slots, then apply the spacing rules:
 Show the table (date, post, author, PR) in your reply. The user's request is the
 authorisation, so proceed unless something is ambiguous.
 
-## 3. Per draft: apply `schedule-posts-single`
+## 3. Per draft: apply `foojay-schedule-posts-single`
 
 Follow its steps for each draft, with these batch notes:
 
@@ -58,13 +58,13 @@ Follow its steps for each draft, with these batch notes:
   slug is not a folder under `content/posts`, and when it is missing add posts, so the
   list holds 3 to 6 existing, genuinely related ones. Take as many as are really good
   (aim for 4) and never pad to reach six; say in the PR comment when slugs were replaced.
-* No `image:` in the frontmatter: run `generate_header.py` from `schedule-posts-single`
+* No `image:` in the frontmatter: run `generate_header.py` from `foojay-schedule-posts-single`
   (reuses a suitable bundle image, else renders a card) and say so in that PR's comment.
 * Remove a body image that duplicates the hero.
 * A hotlinked image is stored locally as `<stem>-<8 hex of sha1(url)>.<ext>`;
   `raw.githubusercontent.com` needs `allowed_domains` in the sandbox.
 * Run `resize_images.py --path <new path>` per bundle, then gallery-ify body images
-  and write the missing alt text ("Describe every image" in `schedule-posts-single`).
+  and write the missing alt text ("Describe every image" in `foojay-schedule-posts-single`).
 * The folder date and the frontmatter `date` must agree: both come from the table.
 
 ## 4. Verify once
@@ -82,19 +82,19 @@ unless you did.
 
 ## 5. Commit and push
 
-Remove empty `.claude` dirs in subfolders (command in `schedule-posts-single`), then one
+Remove empty `.claude` dirs in subfolders (command in `foojay-schedule-posts-single`), then one
 commit: `New posts from draft: schedule N posts for <range>`. Commit signing and
 `git push` need the sandbox disabled (GPG key access).
 
 ## 6. Comment on each pull request
 
 After the push, post one comment per PR as described in "Comment on the pull
-request" in `schedule-posts-single` (comment text, new-author Slack paragraph,
+request" in `foojay-schedule-posts-single` (comment text, new-author Slack paragraph,
 co-written posts). In a batch, exclude the drafts of this batch when checking
 whether an author is new.
 
 For each new or recent author, also do "Fill in the author's GitHub link" and
-"Invite a new author as a collaborator" from `schedule-posts-single` (the login
+"Invite a new author as a collaborator" from `foojay-schedule-posts-single` (the login
 comes from the PR, not the author file). Fill the `github:` links in the same
 commit as the posts, before pushing. Send the invitations before commenting, so
 the comment can carry the invitation paragraph. If the GitHub name does not
