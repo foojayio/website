@@ -1,6 +1,6 @@
 ---
 title: "Serving HTTPS and Changing Routes at Runtime with AppRook"
-date: "2026-12-30"
+date: "2026-12-21"
 description: "Add v2 of an orders API, serve both versions, then retire v1. Six HTTPS requests show which Java handler answers on the same port."
 authors:
   - "muharrem-ugurelli"
