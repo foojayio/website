@@ -11,5 +11,6 @@ linkedin: "https://www.linkedin.com/in/frankdelporte/"
 github: "https://github.com/FDelporte/"
 gitlab: "https://gitlab.com/fdelporte"
 youtube: "https://www.youtube.com/@FrankDelporte"
+dailydev: "https://daily.dev/frankdelporte"
 website: "https://webtechie.be/"
 ---

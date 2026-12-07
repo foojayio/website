@@ -94,6 +94,9 @@
   <meta property="og:image" content="{{ $ogImage }}">
   <meta name="twitter:card" content="{{ if $isAvatar }}summary{{ else }}summary_large_image{{ end }}">
   {{ if $isPost }}
+  {{/* daily.dev credits the post to the author whose handle this names. */}}
+  {{ range .Params.authors }}{{ with partial "author-page.html" . }}{{ with .Params.dailydev }}<meta name="dailydev:creator" content="{{ path.Base (strings.TrimSuffix "/" .) }}">
+  {{ end }}{{ end }}{{ end }}
   <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
   {{ with .Lastmod }}{{ if not $.Lastmod.IsZero }}<meta property="article:modified_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}{{ end }}
   {{/* One article:section per category, which is what the property is for --

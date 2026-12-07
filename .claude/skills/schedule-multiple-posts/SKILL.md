@@ -93,6 +93,13 @@ request" in `schedule-posts-single` (comment text, new-author Slack paragraph,
 co-written posts). In a batch, exclude the drafts of this batch when checking
 whether an author is new.
 
+For each new or recent author, also do "Fill in the author's GitHub link" and
+"Invite a new author as a collaborator" from `schedule-posts-single` (the login
+comes from the PR, not the author file). Fill the `github:` links in the same
+commit as the posts, before pushing. Send the invitations before commenting, so
+the comment can carry the invitation paragraph. If the GitHub name does not
+match the author's profile title, leave `github:` empty and ask the maintainer.
+
 ## 7. Report
 
 Table of date, post and PR comment link, what was changed beyond the date

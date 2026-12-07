@@ -36,6 +36,7 @@
       {{- with $author.Params.bluesky }}{{ $sameAs = $sameAs | append . }}{{ end -}}
       {{- with $author.Params.reddit }}{{ $sameAs = $sameAs | append . }}{{ end -}}
       {{- with $author.Params.youtube }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+      {{- with $author.Params.dailydev }}{{ $sameAs = $sameAs | append . }}{{ end -}}
       {{- with $author.Params.website }}{{ $sameAs = $sameAs | append . }}{{ end -}}
       {{- $person := dict "@type" "Person" "name" $author.Title "url" $author.Permalink -}}
       {{- with $author.Params.bio }}{{ $person = merge $person (dict "description" .) }}{{ end -}}
@@ -120,6 +121,7 @@
   {{- with .Params.mastodon }}{{ $sameAs = $sameAs | append . }}{{ end -}}
   {{- with .Params.bluesky }}{{ $sameAs = $sameAs | append . }}{{ end -}}
   {{- with .Params.youtube }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+  {{- with .Params.dailydev }}{{ $sameAs = $sameAs | append . }}{{ end -}}
   {{- with .Params.website }}{{ $sameAs = $sameAs | append . }}{{ end -}}
   {{- $data := dict "@context" "https://schema.org" "@type" "Person" "name" .Title "url" .Permalink -}}
   {{- with .Params.bio }}{{ $data = merge $data (dict "description" .) }}{{ end -}}

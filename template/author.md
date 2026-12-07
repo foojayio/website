@@ -62,6 +62,7 @@ linkedin: ""
 github: ""
 gitlab: ""
 youtube: ""
+dailydev: ""
 twitter: ""
 website: ""
 
