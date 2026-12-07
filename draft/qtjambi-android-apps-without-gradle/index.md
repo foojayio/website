@@ -52,21 +52,28 @@ fun main(args: Array<String>) {
 
 You compile and package it however you like, with Maven, Gradle or plain `javac`. The result is a jar, and the same jar also runs on the desktop.
 
+One detail for Kotlin: a top-level `main` in `Main.kt` ends up in the class `com.example.hello.MainKt`, so that's the main class you give the deployer below.
+
 ## What you need
 
 * **The Android SDK** with *build-tools* and a *platform*. If you don't use Android Studio, `sdkmanager` installs them:
   `sdkmanager "build-tools;35.0.0" "platforms;android-35"`.
   The deployer finds the SDK via `--android-sdk`, `ANDROID_HOME`, `ANDROID_SDK_ROOT` or Android Studio's default location.
+* **QtJambi** from Maven Central: `io.qtjambi:qtjambi`, the modules you use and their native components for Android, such as `io.qtjambi:qtjambi-native-android-arm64`. For building, you also need the deployer `io.qtjambi:qtjambi-deployer` and, for creating the Qt bundles, `io.qtjambi:qtjambi-deployer-native-android-arm64`.
 * **Qt for Android**, installed with the Qt installer, and packaged as jar bundles once:
 
   ```bash
   java -Djava.library.path=<Qt libraries of this computer> \
        -p qtjambi-6.12.1.jar:qtjambi-deployer-6.12.1.jar \
-       -m qtjambi.deployer qt --platform=android-arm64
+       -cp qtjambi-deployer-native-android-arm64-6.12.1.jar \
+       -m qtjambi.deployer qt \
+       --platform=android-arm64 \
+       --dir=qt-bundles
   ```
 
-  This creates `qt-lib-core-native-android-arm64-6.12.1.jar` and friends from your local Qt installation.
-* **QtJambi** from Maven Central: `io.qtjambi:qtjambi`, the modules you use and their native components for Android, such as `io.qtjambi:qtjambi-native-android-arm64`.
+  This writes `qt-lib-core-native-android-arm64-6.12.1.jar` and friends from your local Qt installation into the directory `qt-bundles`. If the deployer doesn't find your Qt for Android installation, point it there with `--qtdir`, e.g. `--qtdir=<Qt>/6.12.1/android_arm64_v8a`.
+
+All commands in this article use the Linux and macOS syntax. On Windows, separate the entries of `-p`, `-cp` and `--class-path` with `;` instead of `:`, and continue lines with `^` (cmd) or `` ` `` (PowerShell) instead of `\`.
 
 ## Building the APK
 
@@ -84,9 +91,25 @@ java -Djava.library.path=<Qt libraries of this computer> \
      --dir=out
 ```
 
+The same call on Windows (cmd):
+
+```bat
+java -Djava.library.path=<Qt libraries of this computer> ^
+     -p qtjambi-6.12.1.jar;qtjambi-deployer-6.12.1.jar ^
+     -m qtjambi.deployer app ^
+     --platform=android-arm64 ^
+     --application=HelloQt ^
+     --main-class=com.example.hello.Main ^
+     --class-path=hello.jar;qtjambi-6.12.1.jar;qtjambi-native-android-arm64-6.12.1.jar ^
+     --qt-bundles=qt-bundles ^
+     --dir=out
+```
+
+For the Kotlin version, pass `--main-class=com.example.hello.MainKt` and add the Kotlin standard library (`kotlin-stdlib`) to `--class-path`.
+
 The result is `out/HelloQt.apk`, ready for `adb install`. When the app starts, QtJambi calls your `main` method.
 
-The build runs on Windows, macOS or Linux. Several platforms separated by commas, such as `--platform=android-arm64,android-x64`, produce one app for all of them.
+The build runs on Windows, macOS or Linux. Several platforms separated by commas, such as `--platform=android-arm64,android-x64`, produce one app for all of them. Each platform needs its own Qt bundles in the bundle directory (run the `qt` command once more with `--platform=android-x64` and `qtjambi-deployer-native-android-x64`) and its own QtJambi native jar on the class path, here `qtjambi-native-android-x64-6.12.1.jar`.
 
 ## What happens inside
 
@@ -108,9 +131,20 @@ If something is loaded dynamically and the analysis can't see it, you add it exp
 
 ## App Bundles for Google Play
 
-Google Play takes Android App Bundles instead of APKs. Add `--android-format=aab` and the deployer creates `HelloQt.aab`, signed with your upload key. Play then builds and signs the APKs for each device.
+Google Play takes Android App Bundles instead of APKs. Add `--android-format=aab` and the deployer creates `HelloQt.aab`. For Play, the bundle has to be signed with your upload key, so add your keystore to the call:
 
-App bundles are built by Google's *bundletool*. It isn't part of the Android SDK and is only published in Google's Maven repository (`com.android.tools.build:bundletool`). The deployer lists it as an optional dependency, so you add it to your build only if you create bundles.
+```bash
+     --android-format=aab \
+     --android-keystore=upload.jks \
+     --android-key-alias=upload \
+     --android-ks-pass=env:KS_PASS \
+     --android-key-pass=env:KEY_PASS \
+     --android-bundletool=bundletool-all-1.18.3.jar
+```
+
+The passwords use *apksigner*'s syntax: `env:<variable>`, `file:<file>` or `pass:<password>`. Without a keystore, the bundle is signed with the debug key, which is fine for testing with bundletool but is rejected by Play. Play then builds and signs the APKs for each device.
+
+App bundles are built by Google's *bundletool*. It isn't part of the Android SDK and is published in Google's Maven repository (`com.android.tools.build:bundletool`), not on Maven Central, and on [its GitHub releases page](https://github.com/google/bundletool/releases). You pass the jar with `--android-bundletool`, or put it on the deployer's class path; the deployer's POM lists it as an optional dependency, so you add it to your build only if you create bundles.
 
 ## Inside a Maven or Gradle build
 
