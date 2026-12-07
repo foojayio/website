@@ -5,6 +5,7 @@ description: "Did you know? The Quarkus Clubd initiative started less than a ye
 authors:
   - "frankdelporte"
   - "igor-de-souza"
+  - "luis-fabricio-de-llamas"
 image: "podcast-quarkus-club-guests.jpg"
 categories:
   - "JUGs"
