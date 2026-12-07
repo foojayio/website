@@ -1,6 +1,6 @@
 ---
 title: "Mistral Vibe: my first steps"
-date: "2026-12-10"
+date: "2026-12-13"
 description: "My first steps with Mistral Vibe as a Claude Code replacement: a rocky start, then solid code review and editorial feedback — at the cost of speed."
 canonical: "https://blog.frankel.ch/mistral-vibe-first-steps/"
 authors:
