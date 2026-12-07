@@ -1,6 +1,6 @@
 ---
 title: "Serving HTTPS and Changing Routes at Runtime with AppRook"
-date: "2026-01-01"
+date: "2026-12-30"
 description: "Add v2 of an orders API, serve both versions, then retire v1. Six HTTPS requests show which Java handler answers on the same port."
 authors:
   - "muharrem-ugurelli"
@@ -8,6 +8,11 @@ image: "https-live-routes-cover.jpg"
 categories:
   - "Tutorials"
   - "Microservices"
+related_posts:
+  - "discovery-messaging-and-caching-in-one-java-runtime"
+  - "explore-spring-framework-7-features-api-versioning"
+  - "your-tls-stack-is-lying-about-zero-copy"
+  - "tomcat-tlsv13-cipher-configuration-spring-boot"
 ---
 
 Suppose two clients need different versions of an orders API for a week. One still calls `GET /v1/orders`. The other is ready for `GET /v2/orders`. Can the Java service introduce the new endpoint, serve both, then retire the old one while keeping its HTTPS listener open?
