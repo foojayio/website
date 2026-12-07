@@ -99,6 +99,16 @@ Use the merge strategy the history already shows (`Merge pull request #N from
 approval that a single maintainer cannot give; it is authorised for PRs that
 reach this outcome. Post nothing.
 
+Then delete the PR's branch when it lives in this repo (`isCrossRepository`
+false, from `gh pr view N --json headRefName,isCrossRepository`), never `main`:
+
+```
+gh api -X DELETE repos/foojayio/website/git/refs/heads/<headRefName> --silent
+```
+
+A fork's branch is not ours to delete, so skip it there. Leave the branch of
+any PR that is still open.
+
 **Request changes** - one review, holding every required change as a
 numbered list, each with the line or section and the concrete fix. Say what is
 only a suggestion. Be brief and friendly, address the author by first name, and
