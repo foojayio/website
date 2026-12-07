@@ -1,5 +1,5 @@
 {
-  "generatedAt" : "2026-12-04T02:05:29Z",
+  "generatedAt" : "2026-12-05T09:14:15Z",
   "source" : "iCal feeds published by the JUGs themselves (data/jugs.yaml `calendar`) and Meetup's iCal export for the groups that use it; venues from the feed's LOCATION or the schema.org JSON-LD on the event page -- see scripts/fetch/JugEvents.java",
   "groups" : [ {
     "slug" : "almaty-java-user-group",
@@ -416,14 +416,6 @@
     "source" : "meetup",
     "url" : "https://www.meetup.com/jug-hamburg/",
     "events" : [ {
-      "title" : "Special Day: Software Entwicklung",
-      "url" : "https://www.meetup.com/jug-hamburg/events/317484039/",
-      "startTime" : "2026-12-04T13:00:00+01:00",
-      "endTime" : "2026-12-04T18:00:00+01:00",
-      "venue" : "WPS - Workplace Solutions GmbH",
-      "city" : "Hamburg",
-      "online" : false
-    }, {
       "title" : "Wie ich agentische Softwareentwicklung lieben lernte",
       "url" : "https://www.meetup.com/jug-hamburg/events/317629029/",
       "startTime" : "2026-12-17T18:00:00+01:00",
@@ -507,6 +499,14 @@
       "url" : "https://www.meetup.com/java-user-group-hannover/events/hrhcxtykcmbgc/",
       "startTime" : "2027-09-24T19:00:00+02:00",
       "endTime" : "2027-10-01T22:00:00+02:00",
+      "venue" : "Pizza Unica",
+      "city" : "Hannover",
+      "online" : false
+    }, {
+      "title" : "Java Stammtisch",
+      "url" : "https://www.meetup.com/java-user-group-hannover/events/hrhcxtykcnbmc/",
+      "startTime" : "2027-10-29T19:00:00+02:00",
+      "endTime" : "2027-11-05T21:00:00+01:00",
       "venue" : "Pizza Unica",
       "city" : "Hannover",
       "online" : false
@@ -745,15 +745,7 @@
     "jug" : "LondonJavaCommunity",
     "source" : "meetup",
     "url" : "https://www.meetup.com/londonjavacommunity/",
-    "events" : [ {
-      "title" : "LJC Winter Unconference 2026",
-      "url" : "https://www.meetup.com/londonjavacommunity/events/315973600/",
-      "startTime" : "2026-12-04T09:00:00Z",
-      "endTime" : "2026-12-04T17:00:00Z",
-      "venue" : "IBM Innovation Studio Floor 5",
-      "city" : "London",
-      "online" : false
-    } ]
+    "events" : [ ]
   }, {
     "slug" : "madridjug",
     "name" : "MadridJUG",
@@ -863,10 +855,18 @@
     "source" : "meetup",
     "url" : "https://www.meetup.com/GatewayJUG/",
     "events" : [ {
-      "title" : "Testing the Untestable: Reliably testing AI-Infused Applications",
-      "url" : "https://www.meetup.com/gatewayjug/events/315805152/",
+      "title" : "Knowns and Unknowns: Testing AI-Generated Code",
+      "url" : "https://www.meetup.com/gatewayjug/events/317697124/",
       "startTime" : "2027-01-14T18:30:00-06:00",
       "endTime" : "2027-01-14T20:00:00-06:00",
+      "venue" : null,
+      "city" : null,
+      "online" : false
+    }, {
+      "title" : "Testing the Untestable: Reliably testing AI-Infused Applications",
+      "url" : "https://www.meetup.com/gatewayjug/events/315805152/",
+      "startTime" : "2027-02-11T18:30:00-06:00",
+      "endTime" : "2027-02-11T20:00:00-06:00",
       "venue" : null,
       "city" : null,
       "online" : false

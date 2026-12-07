@@ -15,7 +15,7 @@ related_posts:
   - "jakarta-ee-testing-tools-compared-weldinitiator-arquillian-and-testcontainers"
 ---
 
-_This work was sponsored by https://flowlogix.com[Flow Logix]._
+_https://flowlogix.com[Flow Logix]: No-Boilerplate Java. Generate a ready-to-run Jakarta EE project at https://start.flowlogix.com[start.flowlogix.com]._
 
 If you have built a Jakarta EE application, you have almost certainly written this:
 
@@ -161,10 +161,10 @@ This work started with one bug report from one application developer. If somethi
 
 == About the author
 
-Lenny Primak is an open source maintainer, the https://shiro.apache.org[Apache Shiro] PMC Chair, and a contributor to Jakarta EE, Jersey, Weld, Grizzly and Arquillian. Find him on https://github.com/lprimak[GitHub] and https://linkedin.com/in/lprimak[LinkedIn].
+Lenny Primak is a jet pilot in Nebraska maintaining open source software. He is the https://shiro.apache.org[Apache Shiro] PMC Chair, maintainer of https://github.com/arquillian/arquillian-extension-drone[Arquillian Drone] and https://github.com/arquillian/arquillian-graphene[Graphene], and founder of https://flowlogix.com[Flow Logix]. He also contributes to Jakarta EE, Jersey, Weld and Grizzly. Find him on https://github.com/lprimak[GitHub] and https://linkedin.com/in/lprimak[LinkedIn].
 
-His Jakarta EE work is sponsored by https://flowlogix.com[Flow Logix], which builds open source components for Jakarta EE applications. See the projects at https://github.com/flowlogix[github.com/flowlogix].
+This work is unpaid. If it helps you, please https://github.com/sponsors/flowlogix[sponsor it on GitHub] or https://flowlogix.com/services.html[become a Flow Logix client].
 
-This work is unpaid. If it made your build simpler, you can support it through https://github.com/sponsors/flowlogix[GitHub Sponsors: Flow Logix].
+Flow Logix builds open source components for Jakarta EE applications. See the projects at https://github.com/flowlogix[github.com/flowlogix].
 
 All of the pull requests mentioned here are listed at link:https://github.com/jakartaee/jakartaee-api/pulls?q=is%3Apr+author%3Alprimak[jakartaee-api pull requests by lprimak].
