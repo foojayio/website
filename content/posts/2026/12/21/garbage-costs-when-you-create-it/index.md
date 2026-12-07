@@ -1,6 +1,6 @@
 ---
 title: "Garbage costs when you create it"
-date: "2026-01-01"
+date: "2026-12-21"
 description: "Removing temporary objects made a hot loop 2.7x faster, and the GC pauses barely moved. Where object creation really costs in Java."
 authors:
   - "andrey-minogin"
@@ -104,7 +104,9 @@ Wait, maybe it is just the GC working less? TickSnick samples a thread's time on
 
 But hold on: the new code does one more thing. It stops at the first part that differs, while the old code splits both versions whole. So which change gives the speed-up? Let's write a third version to find out. It does all the old work, splitting everything and copying every character, but into buffers it reuses, so it creates no objects. On one thread, a compare takes:
 
-![Where the 2.7x comes from: old code 320 ns, the same work without objects 200 ns, new code 121 ns per compare](compare-split.png)
+{{< gallery cols="1" >}}
+compare-split.png | Where the 2.7x comes from: old code 320 ns, the same work without objects 200 ns, new code 121 ns per compare
+{{< /gallery >}}
 
 So the objects alone cost **120 ns**: 60% of the 200 ns we save. And no GC runs during this test: we pay for the objects while we create them.
 
@@ -124,7 +126,9 @@ Java's default collector, G1, puts new objects into an area of the heap called e
 
 So a pause pays for what it copies, not for the garbage. The GC log agrees: about 180 ms per GB copied, whatever the amount of garbage.
 
-![Pause time against GB copied: the pauses lie on one straight line. Against GB of garbage freed: no relation](pause-vs-bytes.png)
+{{< gallery cols="1" >}}
+pause-vs-bytes.png | Pause time against GB copied: the pauses lie on one straight line. Against GB of garbage freed: no relation
+{{< /gallery >}}
 
 ## Why the pauses fall at all
 
@@ -138,7 +142,9 @@ With little garbage, eden fills up slowly, and by the first pause the pile of ne
 
 **Less garbage overall, but bigger piles to keep.**
 
-![One batch on a timeline: the old code pauses 7 times for 1.21 s, the new code 2 times for 0.79 s](pause-timeline.png)
+{{< gallery cols="1" >}}
+pause-timeline.png | One batch on a timeline: the old code pauses 7 times for 1.21 s, the new code 2 times for 0.79 s
+{{< /gallery >}}
 
 Less garbage can't take us much further. Every kept byte must be copied at least once: 10 GB kept at about 0.18 s per GB is about 1.8 s of pauses, and we are already at 2.3 s. And there is a catch: rarer pauses are longer pauses. The longest one grows from 310 to 500 ms: it has a bigger pile to copy.
 
