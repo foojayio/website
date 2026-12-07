@@ -19,11 +19,11 @@ Did you know that freeing memory in Java costs nothing, but creating an object t
 
 ## Optimizing the graph
 
-We continue the [optimization of the Maven Central graph](https://foojay.io/today/optimizing-nanosecond-operations-when-the-cpu-cache-matters/). We resolve the classpaths of every Apache project on Maven Central, 92,667 classpaths, in memory, on a laptop. We find what to optimize, and precisely measure every step, with [TickSnick](https://ticksnick.com), a profiler I wrote.
+We continue the [optimization of the Maven Central graph](https://foojay.io/today/optimizing-nanosecond-operations-when-the-cpu-cache-matters/). We resolve the classpaths of every Apache project on Maven Central, 92,667 classpaths, in memory, on a laptop, on 4 threads. We find what to optimize, and precisely measure every step, with [TickSnick](https://ticksnick.com), a profiler I wrote.
 
 The program walks the dependency graph. When it meets the same library twice (`org.slf4j:slf4j-api` at `1.7.36` and at `2.0.0-beta1`), it calls `merge`, which compares two version strings and keeps the higher one. After three optimization steps, what is the slowest thing left? Let's ask TickSnick.
 
-Its report, each operation's own time, the top rows:
+Its report: each operation's own time, summed over the 4 threads, the mean of four runs. The top rows:
 
 ```
 Op          | Thread-time% |       Calls | Thread-time per call
@@ -34,7 +34,7 @@ visit       |        5.03% | 562,928,865 |               11.5ns   // mark a rele
 ...
 ```
 
-`merge` is on top, far ahead of the walk's other steps: **37%** of all the time, 199 million calls, 240 ns each. That is our target.
+`merge` is on top, far ahead of the walk's other steps: **37%** of all thread time, 199 million calls, 240 ns each. That is our target.
 
 ## The code anyone writes
 
@@ -61,7 +61,7 @@ private fun parts(version: String): List<String> {
 }
 ```
 
-Looks innocent. But every call creates a list, a `StringBuilder` and a new `String` for every part, several hundred bytes in all. How much garbage is that in total? TickSnick can tell us: it counts the bytes each operation allocates, exactly, not by sampling, adding about 0.1% to the wall time or less. Here is its report:
+Looks innocent. But every call creates a list, a `StringBuilder` and a new `String` for every part, several hundred bytes in all. How much garbage is that in total? TickSnick can tell us: it counts the bytes each operation allocates, exactly, not by sampling, adding about 0.1% to the wall time or less. Here is its report from the same four runs, now in wall time. `merge` shows 12.0 s here: its 47.8 s of thread time, spread over 4 threads.
 
 ```
 Op               |   Wall | Allocated
@@ -112,7 +112,7 @@ Why so expensive? Creating an object takes three steps, and only the first is ch
 
 1. **Taking the space:** the JVM bumps a pointer. A few instructions.
 2. **Filling it:** the thread writes the header, the fields and the contents, about 582 bytes per compare here.
-3. **Cold memory:** a new object lands on memory the CPU has not touched lately, so the CPU first has to fetch it from RAM.
+3. **Cold memory, probably:** a new object lands on memory the CPU has not touched lately, so the CPU may have to fetch it from RAM first. The JVM prefetches ahead to soften this.
 
 Our third version writes into the same few buffers, and they stay in the cache. That is the usual explanation; we have not measured it.
 
@@ -144,6 +144,6 @@ Less garbage can't take us much further. Every kept byte must be copied at least
 
 ## What to take away
 
-If hot code creates temporary objects, do not look for their cost in the GC log. The cost is in your own thread, at the moment it creates the objects. The GC pays for what you keep, not for what you throw away.
+If hot code creates temporary objects, look at the GC log, but do not stop there: here the pauses saved 1.3 s, while the batches got 9 s faster. The rest of the cost is in your own thread, at the moment it creates the objects. The GC pays for what you keep, not for what you throw away.
 
 TickSnick shows both halves of this: where the garbage is created, and that the speed-up belongs to the thread, not to the GC.
