@@ -1,15 +1,18 @@
 ---
 title: "Building Android Apps from Plain Jars: Qt for Java Without Gradle"
-date: "2026-01-01"
+date: "2026-12-18"
 description: "QtJambi 6.12.1 turns the jars of a Java or Kotlin Qt app into a signed Android APK or App Bundle, with just the Android SDK. How it works and when it fits."
 authors:
   - "peter-droste"
 image: "qtjambi-6-12-1.jpg"
 categories:
-  - "Java"
+  - "Java Core"
   - "Kotlin"
   - "Developer Tools"
-related_posts: []
+related_posts:
+  - "cap-in-the-pocket-developing-java-applications-on-your-phone"
+  - "will-openjfx-be-merged-into-openjdk-it-would-be-a-perfect-match-with-java-on-mobile"
+  - "the-javafx-revival"
 ---
 
 If you have ever tried to get a Java desktop application onto Android, you know the drill: create an Android Studio project, wire up the Android Gradle plugin, copy your code into the right source set, and hope your dependencies survive the trip. For a UI written with Qt, it gets worse. Qt's native libraries, plugins and QML modules all have to land in the right places of the APK.
