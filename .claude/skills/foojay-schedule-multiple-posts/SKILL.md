@@ -1,6 +1,6 @@
 ---
 name: foojay-schedule-multiple-posts
-description: Schedule several drafts from /draft over the coming days and weeks, spreading them by author and topic, then comment on each delivering pull request. Use when asked to schedule "the posts in /draft", a batch of drafts, or "for the next weeks" or "for the next days".
+description: "Schedule several drafts from /draft over the coming days and weeks, spreading them by author and topic, then comment on each delivering pull request. Use when asked to schedule \"the posts in /draft\", a batch of drafts, or \"for the next weeks\" or \"for the next days\"."
 ---
 
 # Schedule multiple draft posts

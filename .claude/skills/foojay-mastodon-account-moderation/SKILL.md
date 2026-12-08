@@ -1,6 +1,6 @@
 ---
 name: foojay-mastodon-account-moderation
-description: Moderate new account registrations on the foojay.social Mastodon instance, accepting only real people from the OpenJDK community and rejecting spam. Use when asked to review pending registrations, approve or reject sign-ups, or moderate foojay.social accounts.
+description: "Moderate new account registrations on the foojay.social Mastodon instance, accepting only real people from the OpenJDK community and rejecting spam. Use when asked to review pending registrations, approve or reject sign-ups, or moderate foojay.social accounts."
 ---
 
 # Foojay.social Mastodon Account Moderation Guidelines

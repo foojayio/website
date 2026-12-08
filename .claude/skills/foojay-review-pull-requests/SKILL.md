@@ -1,6 +1,6 @@
 ---
 name: foojay-review-pull-requests
-description: Review the open article pull requests on foojayio/website, using CodeRabbit's findings, then merge, request changes, or ask the maintainer. Use when asked to review, triage or merge the pending PRs / merge requests, or to "check what is waiting".
+description: "Review the open article pull requests on foojayio/website, using CodeRabbit's findings, then merge, request changes, or ask the maintainer. Use when asked to review, triage or merge the pending PRs / merge requests, or to \"check what is waiting\"."
 ---
 
 # Review pending pull requests
