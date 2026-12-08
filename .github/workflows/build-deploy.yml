@@ -51,6 +51,17 @@ jobs:
           key: jbang-${{ runner.os }}-${{ hashFiles('scripts/**/*.java') }}
           restore-keys: jbang-${{ runner.os }}-
 
+      # Maven Central 429s shared runner IPs, and a failed job never saves the cache, so retry here.
+      - name: Resolve JBang dependencies
+        run: |
+          for s in scripts/validate/*.java; do
+            for i in 1 2 3 4 5; do
+              jbang info classpath "$s" > /dev/null && break
+              [ "$i" = 5 ] && exit 1
+              sleep $((i * 30))
+            done
+          done
+
       # NO DATA REFRESH HERE, AND THAT IS THE POINT. This job used to run
       # fetch/Jugs.java, fetch/JavaChampions.java and fetch/ViewCounts.java and
       # commit the result, so every single push to main produced a second
@@ -274,6 +285,28 @@ jobs:
           name: feeds
           path: feeds
       - uses: jbangdev/setup-jbang@v0.1.1
+
+      # Own key: the sparse checkout holds only scripts/notify, so the build
+      # job's hash would never match. Spares Maven Central a download per run (429s).
+      - name: Cache JBang dependencies
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.jbang/cache
+          key: jbang-announce-${{ runner.os }}-${{ hashFiles('scripts/notify/**/*.java') }}
+          restore-keys: jbang-announce-${{ runner.os }}-
+
+      - name: Resolve JBang dependencies
+        run: |
+          for s in scripts/notify/*.java; do
+            for i in 1 2 3 4 5; do
+              jbang info classpath "$s" > /dev/null && break
+              [ "$i" = 5 ] && exit 1
+              sleep $((i * 30))
+            done
+          done
+
       - name: Announce new posts
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_CONTENT }}

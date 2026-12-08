@@ -259,7 +259,13 @@ Each board has different capabilities, and all boards except the `Arduino UNO R3
 Juno is an ahead-of-time compiler, not a JVM. At a high level, the build follows this path:
 
 ```text
-Java source -> javac -> .class -> Juno linker and compiler -> assembly and C++ shim -> Arduino toolchain -> firmware
+Java source 
+  -> javac 
+    -> .class 
+      -> Juno linker and compiler 
+        -> assembly and C++ shim 
+          -> Arduino toolchain 
+            -> firmware
 ```
 
 The compiler starts at `main`, follows the methods reachable from that entry point, resolves Juno hardware intrinsics, and rejects unsupported bytecode before generating the sketch. The generated assembly and runtime shim are then compiled for the selected Arduino board.

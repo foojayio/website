@@ -83,6 +83,17 @@ jobs:
           key: jbang-${{ runner.os }}-${{ hashFiles('scripts/**/*.java') }}
           restore-keys: jbang-${{ runner.os }}-
 
+      # Maven Central 429s shared runner IPs, and a failed job never saves the cache, so retry here.
+      - name: Resolve JBang dependencies
+        run: |
+          for s in scripts/validate/*.java; do
+            for i in 1 2 3 4 5; do
+              jbang info classpath "$s" > /dev/null && break
+              [ "$i" = 5 ] && exit 1
+              sleep $((i * 30))
+            done
+          done
+
       - name: Validate post/author/page frontmatter
         # The PR merge commit's first parent is the base actually checked out;
         # the event's base SHA can lag behind it and include unrelated drafts.

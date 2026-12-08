@@ -1,3 +1,8 @@
+---
+name: foojay-schedule-posts-single
+description: "Schedule one reviewed draft in `/draft` for publication: check frontmatter, set the date, move it into content/posts, resize and describe images, validate, push, and comment on the delivering pull request. Use when asked to schedule a single draft post, or after a pull request was merged."
+---
+
 # Schedule a draft post for publication
 
 Foojay authors submit articles as a pull request that adds a folder to `../../../draft`.
