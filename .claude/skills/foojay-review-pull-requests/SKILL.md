@@ -20,12 +20,13 @@ Filter the `hint: ... gh event listen` lines out of the output with
 | Situation | Action |
 |---|---|
 | No CodeRabbit remarks, or only minor / wording ones, checks green | **Merge.** No comment: the scheduling task thanks the author after merging. |
-| An improvement is needed before publishing | **Comment + "changes requested".** |
+| An improvement is worth suggesting before publishing | **Friendly comment + "changes requested"**, phrased as suggestions. |
 | Unclear what should happen | **Ask the maintainer**, with the PR link. Do nothing on the PR. |
 
 Ignore, and skip silently, a PR that is a draft (`isDraft`), already has
 `reviewDecision` `CHANGES_REQUESTED` (it waits for the author; look again only
-once the author has pushed new commits after that review), or was opened by the
+once the author has pushed new commits or replied after that review, since a
+reply such as "OK to publish as is" is an answer to our question), or was opened by the
 maintainer: those are not waiting on us.
 
 ## Steps
@@ -109,20 +110,26 @@ gh api -X DELETE repos/foojayio/website/git/refs/heads/<headRefName> --silent
 A fork's branch is not ours to delete, so skip it there. Leave the branch of
 any PR that is still open.
 
-**Request changes** - one review, holding every required change as a
-numbered list, each with the line or section and the concrete fix. Say what is
-only a suggestion. Be brief and friendly, address the author by first name, and
-do not paste CodeRabbit's text wholesale:
+**Request changes** - one review, holding the suggested improvements as a
+numbered list, each with the line or section and a concrete idea. The tone is
+always warm: we want authors to keep writing and improving, so nothing is
+phrased as a requirement ("must", "needs to", "before we can", "required").
+Start with something genuine about the article, explain briefly why a change
+would help the reader, offer the fix as a suggestion, and end by asking the
+author to (1) confirm whether each suggestion is valid, since they know the
+topic best and we may have misread something, and (2) reply whether the
+article is OK to publish as it is or with the changes. Address the author by
+first name and do not paste CodeRabbit's text wholesale:
 
 ```
-gh pr review N --repo foojayio/website --request-changes --body "Thanks NAME, nice article! Before we can schedule it:
+gh pr review N --repo foojayio/website --request-changes --body "Hi NAME, thanks a lot for this article, [one specific thing that is good]! While reading it, a few things came up that might make it even better for readers:
 
-1. **Section / line**: what is wrong and what to change.
+1. **Section / line**: what we noticed, why it could trip a reader, and a suggested fix. Does that look right to you?
 2. ...
 
-Optional: ...
+You know the topic best, so please tell us if any of these is off the mark. And when you have a moment, just reply to let us know whether the article is OK to publish as it is, or with these changes. If you update it, simply push to this PR.
 
-Push the changes to this PR and we will have another look."
+Thanks again for contributing to Foojay!"
 ```
 
 **Ask** - collect the questions for the maintainer in the reply, one entry per
