@@ -1,7 +1,7 @@
 ---
 title: "Zero-Config GraalVM Reflection Metadata and Compile-Time JPQL Linting for JPA in Gradle"
 description: "Automatically generate GraalVM reflect-config.json for JPA entities and catch broken @NamedQuery definitions at build time in Gradle."
-date: "2026-01-01"
+date: "2026-12-21"
 authors:
   - "yannick-ebongue"
 categories:
@@ -12,6 +12,9 @@ categories:
 image: "cover.jpg"
 related_posts:
   - "fixing-jpms-jpa-gradle"
+  - "mongodb-extension-for-hibernate-orm-is-now-ga"
+  - "quarkus-4-whats-new-and-migration-guide"
+  - "java-server-work-before-startup"
 ---
 
 Compiling Jakarta Persistence (JPA) applications into **GraalVM Native Images** or maintaining large domain models with dozens of `@NamedQuery` definitions usually leads to two frustrating runtime failure modes:
@@ -49,7 +52,7 @@ Introduced in `1.10.0`, `lintEntityModel` inspects compiled and bytecode-enhance
 
 ### 2. Static `@NamedQuery` & Stored Procedure Validation (`lintNamedQueries`)
 
-`lintNamedQueries` uses ASM bytecode scanning to discover `@NamedQuery` and `@NamedStoredProcedureQuery` annotations, then parses every JPQL/HQL statement into a Semantic Query Model (SQM) tree (on Hibernate 6 / JPA 3.x) or AST (on Hibernate 5 / JPA 2.x). Syntax errors, invalid entity attribute paths, or parameter naming-convention violations fail the build immediately.
+`lintNamedQueries` uses ASM bytecode scanning to discover `@NamedQuery` and `@NamedStoredProcedureQuery` annotations, then parses every JPQL/HQL statement into a Semantic Query Model (SQM) tree (on Hibernate 6 / JPA 3.x) or AST (on Hibernate 5 / JPA 2.x). Syntax errors and invalid entity attribute paths fail the build immediately, while parameter naming-convention violations are reported as warnings.
 
 ### Configuring Linter Rules & Dialect Settings
 
