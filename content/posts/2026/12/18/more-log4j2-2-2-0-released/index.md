@@ -1,6 +1,6 @@
 ---
 title: "more-log4j2-2.2.0 has been released"
-date: "2026-01-01"
+date: "2026-12-18"
 description: "Reworked throttling and a hardened AsyncHttpAppender: what changes in more-log4j2-2.2.0."
 authors:
   - "mlangc"
