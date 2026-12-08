@@ -13,8 +13,13 @@ related_posts: ["effective-java-logging", "send-your-logs-to-loki"]
 canonical: "https://mlangc.github.io/java/log4j2/logging/2026/12/05/more-log4j2-2.2.0-released.html"
 ---
 
-I have spent quite some time hardening more-log4j2 after doing an extensive review of the entire code-base
-with Claude Fable 5.2 and Opus 5.5. Here is what changes with [more-log4j2-2.2.0](https://github.com/mlangc/more-log4j2#more-log4j2):
+[more-log4j2](https://github.com/mlangc/more-log4j2#more-log4j2) is a small library with additional filters and
+appenders for [log4j2](https://logging.apache.org/log4j/2.x/index.html). It can also help with testing since
+it implements [log-captor](https://github.com/Hakky54/log-captor) like APIs, however without forcing
+[logback](https://logback.qos.ch/index.html) on you.
+
+I have spent quite some time hardening the implementation after doing an extensive review of the entire code-base
+with Claude Fable 5.2 and Opus 5.5. Here is what changes with [more-log4j2-2.2.0](https://central.sonatype.com/artifact/com.github.mlangc/more-log4j2/2.2.0):
 
 * [ThrottlingFilter](https://github.com/mlangc/more-log4j2#Throttling-Filter) has been reworked completely:
   * The old implementation contained a deliberately accepted race to max out performance, which would occasionally let
