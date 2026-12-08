@@ -1,7 +1,7 @@
 ---
 title: "Zero-boilerplate PrimeFaces infinite scroll with cursor pagination, JPA and Flow Logix"
 date: "2026-12-07"
-description: "Add infinite scrolling to a JPA-backed PrimeFaces table with one injected field, then enable cursor pagination with a small configuration."
+description: "Add infinite scrolling to a JPA-backed PrimeFaces table with one injected field, then enable cursor pagination with one annotation."
 authors:
   - "lenny-primak"
 image: "jpa-cursor-pagination.jpg"
@@ -54,22 +54,29 @@ The https://start.flowlogix.com[Flow Logix starter] already includes the data-mo
 
 Ordinary lazy loading often uses offsets. To get a row far down the list, the database may have to walk past all the earlier rows. Cursor pagination asks for rows after the last row the user saw instead.
 
-Turning on cursor pagination takes one `cursor(...)` call. You list each field by its metamodel attribute and its getter, so the compiler checks them and there are no strings to mistype. Here the primary key is the default cursor and tie-breaker, and `name` is also allowed as a sort field:
+Turning on cursor pagination takes no code at all, just an annotation on the injected model:
 
 .CustomerView.java - cursor pagination
 [source,java]
 ----
-@PostConstruct
-void initialize() {
-    customers.initialize(builder -> builder
-        .cursor(CursorPagination.create(
-            Field.of(() -> Customer_.id, Customer::getId),
-            Field.of(() -> Customer_.name, Customer::getName)))
-        .build());
-}
+@Inject
+@LazyModelConfig(cursorPagination = true)
+JPALazyDataModel<Customer> customers;
 ----
 
-The unique `id` keeps the order stable when multiple customers have the same name. Index the fields you enable for cursor sorting. If the table requests a sort field that is not configured for cursor use, the model falls back to offset pagination.
+That uses the entity's `@Id` as the cursor. To let users sort by other columns without losing it, list the cursor fields instead. The names are the constants from the JPA static metamodel, so the compiler checks them and there are no strings to mistype. Here the primary key is the default cursor and tie-breaker, and `name` is also allowed as a sort field:
+
+.CustomerView.java - cursor pagination by id or name
+[source,java]
+----
+@Inject
+@LazyModelConfig(cursorFields = {Customer_.ID, Customer_.NAME})
+JPALazyDataModel<Customer> customers;
+----
+
+The unique `id` keeps the order stable when multiple customers have the same name. Index the fields you enable for cursor sorting. If the table requests a sort field that is not configured for cursor use, the model falls back to offset pagination. Add `cursorDescending = true` to show the newest rows first when the table is unsorted.
+
+Cache eviction settings, and models created without injection, still use a `cursor(...)` call in the model's initializer, described in the https://docs.flowlogix.com/lazy-data-model#section-cursor-code[documentation].
 
 That combination is the point: cursor pagination, ordinary PrimeFaces sorting and filtering, and JPA row handling all work through the same injected model. It is also serializable for clustered sessions, even when the JPA entities themselves are not.
 
@@ -116,7 +123,7 @@ There is still no DAO and no service class: the table edits the entity, and one 
 Ease of use comes first, and five design choices are behind it:
 
 * **The model is injected, not constructed.** CDI reads the entity type from the injection point and finds the `EntityManager`, so the basic case needs no setup code at all.
-* **Configuration is an annotation, and a lambda only when that is not enough.** Most settings go on the injection point itself: `@LazyModelConfig(caseInsensitive = true)` makes filters case-insensitive, and the same annotation turns on wildcard filters or selects a different `EntityManager`. For anything beyond that, such as cursor pagination or custom filters and sorting, `initialize(builder -> builder...build())` hands you a builder that already knows the entity and the `EntityManager`, so you state only what differs from the defaults. Either way there is no subclass, no service class and no extra method to write.
+* **Configuration is an annotation, and a lambda only when that is not enough.** Most settings go on the injection point itself: `@LazyModelConfig(caseInsensitive = true)` makes filters case-insensitive, and the same annotation turns on cursor pagination and wildcard filters or selects a different `EntityManager`. For anything beyond that, such as custom filters and sorting, `initialize(builder -> builder...build())` hands you a builder that already knows the entity and the `EntityManager`, so you state only what differs from the defaults. Either way there is no subclass, no service class and no extra method to write.
 * **Entities do not have to be `Serializable`.** The model itself is serializable and survives session replication and failover, but the loaded rows are not part of its serialized state.
 * **Cursor pagination works with the stock `<p:dataTable>`.** It is opt-in per sort field and falls back to offset pagination for any other field.
 * **The implementation is small and simple.** The model does not build its own query machinery. It composes its count and page queries from the composable Criteria API finders in `flowlogix-jee`, and adds only filtering, sorting and the cursor on top. The result is similar in scale to the PrimeFaces stock model but does a lot more: injection, annotation config, cursor pagination and non-serializable entities. It is a fraction of the size of the OptimusFaces and OmniPersistence pair.
@@ -159,7 +166,7 @@ PrimeFaces ships its own `JPALazyDataModel`, and OptimusFaces offers a `PagedDat
 | |Flow Logix |PrimeFaces `JPALazyDataModel` |OptimusFaces with OmniPersistence
 
 |Getting a model
-|`@Inject`
+|`@Inject`, configured with `@LazyModelConfig`
 |Static builder in `@PostConstruct`, given the entity class and an `EntityManager` supplier
 |`PagedDataModel.lazy(service).build()` in `@PostConstruct`
 
@@ -174,7 +181,7 @@ PrimeFaces ships its own `JPALazyDataModel`, and OptimusFaces offers a `PagedDat
 |Required, because every entity extends `BaseEntity`, which is `Serializable`
 
 |Cursor pagination
-|Yes, per configured field
+|Yes, opt-in via annotation
 |No, offset only
 |Yes, automatic for the next or previous page
 

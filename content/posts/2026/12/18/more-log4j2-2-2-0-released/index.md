@@ -20,7 +20,8 @@ with Claude Fable 5.2 and Opus 5.5. Here is what changes with [more-log4j2-2.2.0
   * The old implementation contained a deliberately accepted race to max out performance, which would occasionally let
     additional logs through. The new implementation is 100% exact and still significantly more lightweight than the
     [BurstFilter](https://logging.apache.org/log4j/2.x/manual/filters.html#BurstFilter) shipped with log4j2:
-    `ThrottlingFilter` encodes its state in a single atomic long and doesn't allocate any objects.
+    `ThrottlingFilter` never allocates any objects and encodes its state in a single atomic long
+    (unless absurd settings make that unfeasible).
     Here is a 
     [JMH comparison](https://github.com/mlangc/more-log4j2/blob/687e099191a9a232edd6e19991da26bfa65cc5c1/core/src/test/java/com/github/mlangc/more/log4j2/filters/ThrottlingVsBurstFilterBenchmark.java#L45-L45)
     of the two, using [JMH Visualizer](https://github.com/mlangc/jmh-visualizer):
