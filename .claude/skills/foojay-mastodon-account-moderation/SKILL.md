@@ -36,11 +36,19 @@ Match case-insensitively against the account's registration reason text, usernam
 
 ## Setup: Admin API Access
 
-Ask the user for an API token. This is the process to get one as a Mastodon Administrator:
+The token is stored in the macOS Keychain under the service name `foojay-social-mastodon`. Read it into a shell variable inside the command that uses it, never print it, echo it or write it to a file:
 
-1. Log into foojay.social, go to Preferences → Development (`/settings/applications`), create a new application.
+```
+TOKEN=$(security find-generic-password -s foojay-social-mastodon -w)
+```
+
+The sandbox blocks Keychain access, so run those commands with the sandbox disabled (along with `curl` to foojay.social, which needs network anyway).
+
+If the lookup fails (item not found), ask the user to store a token, as a Mastodon Administrator:
+
+1. Log into foojay.social, go to Preferences → Development (`/settings/applications`), open or create an application. An existing application's token can be viewed again.
 2. Scopes needed: `admin:read:accounts`, `admin:write:accounts` (uncheck all others).
-3. Copy the access token. Never paste it into chat/commit it — store it in a local, git-ignored file (e.g. under the session scratchpad) and read it from there.
+3. Have the user run `! security add-generic-password -a "$USER" -s foojay-social-mastodon -w` (it prompts for the token). Never ask them to paste it into chat, and never commit it.
 
 ## API Notes / Gotchas (learned 2026-09-25)
 
