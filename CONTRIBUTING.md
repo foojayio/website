@@ -1,6 +1,8 @@
 # Contributing
 
-Two things arrive here by pull request: **articles** and **calendar events**.
+You can contribute to foojay.io by pull request: **articles**, the **author
+profile** that goes with your first one, and **calendar events**. Fixes to
+existing pages are welcome the same way.
 
 Some lists on the site are **not edited here at all**, because a community
 project already maintains them and foojay.io refreshes its copy every day. A
@@ -13,7 +15,7 @@ source instead:
 | Java Champions | [aalmiray/java-champions](https://github.com/aalmiray/java-champions/blob/main/java-champions.yml) — `java-champions.yml` | [/java-champions/](https://foojay.io/java-champions/) |
 | Java conferences, dates and CFPs | [javaconferences/javaconferences.github.io](https://github.com/javaconferences/javaconferences.github.io/blob/main/README.md) — `README.md` | [/java-conferences/](https://foojay.io/java-conferences/), [/calendar/](https://foojay.io/calendar/) |
 
-Everything under `data/` that these produce is generated. Never edit it by hand.
+Everything a script produces under `data/` is generated. Never edit it by hand.
 
 ## Code of Conduct
 
@@ -75,10 +77,13 @@ images, and delivering it (pull request, fork, or zip).
   only later, by missing that build. A future date schedules the post (it
   stays unbuilt and unlisted until then, and appears in "Coming soon" on the
   home page).
+- **Keep each image under 2 MB.** The PR check fails a larger one, because the
+  built site has a hard size limit on GitHub Pages. Resize screenshots, and save
+  photos as JPEG rather than PNG.
 - You don't need to build anything: the PR check validates your frontmatter and
   builds the site, so it catches a bad author slug or a missing image for you.
 - If you *do* want to preview it, run `hugo server` and open
-  `http://localhost:1313/website/today/<your-slug>/`. `draft/` is deliberately
+  `http://localhost:1313/today/<your-slug>/`. `draft/` is deliberately
   not built, so the post has to be somewhere Hugo looks. Either:
   - copy your folder to `content/posts/<year>/<month>/<day>/<your-slug>/`,
     with today's date (or an earlier one) in both the path and `date:` — a
