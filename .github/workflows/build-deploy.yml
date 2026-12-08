@@ -274,6 +274,18 @@ jobs:
           name: feeds
           path: feeds
       - uses: jbangdev/setup-jbang@v0.1.1
+
+      # Own key: the sparse checkout holds only scripts/notify, so the build
+      # job's hash would never match. Spares Maven Central a download per run (429s).
+      - name: Cache JBang dependencies
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.jbang/cache
+          key: jbang-announce-${{ runner.os }}-${{ hashFiles('scripts/notify/**/*.java') }}
+          restore-keys: jbang-announce-${{ runner.os }}-
+
       - name: Announce new posts
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_CONTENT }}
