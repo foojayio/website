@@ -2,9 +2,13 @@
 title: "When HTTP 200 Lies: Semantic Circuit Breaking in Java with Resilience4j"
 description: "See how a WebFlux client can surface hidden downstream failures to Resilience4j, then reproduce the behavior locally without an API key."
 image: "cover.jpg"
-date: "2026-01-01"
+date: "2026-12-17"
 authors: ["vicente-damasceno"]
 categories: ["Spring", "Microservices", "AI"]
+related_posts:
+  - "spring-boot-4-http-interface-clients"
+  - "reliable-spring-boot-transactional-outbox"
+  - "fail-fast-best-strategy-for-reliable-software"
 ---
 
 A payment status endpoint returns `HTTP 200 OK`. Your Java client decodes the body and returns it to the caller. The circuit breaker records a successful call. Inside that body, however, the payment provider says it is down for maintenance.
