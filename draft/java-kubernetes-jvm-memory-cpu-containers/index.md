@@ -154,7 +154,7 @@ We then timed a CPU-bound parallel stream (counting primes below 3,000,000) on J
 | `--cpus=4` | 4 / 3 | 291, 285, 287, 278, 310 | 1 of 24 |
 | `--cpus=1 -XX:ActiveProcessorCount=8` | 8 / 7 | 1009, 1004, 1018, 997, 999 | 76 of 78 |
 
-Telling the JVM it has eight CPUs under a one-CPU quota made it about 12% slower, and the time spent throttled went up roughly tenfold, from 5.0 to 48.9 seconds in total. That figure is added up across threads, which is why it is longer than the run itself. Use `ActiveProcessorCount` to bring the JVM's view down to what the pod may use, not to push it above the limit.
+Telling the JVM it has eight CPUs under a one-CPU quota made it about 12% slower, and the time spent throttled went up roughly tenfold, from 5.0 to 48.9 seconds in total. The kernel adds that figure up per CPU run queue that is throttled, not per thread: with eight busy threads spread over many host CPUs, several run queues are throttled at the same moment, which is why the total is longer than the run itself. Use `ActiveProcessorCount` to bring the JVM's view down to what the pod may use, not to push it above the limit.
 
 ## A Kubernetes starting point
 
