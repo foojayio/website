@@ -1,6 +1,6 @@
 ---
 title: "Java on Kubernetes: JVM Memory and CPU in Containers, Tested on JDK 17, 21 and 25"
-date: "2026-01-01"
+date: "2026-12-22"
 description: "What Java 17, 21 and 25 detect inside container limits, when a pod is OOMKilled with exit code 137 instead of throwing OutOfMemoryError, and how CPU limits change the garbage collector and thread pools."
 authors:
   - "fahri-cap"
@@ -9,6 +9,11 @@ categories:
   - "Kubernetes"
   - "Performance"
   - "OpenJDK"
+related_posts:
+  - "java-pod-oomkilled-kubernetes-half-empty-heap"
+  - "how-one-large-java-fleet-enabled-transparent-huge-pages-without-the-memory-bloat"
+  - "what-makes-java-containers-secure"
+  - "aot-cache-sigill"
 canonical: "https://www.oreonit.com/java-kubernetes-jvm-memory-cpu-containers/"
 ---
 
