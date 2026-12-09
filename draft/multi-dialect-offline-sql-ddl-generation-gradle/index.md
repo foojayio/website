@@ -76,7 +76,7 @@ plugins {
 }
 
 persistence {
-    create("main") {
+    named("main") {
         ddl {
             dialects.set(setOf("postgres", "oracle"))
             baseDir.set("schema")
@@ -179,15 +179,27 @@ If your persistence module defines a `module-info.java`, `generatePersistenceDDL
 
 By default, `generatePersistenceDDL` is decoupled from `build` and `check` so teams can choose exactly how generated SQL scripts fit into their delivery pipeline:
 
-### Option A: Bundle Generated SQL Into JAR Resources (e.g., Spring Boot `schema.sql`)
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:2839ff7a57ea39876ede1fd74f0d84efd00e997915e17243dff44d5dca3a1926 -->
+
+### Option A: Bundle Generated SQL as Spring Boot's `schema.sql`
+
+Package the script in `bootJar` (provided by the Spring Boot Gradle plugin). The DDL task needs `classes`, which already depends on `processResources`, so the archive task adds the script after generation.
 
 ```groovy
-tasks.named('processResources', ProcessResources) {
-    from(tasks.named('generatePostgresCreatePersistenceDDL')) {
-        into('db/migration')
+tasks.named('bootJar') {
+    dependsOn 'generatePostgresCreatePersistenceDDL'
+    from(layout.buildDirectory.file('generated/ddl/main/postgres/schema/create.sql')) {
+        into('BOOT-INF/classes')
+        rename { 'schema.sql' }
     }
 }
 ```
+
+Spring Boot loads `schema.sql` from the classpath root. To enable script initialization for PostgreSQL, set `spring.sql.init.mode=always` in `application.properties`.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ### Option B: Run in CI Release Pipelines to Publish Versioned Schema Artifacts
 
