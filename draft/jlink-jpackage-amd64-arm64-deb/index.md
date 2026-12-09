@@ -12,9 +12,10 @@ authors:
 image: "jlink-jpackage-amd64-arm64.jpg"
 
 categories:
-  - "Java"
+  - "Java Core"
   - "DevOps"
   - "Arm"
+  - "Raspberry Pi"
 
 related_posts:
   - "using-jlink-to-create-smaller-docker-images-for-your-spring-boot-java-application"
@@ -37,7 +38,7 @@ AMD64 laptop produces the package for **both AMD64 and ARM64**, without using an
 ## The application: xremote-proxy
 
 The reason for all this is somewhat niche. For the purpose of this article, it suffices to say that I have a Java application called xremote-proxy that I want to run on a Raspberry Pi.
-It should "just work", meaning `sudo apt install ./xremote-proxy_0.0.6_arm64.deb`. No installing a JDK first, no need for custom start scripts.
+It should "just work", meaning `sudo apt install ./xremote-proxy_0.0.7_arm64.deb`. No installing a JDK first, no need for custom start scripts.
 It should be a [systemd](https://systemd.io/) service that starts after a reboot.
 
 But beware: a Raspberry Pi doesn't have the same processor architecture as a regular laptop! A Pi's CPU is [ARM64](https://en.wikipedia.org/wiki/AArch64) (or [ARM32](https://en.wikipedia.org/wiki/ARM_architecture_family#AArch32) for some models), while my laptop's CPU is [AMD64](https://en.wikipedia.org/wiki/X86-64).
@@ -104,7 +105,7 @@ You could guess that - and it's a good way to get a `NoClassDefFoundError` on th
 didn't test. The JDK ships a tool that works it out for you: [`jdeps`](https://docs.oracle.com/en/java/javase/25/docs/specs/man/jdeps.html).
 
 ```bash
-jdeps --print-module-deps --ignore-missing-deps target/xremote-proxy-0.0.6.jar
+jdeps --print-module-deps --ignore-missing-deps target/xremote-proxy-0.0.7.jar
 ```
 
 The output is:
@@ -127,7 +128,7 @@ But wait...? My application depends on `java.instrument`?! That's the module for
 If you run jdeps with `-verbose:class`, it tells you why it thinks so:
 
 ```
-jdeps --ignore-missing-deps -verbose:class target/xremote-proxy-0.0.6.jar
+jdeps --ignore-missing-deps -verbose:class target/xremote-proxy-0.0.7.jar
 ```
 
 The output is (abbreviated):
@@ -150,7 +151,7 @@ negative lookahead turns it into an exclude:
 ```
 jdeps --print-module-deps --ignore-missing-deps \
   -include '^(?!org\.slf4j\.agent\.|org\.slf4j\.instrumentation\.).*' \
-  target/xremote-proxy-0.0.6.jar
+  target/xremote-proxy-0.0.7.jar
 ```
 
 I decided not to. If dependency `javaosc-core` claims it needs transitive dependency `slf4j-ext`, I'm not going to risk breaking something by excluding it.
@@ -195,6 +196,14 @@ Note that `modules.txt` goes into the project directory, not into `target/`, and
 That's on purpose. I do not want extra modules included without my knowing.
 When a new dependency needs an extra JDK module, the file changes, and I see it in `git status`.
 
+{{< caution >}}
+jdeps only sees what is in the bytecode. A module that your code reaches only at runtime, through
+`Class.forName("…")` or a `ServiceLoader` provider, doesn't show up. Common examples are `jdk.charsets`,
+`jdk.localedata` and `jdk.zipfs`. Because `modules.txt` is regenerated on every build, add such modules in the
+jlink command instead, for example `--add-modules $(cat modules.txt),jdk.localedata`. And test your application on
+the jlinked runtime, not only on your full JDK.
+{{< /caution >}}
+
 ### The jlink command
 
 Now that we have our list of required modules, we can use `jlink` to build a runtime with just those modules included.
@@ -235,14 +244,14 @@ jpackage \
   --type deb \
   --runtime-image /home/jurrie/xremote-proxy/target/jlink-jre \
   --name "xremote-proxy" \
-  --app-version "0.0.6" \
+  --app-version "0.0.7" \
   --vendor "Jurrie Overgoor" \
   --description "Converts OSC messages between X32 and QLC+" \
   --about-url "https://github.com/Jurrie/xremote-proxy/" \
   --license-file /home/jurrie/xremote-proxy/LICENSE \
   --linux-deb-maintainer "xremote-proxy@jurr.org" \
   --input /home/jurrie/xremote-proxy/jpackage-input \
-  --main-jar "xremote-proxy-0.0.6.jar" \
+  --main-jar "xremote-proxy-0.0.7.jar" \
   --resource-dir /home/jurrie/xremote-proxy/jpackage-resources \
   --dest /home/jurrie/xremote-proxy/target/output
 ```
@@ -313,14 +322,18 @@ WorkingDirectory=/opt/xremote-proxy
 WantedBy=multi-user.target
 ```
 
-### 2. Move it into place with my own `postinst`, remove it with `postrm`
+### 2. Copy it into place with my own `postinst`, remove it with `postrm`
 
 Sadly, the default scripts do not provide any hooks for you to hook your own scripts into. So I resorted to overwriting the default scripts.
 
 jpackage generates Debian maintainer scripts from internal templates, but if a file with the same name exists in
 `--resource-dir`, it uses yours instead. So I ship the following files: `postinst`, `postrm` and `prerm`.
 
-My `postinst` moves the unit file to where systemd looks for it, and then does what `dh_installsystemd` would normally generate: enable the service and start it.
+The snippets below show only the interesting part of each script. The complete scripts, which start with
+`#!/bin/sh` and `set -e` like every maintainer script, are in the
+[`debian/` folder of the repository](https://github.com/Jurrie/xremote-proxy/tree/xremote-proxy-0.0.7/debian).
+
+My `postinst` copies the unit file to where systemd looks for it, and then does what `dh_installsystemd` would normally generate: enable the service and start it.
 
 ```bash
 if [ "$1" = "configure" ] || \
@@ -329,8 +342,9 @@ if [ "$1" = "configure" ] || \
 	[ "$1" = "abort-remove" ]
 then
 	# jpackage can't put the unit file in the right place inside the .deb,
-	# so move it here.
-	mv /opt/xremote-proxy/lib/app/xremote-proxy.service /lib/systemd/system/
+	# so copy it here. Copy, not move: postinst can run more than once
+	# (dpkg-reconfigure, error recovery). A moved file is gone the second time.
+	cp /opt/xremote-proxy/lib/app/xremote-proxy.service /lib/systemd/system/
 
 	deb-systemd-helper unmask 'xremote-proxy.service' >/dev/null || true
 	if deb-systemd-helper --quiet was-enabled 'xremote-proxy.service'; then
@@ -439,7 +453,7 @@ variant of every base image, which runs through QEMU without any further help.
 
 ```mermaid
 graph LR
-    JAR["target/xremote-proxy-0.0.6.jar<br/>modules.txt"] --> A
+    JAR["target/xremote-proxy-0.0.7.jar<br/>modules.txt"] --> A
     JAR --> B
     subgraph "podman build --platform linux/amd64,linux/arm64"
         subgraph "linux/amd64"
@@ -449,8 +463,8 @@ graph LR
             B["builder (via QEMU)<br/>jlink → jpackage"] --> SB["output<br/>FROM scratch"]
         end
     end
-    SA --> D1[target/xremote-proxy_0.0.6_amd64.deb]
-    SB --> D2[target/xremote-proxy_0.0.6_arm64.deb]
+    SA --> D1[target/xremote-proxy_0.0.7_amd64.deb]
+    SB --> D2[target/xremote-proxy_0.0.7_arm64.deb]
 ```
 
 The builder stage:
@@ -504,7 +518,7 @@ COPY --from=builder /work/output/ .
 The `FROM scratch` stage is never meant to become an image you run. Together with `--output type=local`, it's how
 you get files *out* of a build: Podman copies the contents of that final stage to `target/` on the host. The
 AMD64 and ARM64 packages have different file names, so both runs land next to each other, and you end up with
-`xremote-proxy_0.0.6_amd64.deb` and `xremote-proxy_0.0.6_arm64.deb` next to your jar.
+`xremote-proxy_0.0.7_amd64.deb` and `xremote-proxy_0.0.7_arm64.deb` next to your jar.
 
 {{< note >}}
 The ARM64 run really does use an ARM64 `jlink` and `jpackage` under emulation, so the runtime and the native
@@ -638,9 +652,9 @@ We now have an installer for both AMD64 and ARM64!
 
 | Artifact | Size |
 |---|---|
-| `xremote-proxy-0.0.6.jar` (fat jar) | 773 KB |
-| `xremote-proxy_0.0.6_amd64.deb` | 14.8 MB |
-| `xremote-proxy_0.0.6_arm64.deb` | 14.1 MB |
+| `xremote-proxy-0.0.7.jar` (fat jar) | 773 KB |
+| `xremote-proxy_0.0.7_amd64.deb` | 14.7 MB |
+| `xremote-proxy_0.0.7_arm64.deb` | 14.0 MB |
 
 About 14 MB for something whose own code fits in well under a megabyte sounds like a lot, until you remember it
 replaces "first install a JDK". The full JDK is many times bigger.
