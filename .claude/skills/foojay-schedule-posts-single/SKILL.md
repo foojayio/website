@@ -60,6 +60,10 @@ Two things the validator does not check, so check them yourself and propose impr
 
 The starter file carries long `#` comments between the keys. Delete every comment line inside the frontmatter (between the two `---` lines) and any blank line they leave behind. Leave the body alone: a `#` there is a heading or code. This also applies for new author profiles in `content/authors/`, which are also page bundles with frontmatter.
 
+### Remove "first published" notes from the body
+
+The layout adds "This article was originally published on <host>" from `canonical:`. Delete any body line like it ("This article was first published on ...", "Originally appeared on ..."), and make sure its link is the `canonical:` value, adding it when missing.
+
 ### Set the date
 
 Write the day only, with no time:
