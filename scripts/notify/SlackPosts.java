@@ -104,7 +104,7 @@ public class SlackPosts {
         }
     }
 
-    // Slack's own unfurl never fired for webhook posts, so the preview is an explicit image block.
+    // Slack's own unfurl never fired for webhook posts; the image is a section accessory so it renders as a thumbnail.
     static String ogImage(String page) {
         for (int i = 0; i < 3; i++) {
             try {
@@ -245,7 +245,7 @@ public class SlackPosts {
             return;
         }
         String blocks = imageUrl == null ? "" : ",\"blocks\":[{\"type\":\"section\",\"text\":{\"type\":\"mrkdwn\",\"text\":"
-                + json(text) + "}},{\"type\":\"image\",\"image_url\":" + json(imageUrl) + ",\"alt_text\":\"Cover image\"}]";
+                + json(text) + "},\"accessory\":{\"type\":\"image\",\"image_url\":" + json(imageUrl) + ",\"alt_text\":\"Cover image\"}}]";
         String body = "{\"text\":" + json(text) + ",\"unfurl_links\":false" + blocks + "}";
         HttpResponse<String> r = HttpClient.newHttpClient().send(
                 HttpRequest.newBuilder(URI.create(webhook)).timeout(Duration.ofSeconds(30))
