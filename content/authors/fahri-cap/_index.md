@@ -8,6 +8,8 @@ bluesky: "https://bsky.app/profile/fahricap.bsky.social"
 linkedin: "https://www.linkedin.com/in/fahri-cap/"
 github: "https://github.com/fahricap"
 twitter: "https://x.com/fahricap"
+reddit: "https://www.reddit.com/user/fahri-cap/"
+dailydev: "https://daily.dev/fahricap"
 website: "https://www.oreonit.com/"
 aliases: []
 ---
