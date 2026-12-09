@@ -1,25 +1,21 @@
 ---
 title: "Shipping a Java app as .deb for AMD64 and ARM64 (Raspberry Pi) with a single build"
-
-# Leave as is; a maintainer sets the real date on publication.
-date: "2026-11-13"
-
+date: "2026-12-22"
 description: "Ship a Java app as a self-contained .deb for both AMD64 and ARM64 from a single mvn package, using jlink, jpackage, Podman and QEMU."
-
 authors:
   - "jurrie-overgoor"
-
 image: "jlink-jpackage-amd64-arm64.jpg"
-
 categories:
   - "Java Core"
   - "DevOps"
   - "Arm"
   - "Raspberry Pi"
-
 related_posts:
   - "using-jlink-to-create-smaller-docker-images-for-your-spring-boot-java-application"
   - "creating-executables-for-javafx-applications"
+  - "melodymatrix-v1-0-0-released-shipping-a-javafx-app-with-jdeploy-github-actions-and-auto-update"
+  - "building-java-containers-without-a-dockerfile-azul-zulu-and-paketo-buildpacks"
+  - "using-the-azul-zulu-docker-official-images-from-simple-pull-to-lean-container"
 ---
 
 How do you ship a Java application to someone who just wants to *run* it? For most of us the answer is still
