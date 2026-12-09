@@ -118,11 +118,12 @@ Start with something genuine about the article, explain briefly why a change
 would help the reader, offer the fix as a suggestion, and end by asking the
 author to (1) confirm whether each suggestion is valid, since they know the
 topic best and we may have misread something, and (2) reply whether the
-article is OK to publish as it is or with the changes. Address the author by
-first name and do not paste CodeRabbit's text wholesale:
+article is OK to publish as it is or with the changes. Address the author as
+`@login` (the PR author's GitHub login, so they get a notification) and do not paste
+CodeRabbit's text wholesale:
 
 ```
-gh pr review N --repo foojayio/website --request-changes --body "Hi NAME, thanks a lot for this article, [one specific thing that is good]! While reading it, a few things came up that might make it even better for readers:
+gh pr review N --repo foojayio/website --request-changes --body "Hi @LOGIN, thanks a lot for this article, [one specific thing that is good]! While reading it, a few things came up that might make it even better for readers:
 
 1. **Section / line**: what we noticed, why it could trip a reader, and a suggested fix. Does that look right to you?
 2. ...
