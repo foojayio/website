@@ -2,19 +2,18 @@
 title: "A2A in Action: Agents from Three Teams Vet One Dependency"
 description: "An introduction to the Agent2Agent (A2A) protocol through a demo where security and legal team agents decide together whether a dependency may be added."
 canonical: "https://hakdogan.medium.com/a2a-in-action-agents-from-three-teams-vet-one-dependency-7dccdce73484"
+date: "2026-12-21"
 authors: ["huseyin-akdogan"]
 image: "a2a-in-action-cover.jpg"
 categories:
   - "AI"
-  - "Java"
+  - "Java Core"
 related_posts:
   - "lets-talk-about-mcp"
   - "spring-ai-langchain4j-three-stacks-one-test"
   - "best-practices-for-working-with-ai-agents-subagents-skills-and-mcp"
   - "not-a-lucid-web3-dream-anymore-x402-erc-8004-a2a-and-the-next-wave-of-ai-commerce"
 ---
-
-_This article was first published on [my Medium blog](https://hakdogan.medium.com/a2a-in-action-agents-from-three-teams-vet-one-dependency-7dccdce73484)._
 
 AI-assisted coding started with tools like GitHub Copilot, which completed the line you were typing, and
 chat assistants like ChatGPT, which you could ask about your code. They became far more useful once
@@ -164,7 +163,9 @@ cycles. The scenario touches every problem listed above: the developer's assista
 the right agents, wait for a scan that can be **long-running**, relay a possible **question** from the
 legal team's agent, and combine decisions made by rules it is not allowed to see.
 
-![The three agents, with the team that owns each one, its stack, and what it decides.](agents.png)
+{{< gallery cols="1" >}}
+agents.png | The three agents, with the team that owns each one, its stack, and what it decides.
+{{< /gallery >}}
 
 A developer asks the **Dev Assistant** from a terminal. The Dev Assistant knows nothing about security or
 licenses. What it knows is where to find agents that can answer such questions. It reads their cards and,
@@ -253,7 +254,9 @@ messages directly.
 
 The end-to-end architecture looks like this:
 
-![The CLI talks A2A to the Dev Assistant, which talks A2A to the Security Agent and the License Agent. Each agent keeps its own policy file and calls public data sources over plain HTTPS.](architecture.png)
+{{< gallery cols="1" >}}
+architecture.jpg | The CLI talks A2A to the Dev Assistant, which talks A2A to the Security Agent and the License Agent. Each agent keeps its own policy file and calls public data sources over plain HTTPS.
+{{< /gallery >}}
 
 The rest of this section follows one request through the system, one A2A concept at a time.
 
