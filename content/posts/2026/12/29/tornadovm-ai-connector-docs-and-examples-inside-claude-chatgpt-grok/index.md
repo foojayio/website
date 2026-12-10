@@ -1,6 +1,6 @@
 ---
 title: "The TornadoVM AI Connector: TornadoVM Docs and Examples Inside Claude, ChatGPT and Grok"
-date: ""
+date: "2026-12-29"
 description: "A free, read-only MCP server that gives Claude, ChatGPT, Grok and coding agents the TornadoVM docs and examples, so they write GPU Java with the real API."
 authors:
   - "thanos-stratikopoulos"
@@ -13,6 +13,7 @@ related_posts:
   - "getting-started-with-tornadovm-8-2-0-sdkman-maven-jbang"
   - "the-tornadovm-programming-model-explained"
   - "getting-started-with-tornadovm-2-0"
+  - "fast-start-up-for-gpu-java-tornadovm-leyden-graalvm-native-image"
 canonical: "https://www.tornadovm.org/blogs/tornadovm-ai-connector-docs-and-examples-inside-claude-chatgpt-grok"
 ---
 
@@ -20,7 +21,9 @@ canonical: "https://www.tornadovm.org/blogs/tornadovm-ai-connector-docs-and-exam
 
 Ask an assistant how to run a Java method on a GPU with TornadoVM, and without help it answers from whatever it saw in training: often an older release, an API that has since changed, or a plausible method that never existed. The connector lets the assistant look the answer up in the current release instead.
 
-![Animated walkthrough of adding the TornadoVM connector to Claude, ChatGPT and Grok: each app's steps beside a mock of its settings, ending on the connector URL https://mcp.tornadovm.org/mcp](tornadovm-ai-connector-walkthrough.gif)
+{{< gallery cols="1" caption="Adding the TornadoVM connector to Claude, ChatGPT and Grok" >}}
+tornadovm-ai-connector-walkthrough.webp | | Animated walkthrough of adding the connector to Claude, ChatGPT and Grok, with each app's steps beside a mock of its settings
+{{< /gallery >}}
 
 ## What the connector is
 
