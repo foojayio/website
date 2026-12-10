@@ -9,6 +9,7 @@
 {{ $data := index hugo.Data "tv-videos" }}
 {{ $videos := $data.videos }}
 {{ $authors := partialCached "author-youtube.html" "x" }}
+{{ $jugs := partialCached "jug-youtube.html" "x" }}
 {{ $channels := dict }}
 {{ range $data.channels }}{{ $channels = merge $channels (dict .handle .) }}{{ end }}
 {{ $sorted := slice }}
@@ -40,7 +41,7 @@
       {{ range sort $sorted "key" }}
       {{ $ch := .ch }}
       <li>
-        <button type="button" class="tv-filter" data-channel="{{ $ch.handle }}" data-name="{{ .key }}" data-title="{{ $ch.title }}" data-url="https://www.youtube.com/channel/{{ $ch.id }}"{{ with or (index $authors (printf "@%s" (lower $ch.handle))) (index $authors (lower $ch.id)) }} data-author="{{ . }}"{{ end }} aria-pressed="false">
+        <button type="button" class="tv-filter" data-channel="{{ $ch.handle }}" data-name="{{ .key }}" data-title="{{ $ch.title }}" data-url="https://www.youtube.com/channel/{{ $ch.id }}"{{ with or (index $authors (printf "@%s" (lower $ch.handle))) (index $authors (lower $ch.id)) }} data-author="{{ . }}"{{ end }}{{ with index $jugs (printf "@%s" (lower $ch.handle)) }} data-jug="{{ . }}"{{ end }} aria-pressed="false">
           {{ with $ch.avatar }}<img src="{{ if hasPrefix . "http" }}{{ . }}{{ else }}{{ . | relURL }}{{ end }}" alt="" width="28" height="28" loading="lazy">{{ end }}
           <span class="tv-filter__name">{{ $ch.title }}</span>
           <span class="tv-filter__count">{{ len (where $videos "channel" $ch.handle) }}</span>
@@ -68,6 +69,7 @@
     <div class="tv-results">
       <h2 class="tv-results__title" id="tv-results-title">Latest videos</h2>
       <a class="tv-results__author" id="tv-results-author" hidden>Author profile</a>
+      <a class="tv-results__author" id="tv-results-jug" hidden>JUG page</a>
       <span class="tv-results__count" id="tv-results-count" role="status"></span>
     </div>
 

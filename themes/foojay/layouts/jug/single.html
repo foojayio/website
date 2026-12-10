@@ -35,6 +35,12 @@
       {{ with $jug.calendar }}{{ $links = $links | append (dict "url" . "label" "Calendar") }}{{ end }}
       {{ with $jug.email }}{{ $links = $links | append (dict "url" (printf "mailto:%s" .) "label" "Email") }}{{ end }}
       {{ with $profile }}{{ range .Params.links }}{{ $links = $links | append . }}{{ end }}{{ end }}
+      {{ range $links }}
+        {{ with findRE `(?i)youtube\.com/@([^/?#]+)` .url 1 }}
+          {{ $h := lower (replaceRE `(?i)^.*@` "" (index . 0)) }}
+          {{ range (index hugo.Data "tv-channels") }}{{ if eq (lower .handle) $h }}{{ $links = $links | append (dict "url" (printf "/tv/?channel=%s" .handle) "label" "Videos on Foojay TV") }}{{ end }}{{ end }}
+        {{ end }}
+      {{ end }}
       {{ with $links }}
       <div class="board-profile__links">
         {{ range . }}<a href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>{{ .label }}</a>{{ end }}

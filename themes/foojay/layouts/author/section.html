@@ -18,10 +18,19 @@
            upstream to import -- so this renders nothing until the counter has
            seen some traffic. */}}
       {{ $views := partial "views.html" . }}{{ $jugs := partial "author-jugs.html" . }}
-      {{ if or $views $jugs }}
+      {{ $tv := "" }}
+      {{ with .Params.youtube }}{{ with findRE `(?i)youtube\.com/(@[^/?#]+|channel/[^/?#]+)` . 1 }}
+        {{ $k := lower (replaceRE `^(?i)youtube\.com/(channel/)?` "" (index . 0)) }}
+        {{ range (index hugo.Data "tv-videos").channels }}{{ if or (eq (printf "@%s" (lower .handle)) $k) (eq (lower .id) $k) }}{{ $tv = .handle }}{{ end }}{{ end }}
+      {{ end }}{{ end }}
+      {{ if or $views $jugs $tv }}
       <div class="author-meta-block">
         {{ with $views }}<p class="author-meta">{{ . | safeHTML }}</p>{{ end }}
-        {{ with $jugs }}<p class="author-meta">Organizer of {{ range $i, $j := . }}{{ if $i }}, {{ end }}<a href="{{ $j.url }}">{{ $j.name }}</a>{{ end }}</p>{{ end }}
+        {{ if or $jugs $tv }}<p class="author-meta">
+          {{ with $jugs }}Organizer of {{ range $i, $j := . }}{{ if $i }}, {{ end }}<a href="{{ $j.url }}">{{ $j.name }}</a>{{ end }}{{ end }}
+          {{ if and $jugs $tv }} &middot; {{ end }}
+          {{ with $tv }}<a href="/tv/?channel={{ . }}">Videos on Foojay TV</a>{{ end }}
+        </p>{{ end }}
       </div>
       {{ end }}
       {{ partial "author-social.html" . }}

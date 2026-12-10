@@ -4,6 +4,9 @@ logo: "logo.jpg"
 logoBackground: "#1e1e22"
 organizers:
   - "kim-fletcher"
+links:
+  - label: "YouTube"
+    url: "https://www.youtube.com/@virtualJUG"
 ---
 
 The Virtual Java User Group (vJUG) brings the Java community together online,

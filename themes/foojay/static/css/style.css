@@ -4749,7 +4749,11 @@ th[aria-sort="descending"] .sort-btn::after { content: "\2193"; opacity: 1; }
 .author-badge img { display: block; height: 2.75rem; width: auto; }
 /* The artwork is black on transparent, so it needs a light ground in dark mode. */
 :root[data-theme="dark"] .author-badge img { background: #fff; border-radius: 6px; padding: .15rem .4rem; }
-.tv-results__author { margin-right: auto; font-size: .9rem; font-weight: 600; }
+.tv-results__author { font-size: .9rem; font-weight: 600; }
+.tv-results__author:not([hidden]) + .tv-results__author[hidden] + .tv-results__count,
+.tv-results__author:not([hidden]) + .tv-results__count { margin-left: auto; }
+.tv-results__author + .tv-results__author:not([hidden]) { margin-left: 1rem; }
+.tv-results__author:last-of-type { margin-right: auto; }
 
 /* JUG profile pages: layout borrows the .board-* classes. */
 .jug-meta { margin: .25rem 0 0; color: var(--ink-muted); }

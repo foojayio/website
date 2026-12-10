@@ -1,0 +1,13 @@
+{{- /* Lowercased YouTube @handle -> JUG page URL, from each JUG profile's YouTube link. Use via partialCached. */ -}}
+{{- $m := dict -}}
+{{- range hugo.Data.jugs -}}
+  {{- $jug := . -}}
+  {{- with partial "jug-profile.html" .slug -}}
+    {{- range .Params.links -}}
+      {{- with findRE `(?i)youtube\.com/(@[^/?#]+)` .url 1 -}}
+        {{- $m = merge $m (dict (lower (replaceRE `^(?i)youtube\.com/` "" (index . 0))) (printf "/jugs/%s/" (partial "jug-slug.html" $jug.slug))) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $m -}}
