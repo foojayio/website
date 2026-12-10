@@ -37,6 +37,7 @@ Behind it is an index of the TornadoVM 8.2.0 release and the TornadoVM benchmark
 | Documentation sections | 270 |
 | Unit tests, as usage examples | 2,130 |
 | Release notes | 51 |
+| Benchmark suite documentation | 6 |
 
 Every result carries a link to its source on GitHub or Read the Docs, so you can check what the assistant read. The index is rebuilt from the release tag for each new TornadoVM version.
 
@@ -65,8 +66,8 @@ It also gave the manual download and the Maven coordinates, each matching the in
 
 You need your own Claude, ChatGPT or Grok account. The connector itself needs no sign-up and no API key. The [TornadoVM AI connector page](https://www.tornadovm.org/ai-connector) has a walkthrough for each app; in short:
 
-- **Claude** (every plan; the Free plan allows one custom connector): open **Plugins**, click **Add** → **Add custom connector**, paste the URL and click **Continue**, then **Add**. The first time Claude calls a tool, it asks you to allow it.
-- **ChatGPT** (Business, Enterprise and Edu workspaces): open **Plugins**, click **+** → **Add custom MCP server**, enter the name and URL with no authentication, and create it as a plugin. In a chat, type **@** and pick TornadoVM.
+- **Claude** (every plan; the Free plan allows one custom connector): open **Plugins**, click **Add** → **Add custom connector**, paste the URL and click **Continue**, then **Add**. The first time Claude calls a tool, it asks you to allow it. On Team and Enterprise plans, an owner adds the connector for the organization first, and members then connect to it.
+- **ChatGPT** (Business, Enterprise and Edu workspaces): open **Plugins**, click **+** → **Add custom MCP server**, enter the name and URL with no authentication, and create it as a plugin. On Business, only admins and owners can create it; on Enterprise and Edu, admins and owners can, and so can members an admin has given permission. If you can't, ask an admin to add it for the workspace. In a chat, type **@** and pick TornadoVM.
 - **Grok**: go to **grok.com/connectors**, click **New Connector** → **Custom**, and add the URL. On Business and Enterprise plans an admin adds connectors.
 
 Coding agents that run on your machine can then build and run the code they write against your own TornadoVM install. For Claude Code:
@@ -87,7 +88,7 @@ For Cursor, VS Code and other clients that read an `mcpServers` file:
 
 ## What the connector sees
 
-Only the arguments of each tool call, such as a search query or an example name. It never sees your conversation, your files or your code. It does not store queries, and it has no sign-in, cookies or tracking. It only returns text; it never runs code on your machine.
+Only the arguments of each tool call, such as a search query or an example name. The assistant writes those arguments, so they can include text from your conversation or a snippet of your code. The rest of the conversation and your files are not sent. It does not store queries, and it has no sign-in, cookies or tracking. It only returns text; it never runs code on your machine.
 
 ## Open source
 
