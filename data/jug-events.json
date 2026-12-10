@@ -1,5 +1,5 @@
 {
-  "generatedAt" : "2026-12-09T12:55:54Z",
+  "generatedAt" : "2026-12-10T15:28:00Z",
   "source" : "iCal feeds published by the JUGs themselves (data/jugs.yaml `calendar`) and Meetup's iCal export for the groups that use it; venues from the feed's LOCATION or the schema.org JSON-LD on the event page -- see scripts/fetch/JugEvents.java",
   "groups" : [ {
     "slug" : "almaty-java-user-group",
@@ -374,7 +374,15 @@
     "jug" : "FrankfurtMainJUG",
     "source" : "calendar",
     "url" : "http://jugf.de/",
-    "events" : [ ]
+    "events" : [ {
+      "title" : "JUGF-Weihnachtsstammtisch – Ideen für 2027",
+      "url" : "",
+      "startTime" : "2026-12-16T18:30:00+01:00",
+      "endTime" : "2026-12-16T20:00:00+01:00",
+      "venue" : "Deutsche Nationalbibliothek",
+      "city" : "Deutschland",
+      "online" : null
+    } ]
   }, {
     "slug" : "Java-User-Group-Freiburg",
     "name" : "Java User Group Freiburg",
@@ -765,7 +773,15 @@
     "jug" : "MontrealJUG",
     "source" : "meetup",
     "url" : "https://www.meetup.com/montreal-jug/",
-    "events" : [ ]
+    "events" : [ {
+      "title" : "Lockfiles in Java + Rolling Out an AI Coding Agent to a Company with OpenCode",
+      "url" : "https://www.meetup.com/montreal-jug/events/317757575/",
+      "startTime" : "2026-12-15T17:30:00-05:00",
+      "endTime" : "2026-12-15T20:00:00-05:00",
+      "venue" : "UdeM – André-Aisenstadt Pavillon",
+      "city" : "Montréal",
+      "online" : false
+    } ]
   }, {
     "slug" : "nairobi-jvm",
     "name" : "Nairobi Java User Group",
@@ -921,15 +937,7 @@
     "jug" : "UtrechtJUG",
     "source" : "meetup",
     "url" : "https://www.meetup.com/utrecht-java-user-group/",
-    "events" : [ {
-      "title" : "Utrecht JUG, Dec 9: Db2 Performance, Framework-Agnostic Java & Capability Mesh",
-      "url" : "https://www.meetup.com/utrecht-java-user-group/events/317596057/",
-      "startTime" : "2026-12-09T17:30:00+01:00",
-      "endTime" : "2026-12-09T21:30:00+01:00",
-      "venue" : "SVB",
-      "city" : "Utrecht",
-      "online" : false
-    } ]
+    "events" : [ ]
   }, {
     "slug" : "ValenciaJUG",
     "name" : "ValenciaJUG",
