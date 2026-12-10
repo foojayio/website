@@ -2,7 +2,7 @@
 title: "Andrey Minogin"
 avatar: "avatar.jpg"
 avatarFull: "avatar-full.jpg"
-bio: "Andrey Minogin is a software architect with 15+ years on data-intensive systems. He finds out why a system in production is slow, expensive or wrong — in Java and Kotlin services, in PostgreSQL, and in LLM workflows — and what to change. He writes about engineering at minogin.com."
+bio: "Andrey Minogin is a software architect with 15+ years on data-intensive systems. He is the lead expert engineer at Prewave, a supply chain risk platform, and trains engineering teams to use Claude Code on production systems. He built TickSnick, an open-source nanosecond profiler for the JVM, and writes about JVM and PostgreSQL performance at minogin.com."
 description: ""
 bluesky: ""
 mastodon: ""
