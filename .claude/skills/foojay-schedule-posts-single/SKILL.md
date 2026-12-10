@@ -27,11 +27,9 @@ lists it on the home page in the meantime.
 Several posts on one day is normal, so a date that already has posts needs no
 second thought.
 
-**Low-read days.** Readership drops on 24-26 December, 31 December and
-1-2 January. When asked to schedule on one of them, say so and propose the
-nearest day outside that window (before it for 24-26 Dec, after it for
-31 Dec - 2 Jan, unless that pushes past what the user wants); schedule on the
-low-read day only if the user insists.
+**Show the calendar first.** When no date is given, or before proposing one,
+use `foojay-schedule-calendar` and show the table, so the user can pick a date.
+Avoid the days it flags as low-read unless the user insists.
 
 ## Steps
 

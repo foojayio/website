@@ -17,6 +17,11 @@ decides the calendar, runs those steps for each draft, then tells the authors.
   Sunday posts already exist); the weekday default only applies to dates you choose.
 * Where the schedule starts. Default: the first weekday with a free slot after today.
 
+## 0. Show the calendar
+
+Use `foojay-schedule-calendar` and show its table before choosing dates. Skip the
+days it flags as low-read unless the user insists.
+
 ## 1. Inventory
 
 For every folder in `draft/` (ignore `README.md` and excluded ones) read the
