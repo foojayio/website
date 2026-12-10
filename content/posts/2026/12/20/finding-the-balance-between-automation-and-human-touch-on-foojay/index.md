@@ -109,9 +109,9 @@ Choosing a date used to mean opening the [Coming Soon](/today/coming-soon/) page
 publication-calendar.png | | Calendar of four weeks with the number of scheduled posts per day, weekends in blue and 24 to 26 December and 31 December to 2 January in amber
 {{< /gallery >}}
 
-The amber days are my favorite part. Readers open fewer articles on a holiday, and a good post should not land on the one day nobody reads. The script uses [Jollyday](https://github.com/focus-shift/jollyday), a Java library with the public holidays of many countries. The script checks 20 of the biggest Java markets and flags every day on which at least three of them have the day off. New Year's Day is a holiday in 17 of them, Christmas Day in 16. 
+People spend less time on a computer on a holiday (I hope). Therefor, the script uses [Jollyday](https://github.com/focus-shift/jollyday), a Java library with the public holidays of many countries. The script checks 20 of the biggest Java markets and flags every day on which at least three of them have the day off. New Year's Day is a holiday in 17 of them, Christmas Day in 16. 
 
-The calendar knows only the rules. It cannot know that a post about a new JDK release should go out on release day. That decision stays with me, or the author if they specified it in the pull request.
+But that calendar only knows the rules. It cannot know that a post about a new JDK release should go out on release day. Or that a post like this can go live on a Sunday. That decision stays with me, or the author if they specified it in the pull request.
 
 ## What goes out without me
 
