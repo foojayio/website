@@ -12,10 +12,10 @@ categories:
   - "Testing"
   - "Observability"
 related_posts:
-  - "summarizingtokenwindowchatmemory-enhancing-llms-conversations-with-efficient-summarization"
-  - "building-local-llm-ai-powered-applications-with-quarkus-ollama-and-testcontainers"
+  - "evaluating-java-ai-agents-with-harness-evals"
+  - "temporal-is-to-your-code-what-a-database-is-to-your-data"
+  - "ensuring-safe-and-reliable-ai-interactions-with-llm-guardrails"
   - "from-zero-to-full-observability-with-dash0"
-  - "one-tip-for-successful-opentelemetry-projects"
   - "spring-ai-amazon-bedrock-sdk-guide"
 ---
 
