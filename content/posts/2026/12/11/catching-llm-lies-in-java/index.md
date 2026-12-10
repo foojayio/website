@@ -10,13 +10,12 @@ categories:
   - "Spring"
   - "LLM"
   - "Testing"
-  - "Observability"
+  - "Feature Flags"
 related_posts:
+  - "summarizingtokenwindowchatmemory-enhancing-llms-conversations-with-efficient-summarization"
+  - "building-local-llm-ai-powered-applications-with-quarkus-ollama-and-testcontainers"
   - "evaluating-java-ai-agents-with-harness-evals"
-  - "temporal-is-to-your-code-what-a-database-is-to-your-data"
-  - "ensuring-safe-and-reliable-ai-interactions-with-llm-guardrails"
   - "spring-ai-amazon-bedrock-sdk-guide"
-  - "this-cant-possibly-work-what-i-learned-at-a-temporal-io-workshop-on-durable-execution"
 ---
 
 Your support agent calls a tool, gets a valid response with a 200 status, and reads the latency fine. Then it tells a customer they're within a 30-day refund window when the policy clearly says 14 days.
@@ -64,7 +63,7 @@ The production evals and the CI gate use the same rubric idea but answer differe
 
 The agent is a Spring Boot application using Spring AI. If you don't have one yet, [Evaluating Java AI Agents with harness-evals](https://foojay.io/today/evaluating-java-ai-agents-with-harness-evals/) sets one up step by step.
 
-The agent has one tool. It's a plain method decorated with `@Tool`, and its description matters more than you might expect:
+The agent has one tool. It's a plain method decorated with `@Tool`. The description controls what the model calls:
 
 ```java
 public class PolicyTools {
