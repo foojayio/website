@@ -1,6 +1,6 @@
 ---
 title: "Multi-Dialect Offline SQL DDL Generation in Gradle Without a Live Database"
-date: "2026-01-01"
+date: "2026-12-28"
 description: "Export deterministic CREATE and DROP SQL DDL scripts across PostgreSQL, Oracle, and H2 in Gradle without a live database using JPersist."
 authors:
   - "yannick-ebongue"
@@ -12,6 +12,7 @@ categories:
   - "Tools"
 related_posts:
   - "fixing-jpms-jpa-gradle"
+  - "graalvm-metadata-jpql-linting-jpa-gradle"
 ---
 
 Generating SQL DDL scripts (`CREATE`, `DROP`, and `DROP-AND-CREATE`) from JPA entities is a daily requirement for enterprise Java teams—whether you are reviewing schema diffs in Pull Requests, seeding Flyway or Liquibase migrations, or supporting multiple database engines like PostgreSQL and Oracle in parallel.
@@ -179,10 +180,6 @@ If your persistence module defines a `module-info.java`, `generatePersistenceDDL
 
 By default, `generatePersistenceDDL` is decoupled from `build` and `check` so teams can choose exactly how generated SQL scripts fit into their delivery pipeline:
 
-<!-- coderabbit-ai-generated:v1 -->
-
-<!-- coderabbit-ai-generated-section:v1:2839ff7a57ea39876ede1fd74f0d84efd00e997915e17243dff44d5dca3a1926 -->
-
 ### Option A: Bundle Generated SQL as Spring Boot's `schema.sql`
 
 Package the script in `bootJar` (provided by the Spring Boot Gradle plugin). The DDL task needs `classes`, which already depends on `processResources`, so the archive task adds the script after generation.
@@ -198,8 +195,6 @@ tasks.named('bootJar') {
 ```
 
 Spring Boot loads `schema.sql` from the classpath root. To enable script initialization for PostgreSQL, set `spring.sql.init.mode=always` in `application.properties`.
-
-<!-- /coderabbit-ai-generated:v1 -->
 
 ### Option B: Run in CI Release Pipelines to Publish Versioned Schema Artifacts
 
