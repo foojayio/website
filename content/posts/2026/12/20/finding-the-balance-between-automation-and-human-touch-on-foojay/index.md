@@ -22,32 +22,37 @@ With this article, I want to explain which steps are handled by a script, where 
 
 ## The flow at a glance
 
-An article travels through eight steps from the author's laptop to the reader's screen:
+An article travels from the author's laptop to the reader's screen. The diagram shows who talks to whom, and where I step in:
 
 ```mermaid
-flowchart TD
-    A["1. Pull request<br/>Author adds draft/slug/"]:::author
-    B["2. PR check<br/>Hugo build and Frontmatter.java"]:::auto
-    C["3. First automated review<br/>CodeRabbit comments on the pull request"]:::auto
-    D["4. Decision<br/>Review skill, I decide"]:::mixed
-    E["5. Scheduling<br/>Scheduling skill, I pick the date for one post,<br/>or the skill picks dates for several posts"]:::mixed
-    F["6. Publishing<br/>GitHub Actions deploy on the day"]:::auto
-    G["7. Announcement<br/>JBang script posts to Mastodon and Bluesky"]:::auto
-    M["Manual sidestep<br/>One click in Slack opens LinkedIn and Reddit with the text filled in"]:::mixed
-    H["8. Overview<br/>Weekly summary in Slack"]:::auto
-    I["Author improves<br/>Pushes fixes to the same pull request"]:::author
-    A --> B --> C --> D --> E --> F --> G --> H
-    C -- "findings" --> I
-    I -- "new commit" --> C
-    G -. "no API" .-> M
-    classDef author fill:#dbe7fb,stroke:#1f6feb,color:#111
-    classDef auto fill:#e6f4ea,stroke:#2e7d32,color:#111
-    classDef mixed fill:#fde9c0,stroke:#b26a00,color:#111
+sequenceDiagram
+    actor A as Author
+    participant C as CodeRabbit
+    participant G as Actions
+    participant L as Slack
+    participant S as Skills
+    actor M as Me
+
+    A->>G: Pull request
+    G-->>A: Build and checks
+    C-->>A: Automated review
+    loop Review finds something
+        A->>G: Push improvements
+        G-->>A: Checks
+        C-->>A: Review
+    end
+    M->>S: Review pull request
+    S-->>M: Merge, changes or ask
+    M->>S: Merge and schedule
+    Note over S,M: One post: I pick the date.<br/>Several: the skill picks.
+    S-->>A: Date and profile link
+    G->>G: Deploy on the day
+    G->>L: Mastodon, Bluesky, texts
+    M->>L: One click: LinkedIn, Reddit
+    G->>L: Monday overview
 ```
 
-Blue is the author, green runs without me, and amber needs me in the loop. When the review finds something, the author improves the article and the pull request goes through the review again.
-
-Steps 2, 3, 6, 7 and 8 run without me. Steps 4 and 5 run with me, and the rest of this article explains why.
+Everything from GitHub Actions and CodeRabbit runs without me. The skills do the reading and the busy work, and I decide at the points where I appear in the diagram. When the review finds something, the author improves the article and the pull request goes through the review again.
 
 ## Make the author's job small
 

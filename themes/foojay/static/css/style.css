@@ -259,6 +259,17 @@ pre.mermaid[data-processed] {
 /* Mermaid sizes the SVG in the diagram's own units, which overflows a phone
    without this. height:auto keeps the aspect ratio while width shrinks. */
 pre.mermaid[data-processed] svg { max-width: 100%; height: auto; }
+pre.mermaid[data-processed][role="button"] { cursor: zoom-in; }
+pre.mermaid[data-processed][role="button"]:focus-visible { outline: 2px solid var(--link, #0b7bb8); outline-offset: 4px; }
+.mermaid-dialog {
+  width: 96vw; max-width: 96vw; max-height: 92vh; padding: 0;
+  border: 1px solid var(--border-strong); border-radius: 8px;
+  background: var(--surface); color: var(--ink);
+}
+.mermaid-dialog::backdrop { background: rgba(0, 0, 0, 0.85); }
+.mermaid-dialog__body { overflow: auto; max-height: 92vh; padding: 2.5rem 1.5rem 1.5rem; }
+.mermaid-dialog__body svg { height: auto; }
+.mermaid-dialog__close { position: absolute; top: .5rem; right: .75rem; background: none; border: 0; color: inherit; font-size: 2rem; line-height: 1; cursor: pointer; padding: .25rem .5rem; z-index: 1; }
 blockquote {
   margin: 1.5rem 0; padding: .25rem 0 .25rem 1.25rem;
   border-left: 1px solid var(--border-strong);
