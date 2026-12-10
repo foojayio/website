@@ -115,16 +115,26 @@ LOCKED`, update the lease, and commit the claim quickly.
 
 ```sql
 with candidates as (
-    select id
-    from outbox_event
+    select candidate.id
+    from outbox_event candidate
     where (
-        status = 'PENDING'
-        and available_at <= clock_timestamp()
-    ) or (
-        status = 'IN_FLIGHT'
-        and lease_until < clock_timestamp()
+        (
+            candidate.status = 'PENDING'
+            and candidate.available_at <= clock_timestamp()
+        ) or (
+            candidate.status = 'IN_FLIGHT'
+            and candidate.lease_until < clock_timestamp()
+        )
     )
-    order by occurred_at, id
+    and not exists (
+        select 1
+        from outbox_event earlier
+        where earlier.aggregate_type = candidate.aggregate_type
+          and earlier.aggregate_id = candidate.aggregate_id
+          and earlier.aggregate_version < candidate.aggregate_version
+          and earlier.status <> 'PUBLISHED'
+    )
+    order by candidate.occurred_at, candidate.id
     for update skip locked
     limit :batch_size
 )
@@ -138,6 +148,13 @@ from candidates
 where event.id = candidates.id
 returning event.*;
 ```
+
+The `not exists` gate implements a strict per-aggregate blocking policy: a later
+version is not claimable while an earlier version is pending, in flight, or
+quarantined. Remove that gate only when the business explicitly permits later
+versions to overtake a failed event. The unique aggregate-version constraint
+and this gate together keep separate workers from claiming consecutive versions
+of the same aggregate at the same time.
 
 `SKIP LOCKED` is useful for queue-like access because workers do not wait behind
 rows already claimed by another transaction. It is not a general-purpose way to
@@ -176,10 +193,11 @@ failover becomes harder.
 A more operationally tolerant relay separates the steps:
 
 1. Claim a bounded batch and commit the leases.
-2. Publish each event outside the claim transaction.
-3. Wait for the Kafka acknowledgement.
-4. Mark the event published only if the lease token still matches.
-5. On failure, schedule a retry or quarantine the event.
+2. Before each send, renew that event's lease using its current token.
+3. Publish each event outside the claim transaction.
+4. Wait for the Kafka acknowledgement.
+5. Mark the event published only if the lease token still matches.
+6. On failure, schedule a retry or quarantine the event.
 
 A simplified Spring relay makes that boundary visible:
 
@@ -196,13 +214,25 @@ final class OutboxRelay {
 
     @Scheduled(fixedDelayString = "${outbox.poll-delay:250ms}")
     void publishBatch() {
-        for (ClaimedEvent event : claims.claim(100)) {
+        for (ClaimedEvent event : claims.claim(10)) {
             try {
-                kafka.send(
+                boolean renewed = claims.renewLease(
+                        event.id(),
+                        event.leaseToken(),
+                        Duration.ofSeconds(15));
+                if (!renewed) {
+                    continue;
+                }
+
+                ProducerRecord<String, byte[]> record = new ProducerRecord<>(
                         event.topic(),
                         event.aggregateId(),
-                        event.payload())
-                    .get(5, TimeUnit.SECONDS);
+                        event.payload());
+                record.headers().add(
+                        "event-id",
+                        event.id().toString().getBytes(StandardCharsets.UTF_8));
+
+                kafka.send(record).get(5, TimeUnit.SECONDS);
 
                 claims.markPublished(event.id(), event.leaseToken());
             } catch (Exception failure) {
@@ -216,6 +246,14 @@ final class OutboxRelay {
 This example intentionally waits for the broker acknowledgement. Returning
 success immediately after calling `send` can mark the row published before the
 send has actually succeeded.
+
+Size the batch from measured acknowledgement latency so workers do not hold
+more rows than they can publish within a lease. Renew each lease close to its
+send, and make the renewed duration longer than the broker timeout plus an
+operational margin. A worker can still lose its lease while a send is in
+flight, so another worker may publish the same event. The token prevents the
+expired worker from overwriting newer database state; consumer idempotency
+handles the possible duplicate record.
 
 The relay still has an unavoidable duplicate window:
 
@@ -240,6 +278,24 @@ the Kafka key when events for that aggregate must share a partition. On the
 consumer side, insert the event ID and apply the business change in one local
 transaction.
 
+The relay above writes the ID to the `event-id` Kafka header. A listener adapter
+must require that header and pass it into the decoded event before invoking the
+transactional handler:
+
+```java
+void onMessage(ConsumerRecord<String, byte[]> record) {
+    Header header = record.headers().lastHeader("event-id");
+    if (header == null) {
+        throw new IllegalArgumentException("Missing event-id header");
+    }
+
+    UUID eventId = UUID.fromString(
+            new String(header.value(), StandardCharsets.UTF_8));
+    OrderChanged event = decoder.decode(record.value(), eventId);
+    handler.apply(event);
+}
+```
+
 ```java
 @Transactional
 public void apply(OrderChanged event) {
@@ -253,13 +309,15 @@ public void apply(OrderChanged event) {
         return;
     }
 
-    jdbc.update("""
-        update order_projection
-        set status = ?, version = ?
-        where order_id = ? and version < ?
+    int applied = jdbc.update("""
+        insert into order_projection (order_id, status, version)
+        values (?, ?, ?)
+        on conflict (order_id) do update
+        set status = excluded.status,
+            version = excluded.version
+        where order_projection.version < excluded.version
         """,
-        event.status(), event.aggregateVersion(),
-        event.orderId(), event.aggregateVersion());
+        event.orderId(), event.status(), event.aggregateVersion());
 }
 ```
 
@@ -267,9 +325,12 @@ The duplicate marker must commit with the side effect. If the marker commits
 first and the business update fails, the retry will be ignored even though the
 work never completed.
 
-The version predicate adds a second line of defense against an old event
-arriving after a newer state. Whether the consumer should ignore, reject, or
-rebuild on that condition is a business decision, not a generic Kafka setting.
+The upsert creates a missing projection instead of silently affecting zero rows.
+Assuming `order_id` is unique, a zero update count now means the projection
+already contains the same or a newer version, so committing the duplicate
+marker intentionally ignores an old event. Whether the consumer should ignore,
+reject, or rebuild on that condition is a business decision, not a generic
+Kafka setting.
 
 ## Ordering Needs A Scope And A Blocking Policy
 
