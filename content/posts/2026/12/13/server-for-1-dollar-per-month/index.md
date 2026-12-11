@@ -1,16 +1,17 @@
 ---
 title: "Server for $1 Per Month"
-date: "2026-12-11"
-description: "A new app's backend is either serverless or a server of your own. Five Codename One backends fit on one $5 server, so your own server now costs about a..."
+date: "2026-12-13"
+description: "Five Codename One backends fit on one $5 server, so running your own Java backend now costs about a dollar a month per app, with a bill that never moves."
 authors: ["shai-almog"]
 image: "server-for-1-dollar-per-month-b3f2dfd8b6.jpg"
-categories: ["Java"]
+categories: ["Java", "Codename One"]
+related_posts:
+  - "full-shopify-clone-in-three-days"
+  - "java-server-work-before-startup"
+  - "why-another-java-server"
+  - "embedded-linux-ui-in-18-mb"
 canonical: "https://www.codenameone.com/blog/server-for-1-dollar-per-month/"
 ---
-
-*Originally published on [codenameone.com](https://www.codenameone.com/blog/server-for-1-dollar-per-month/) on December 4, 2026.*
-
-![A Java server for one dollar per month](server-for-1-dollar-per-month-b3f2dfd8b6.jpg)
 
 If you build apps on your own, you know the drill. You have more ideas than time, most of them won't work, and you won't know which ones until real people use them. So you need to ship fast and spend almost nothing on each try. And every so often you read about a developer who woke up to a cloud bill bigger than their app will ever earn.
 
@@ -28,24 +29,6 @@ Java has a reputation for being expensive to host. That comes from decisions the
 - **[A burst on Lambda is an invoice.](#what-a-busy-month-costs)** The same load that a $5 server absorbs costs about $257 on Lambda.
 - **[Your agent deploys it.](#your-agent-runs-the-server)** Every Codename One project ships an agent skill with tested deployment scripts, so running a server doesn't need a sysadmin.
 - **[Or start on Firebase or Supabase.](#if-you-pick-serverless)** New REST clients for both, on every platform, with no native SDK.
-
-## Last Week on the Codename One Blog
-
-- **Saturday, December 5:** [Faster Reads the Build Won't Let You Break, and gRPC for Your Java Backend](https://www.codenameone.com/blog/read-only-transactions-grpc-and-more/). Read-only transactions, gRPC in all four shapes, GraphQL, IMAP and more.
-- **Sunday, December 6:** [Build a Side Scroller Your Server Can Replay Frame for Frame](https://www.codenameone.com/blog/build-a-side-scroller-your-server-can-verify/). A fixed point platformer engine with cheat-proof leaderboards.
-- **Monday, December 7:** [Turn Your Figma, Sketch or HTML Design Into Working Forms](https://www.codenameone.com/blog/turn-figma-sketch-and-html-into-forms/). With a workbench, or with your agent.
-- **Tuesday, December 8:** [Review the 30,000 Lines Your Agent Wrote Without Reading Them Top to Bottom](https://www.codenameone.com/blog/review-ai-generated-code-visually/). Charts, call graphs and flowcharts, with the agent walking you through them.
-- **Wednesday, December 9:** [Launch Your Own Language Tutoring App With AI and Human Teachers](https://www.codenameone.com/blog/launch-a-language-tutoring-app/). Lingo, a complete template.
-- **Thursday, December 10:** [Twenty New Components You Won't Have to Write Yourself](https://www.codenameone.com/blog/twenty-new-components-for-your-app/). Swipe decks, slide to pay, card fields, step flows and more.
-
-
-<div class="release-screenshots" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px;align-items:start;margin:24px 0">
-<figure style="margin:0"><a href="https://www.codenameone.com/blog/build-a-side-scroller-your-server-can-verify/"><img src="platformer-hollowdeep-f779504a70.png" alt="Hollowdeep, an exploration platformer with a minimap" loading="lazy" style="width:100%;height:auto" /></a><figcaption>Hollowdeep.</figcaption></figure>
-<figure style="margin:0"><a href="https://www.codenameone.com/blog/review-ai-generated-code-visually/"><img src="code-visualizer-graph-42779ee3ce.png" alt="The Code Visualizer change graph with new and modified classes" loading="lazy" style="width:100%;height:auto" /></a><figcaption>The change graph.</figcaption></figure>
-<figure style="margin:0"><a href="https://www.codenameone.com/blog/turn-figma-sketch-and-html-into-forms/"><img src="design-import-workbench-98a1da6ec5.png" alt="The Design Import workbench next to the source design" loading="lazy" style="width:100%;height:auto" /></a><figcaption>Design Import.</figcaption></figure>
-<figure style="margin:0"><a href="https://www.codenameone.com/blog/launch-a-language-tutoring-app/"><img src="lingo-phrase-scored-3617c3ceab.png" alt="Lingo scoring a spoken phrase word by word" loading="lazy" style="width:100%;height:auto" /></a><figcaption>Lingo.</figcaption></figure>
-</div>
-
 
 ## Two choices for a new app
 
@@ -271,7 +254,9 @@ Sunday's [article](https://www.codenameone.com/blog/build-a-side-scroller-your-s
 
 Your agent just changed 120 files. Ask it to walk you through them, and it opens the Code Visualizer and connects to it: a window that shows where the change is, which methods matter most, and a before and after flowchart of each one. Click Ask on any box or line and your agent explains it right there, step by step. The charts come from the Java compiler, not a model, so the agent explains what was measured rather than guessing at it. Tuesday's [article](https://www.codenameone.com/blog/review-ai-generated-code-visually/) shows a real review.
 
-![The Code Visualizer highlights view with before and after flowcharts](code-visualizer-highlights-c683c71e45.png)
+{{< gallery cols="1" >}}
+code-visualizer-highlights-c683c71e45.jpg | The Code Visualizer highlights view with before and after flowcharts
+{{< /gallery >}}
 
 ### Lingo, a tutoring business in a template
 
@@ -285,13 +270,17 @@ Wednesday's [article](https://www.codenameone.com/blog/launch-a-language-tutorin
 
 Core gained `SwipeDeck`, `SlideToConfirm`, `CreditCardField`, `CountryPicker`, `RatingBar`, `CircularSlider`, `StepFlow`, `AvatarGroup`, `Confetti` and eleven more, the pieces most apps end up writing by hand. Thursday's [article](https://www.codenameone.com/blog/twenty-new-components-for-your-app/) shows the ones worth reaching for first.
 
-![A checkout step flow and input components on iOS](components-stepflow-79bbb3c0ef.png)
+{{< gallery cols="1" >}}
+components-stepflow-79bbb3c0ef.jpg | A checkout step flow and input components on iOS
+{{< /gallery >}}
 
 ### A cleaner skins menu, with 49 devices built in
 
 The simulator's skins menu used to be a pile. It's now grouped into Phone, Tablet, Watch and Desktop, and ships 49 device skins out of the box: 10 iPhones, 10 Android phones, 5 foldables, 10 iPads, 10 Android tablets and 4 watches, plus Mac, Windows and Linux desktop frames. Every skin is drawn in code from the device's screen size, density, cutout, safe areas and hinge, so there's nothing to download and nothing to go stale. Your own skins and the Skin Designer sit right under the built-in groups.
 
-![The 49 built-in simulator skins: phones, foldables, tablets and watches](simulator-skins-5e2b801771.png)
+{{< gallery cols="1" >}}
+simulator-skins-5e2b801771.jpg | The 49 built-in simulator skins: phones, foldables, tablets and watches
+{{< /gallery >}}
 
 ### StoreKit 2, opt-in
 
@@ -305,4 +294,4 @@ Your purchase code doesn't change. `Purchase` and the callbacks you already use 
 
 ## Pick the bill you can live with
 
-Moving fast and paying little were never the hard part. Paying little and *knowing* you'll keep paying little was. A dollar a month on a box you control gives you that, and your agent can set it up for you. Generate a backend project from the [Initializr](https://start.codenameone.com/), point your agent at our [llms.txt](https://www.codenameone.com/llms.txt), and ship five ideas this month for less than the price of a coffee. Tomorrow: [faster reads and gRPC](https://www.codenameone.com/blog/read-only-transactions-grpc-and-more/).
+Moving fast and paying little were never the hard part. Paying little and *knowing* you'll keep paying little was. A dollar a month on a box you control gives you that, and your agent can set it up for you. Generate a backend project from the [Initializr](https://start.codenameone.com/), point your agent at our [llms.txt](https://www.codenameone.com/llms.txt), and ship five ideas this month for less than the price of a coffee.
