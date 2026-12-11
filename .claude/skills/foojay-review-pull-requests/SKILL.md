@@ -69,6 +69,10 @@ claim, a missing import in a snippet that is clear without it, a linked sample
 repo on an older version, a category or image the scheduling task fixes anyway,
 LanguageTool style notes.
 
+Also not a reason to ask for changes, because they are removed at publishing:
+relative dates ("this week", "tomorrow", "coming this week") and overview
+sections of the author's other posts on their own site. Never mention them.
+
 **Request changes** when the article as written would mislead or fail a reader
 who follows it, and the fix is the author's to make:
 
