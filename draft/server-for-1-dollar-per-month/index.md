@@ -8,6 +8,8 @@ categories: ["Java"]
 canonical: "https://www.codenameone.com/blog/server-for-1-dollar-per-month/"
 ---
 
+*Originally published on [codenameone.com](https://www.codenameone.com/blog/server-for-1-dollar-per-month/) on December 4, 2026.*
+
 ![A Java server for one dollar per month](server-for-1-dollar-per-month-b3f2dfd8b6.jpg)
 
 If you build apps on your own, you know the drill. You have more ideas than time, most of them won't work, and you won't know which ones until real people use them. So you need to ship fast and spend almost nothing on each try. And every so often you read about a developer who woke up to a cloud bill bigger than their app will ever earn.
@@ -27,7 +29,7 @@ Java has a reputation for being expensive to host. That comes from decisions the
 - **[Your agent deploys it.](#your-agent-runs-the-server)** Every Codename One project ships an agent skill with tested deployment scripts, so running a server doesn't need a sysadmin.
 - **[Or start on Firebase or Supabase.](#if-you-pick-serverless)** New REST clients for both, on every platform, with no native SDK.
 
-## Coming This Week
+## Last Week on the Codename One Blog
 
 - **Saturday, December 5:** [Faster Reads the Build Won't Let You Break, and gRPC for Your Java Backend](https://www.codenameone.com/blog/read-only-transactions-grpc-and-more/). Read-only transactions, gRPC in all four shapes, GraphQL, IMAP and more.
 - **Sunday, December 6:** [Build a Side Scroller Your Server Can Replay Frame for Frame](https://www.codenameone.com/blog/build-a-side-scroller-your-server-can-verify/). A fixed point platformer engine with cheat-proof leaderboards.
@@ -107,10 +109,15 @@ flowchart LR
 ```
 
 
-The setup in [Several apps on one small server](https://www.codenameone.com/developer-guide/#deploy-shared-server) is plain processes, not containers. Plain processes share memory, so the app that gets busy for five minutes borrows from the four that are asleep. One systemd unit file serves every app:
+The setup in [Several apps on one small server](https://www.codenameone.com/developer-guide/deployment/#deploy-shared-server) is plain processes, not containers. Plain processes share memory, so the app that gets busy for five minutes borrows from the four that are asleep. One systemd unit file serves every app:
 
 ```ini
 # /etc/systemd/system/cn1app@.service
+[Unit]
+Description=%i backend
+After=network-online.target
+Wants=network-online.target
+
 [Service]
 DynamicUser=yes
 StateDirectory=%i
@@ -118,9 +125,31 @@ WorkingDirectory=/opt/%i/current
 EnvironmentFile=/etc/%i/env
 ExecStart=/opt/%i/current/%i
 Restart=on-failure
+RestartSec=2
+TimeoutStopSec=20
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
 ```
 
-Each app gets a two line environment file with its port and its database, `PORT=8081` and `DATABASE_URL=sqlite:/var/lib/shop/shop.db`. Enable it by name, `systemctl enable --now cn1app@shop`, and Caddy routes its host name and gets its certificate. Back up each SQLite file nightly with `sqlite3 ... ".backup"` and ship the copy off the machine.
+Each app gets an environment file with its port and its database. The rest of it tells the app it sits behind Caddy, so it listens on the loopback address only, rate limits see each client's real address, and the session cookie is marked `Secure`:
+
+```text
+# /etc/shop/env
+PORT=8081
+DATABASE_URL=sqlite:/var/lib/shop/shop.db
+CN1_SERVER_ADDRESS=127.0.0.1
+CN1_SERVER_FORWARDHEADERS=true
+CN1_SERVER_TRUSTEDPROXIES=127.0.0.1
+CN1_SESSION_SECURE=true
+CN1_MANAGEMENT_TOKEN=CHANGE-ME
+```
+
+Enable it by name, `systemctl enable --now cn1app@shop`, and Caddy routes its host name and gets its certificate. Back up each SQLite file nightly with `sqlite3 ... ".backup"` and ship the copy off the machine.
 
 ## Your agent runs the server
 
@@ -188,7 +217,7 @@ Set a budget alert on day one. If the bill ever starts to worry you, your client
 
 ## Knowing when an app has outgrown the box
 
-A $5 server won't hold every app forever, and you shouldn't have to guess when it's full. The developer guide spells out the signals in [Knowing when an app has outgrown it](https://www.codenameone.com/developer-guide/#deploy-shared-server). Move something when any of these holds for days, not minutes:
+A $5 server won't hold every app forever, and you shouldn't have to guess when it's full. The developer guide spells out the signals in [Knowing when an app has outgrown it](https://www.codenameone.com/developer-guide/deployment/#_knowing_when_an_app_has_outgrown_it). Move something when any of these holds for days, not minutes:
 
 - Load stays above 0.7 at the busy hour on a one CPU server.
 - CPU steal stays above 10%, which means the host itself is short.
@@ -196,13 +225,13 @@ A $5 server won't hold every app forever, and you shouldn't have to guess when i
 - An app has requests waiting for a database connection.
 - The kernel has killed a process.
 
-A five minute cron script in the guide logs every one of those per app, so you know which app grew. When one grows, move that one: lower the DNS time to live a day ahead, stop it, copy its database file, start it on the new server. A minute of downtime. When they all grow, resize the box, which every provider does in minutes with the same address and disk. Either way, you decide when to spend more, and only once your users are paying you.
+A five minute cron script in the guide logs the load, available memory, CPU steal, and each app's memory and database queue, so you know which app grew. `journalctl -k` shows whether the kernel killed anything, and `free` shows the swap. When one grows, move that one: lower the DNS time to live a day ahead, stop it, copy its database file, start it on the new server. A minute of downtime. When they all grow, resize the box, which every provider does in minutes with the same address and disk. Either way, you decide when to spend more, and only once your users are paying you.
 
 ### The fine print
 
 SQLite writes one transaction at a time, and five apps on one box is one machine that can fail. For the apps in this post that's the right trade: a nightly backup and a one minute restore beat a cluster nobody needs. When one app needs several servers behind a load balancer, the same code runs on PostgreSQL or MySQL, and the guide covers that move too. The backend's class library is the Codename One runtime rather than all of Java SE, so not every server library on Maven Central will translate. What you get in exchange is the 20 MB.
 
-## More This Week
+## More From This Release
 
 ### Faster reads, enforced by the build
 
@@ -271,7 +300,7 @@ iOS and Mac builds can now use StoreKit 2 with one build hint:
 codename1.arg.ios.storeKit2=true
 ```
 
-Your purchase code doesn't change. `Purchase` and the callbacks you already use work as before, and two new callbacks report Ask to Buy approvals and refunds. Transactions are verified on the device, and one isn't finished until its receipt is saved. One thing does change: `Receipt.getOrderData()` becomes a signed JWS transaction instead of the old base64 receipt, and Apple's deprecated `verifyReceipt` endpoint rejects it. If your server validates receipts that way, move it to JWS or App Store Server API verification first. Commerce accepts both already. Apple adds new features only to StoreKit 2, so plan on turning it on. [StoreKit 2 on iOS and macOS](https://www.codenameone.com/developer-guide/#storekit-2) in the developer guide covers the switch and testing with StoreKit configuration files.
+Your purchase code doesn't change. `Purchase` and the callbacks you already use work as before, and two new callbacks report Ask to Buy approvals and refunds. Transactions are verified on the device, and one isn't finished until its receipt is saved. One thing does change: `Receipt.getOrderData()` becomes a signed JWS transaction instead of the old base64 receipt, and Apple's deprecated `verifyReceipt` endpoint rejects it. If your server validates receipts that way, move it to JWS or App Store Server API verification first. Commerce accepts both already. Apple adds new features only to StoreKit 2, so plan on turning it on. [StoreKit 2 on iOS and macOS](https://www.codenameone.com/developer-guide/monetization/#storekit-2) in the developer guide covers the switch and testing with StoreKit configuration files.
 
 ## Pick the bill you can live with
 
