@@ -18,11 +18,11 @@ related_posts:
   - jooq-with-duckdb
 ---
 
-DuckDB runs inside your JVM. There's no server, no network to conect to, and nothing to deploy apart from one DuckDB JAR. That makes it tempting to treat it as a sealed box: you send SQL in and get rows back.
+DuckDB runs inside your JVM. There's no server, no network to connect to, and nothing to deploy apart from one DuckDB JAR. That makes it tempting to treat it as a sealed box: you send SQL in and get rows back.
 
 However, that's the wrong perspective because DuckDB isn't a sealed box. True, for a long time, "extending DuckDB" meant writing C++. Now, however, since recent versions of the DuckDB JDBC driver, you can write plugins for DuckDB in Java. At the same time, that is a different approach to other ways of extending DuckDB, all of which are discussed together in this comprehensive overview.
 
-All the snippets below use the `org.duckdb:duckdb_jdbc` driver, version 2.0.0.
+All the snippets below use the `org.duckdb:duckdb_jdbc` driver, version 2.0.0.0.
 
 ## Four kinds of extension
 
@@ -255,6 +255,7 @@ try (DuckDBAppender appender = conn.createAppender("events")) {
                 .append(e.name())
                 .endRow();
     }
+    appender.flush();
 }
 ```
 
