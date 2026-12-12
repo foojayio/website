@@ -11,6 +11,6 @@ github: "https://github.com/markksantos"
 gitlab: ""
 youtube: ""
 twitter: ""
-website: "https://www.markstudios.com"
+website: "https://markksantos.com/"
 aliases: []
 ---
