@@ -6,7 +6,7 @@ bio: "Geertjan is an open source and Java enthusiast, Java Champion, Apache Memb
 bluesky: ""
 mastodon: ""
 linkedin: "https://www.linkedin.com/in/geertjanwielenga/"
-github: ""
+github: "https://github.com/geertjanw"
 youtube: ""
 website: "https://x.com/geertjanw"
 ---

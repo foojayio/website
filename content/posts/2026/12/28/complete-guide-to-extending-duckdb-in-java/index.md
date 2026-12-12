@@ -1,6 +1,6 @@
 ---
 title: "The Complete Guide to Extending DuckDB in Java"
-date: "2026-01-01"
+date: "2026-12-28"
 description: "Java plugins, native extensions, data bridges and macros: every way to extend DuckDB from a Java application, and how they differ."
 authors:
   - "geertjan-wielenga"
