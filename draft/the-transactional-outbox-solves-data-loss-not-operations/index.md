@@ -166,6 +166,16 @@ aggregate-version constraint detects duplicate assignments; it does not create
 commit order. Without producer-side serialization, the claim query prevents
 overtaking only among already committed outbox rows.
 
+Even with serialized producers, this policy orders claims, not every record's
+arrival in Kafka. A worker can publish version 42, lose its lease before
+recording completion, and finish a late duplicate send after another worker has
+published versions 42 and 43. That duplicate 42 can therefore appear in the log
+after 43. The consumer shown later suppresses the repeated event ID, and its
+version check prevents an older event from reverting newer state. If physical
+Kafka record order must also be strict, add publisher fencing or equivalent
+single-writer coordination for each aggregate; a lease token guarding database
+updates is not sufficient by itself.
+
 `SKIP LOCKED` is useful for queue-like access because workers do not wait behind
 rows already claimed by another transaction. It is not a general-purpose way to
 read consistent business data. Here, that inconsistency is intentional: each
