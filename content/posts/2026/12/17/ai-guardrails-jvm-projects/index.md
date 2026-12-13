@@ -134,8 +134,8 @@ Over the years, I started to scrupulously follow a couple of rules regarding my 
 
     The latter approach has two benefits:
 
-      * One can add (or remove) features by removing a package
-      * One can reduce the visibility of classes.
+    * One can add (or remove) features by removing a package
+    * One can reduce the visibility of classes.
 
     In the above example, services must be `public` in the first approach, but can be made package-private in the second.
 
@@ -160,9 +160,9 @@ Yet, the comparison doesn't hold. One can use another subagent with a new contex
 * `/challenger` to ask the assistant to send a subagent to... challenge the plan
 * `/review-code` to send 3 subagents, each using a different skill:
 
-      * [code-review](https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md)
-      * [ponytail](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md)
-      * [code-simplifier](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-simplifier/agents/code-simplifier.md)
+    * [code-review](https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md)
+    * [ponytail](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md)
+    * [code-simplifier](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-simplifier/agents/code-simplifier.md)
 
     It aggregates the findings of each one.
 
