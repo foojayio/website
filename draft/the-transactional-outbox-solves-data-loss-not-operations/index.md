@@ -152,9 +152,19 @@ returning event.*;
 The `not exists` gate implements a strict per-aggregate blocking policy: a later
 version is not claimable while an earlier version is pending, in flight, or
 quarantined. Remove that gate only when the business explicitly permits later
-versions to overtake a failed event. The unique aggregate-version constraint
-and this gate together keep separate workers from claiming consecutive versions
-of the same aggregate at the same time.
+versions to overtake a failed event.
+
+The gate can order only rows visible after commit. If two producer transactions
+assign consecutive versions concurrently, a relay can claim version 43 while
+version 42 is still uncommitted. A system that promises strict aggregate order
+must therefore serialize version assignment and commit per aggregate. For
+example, lock the aggregate row with `SELECT ... FOR UPDATE` before calculating
+the next version, then update the business row and insert its outbox row in that
+same transaction. A transaction-scoped advisory lock keyed by the aggregate is
+another option when there is no suitable row to lock. The unique
+aggregate-version constraint detects duplicate assignments; it does not create
+commit order. Without producer-side serialization, the claim query prevents
+overtaking only among already committed outbox rows.
 
 `SKIP LOCKED` is useful for queue-like access because workers do not wait behind
 rows already claimed by another transaction. It is not a general-purpose way to
