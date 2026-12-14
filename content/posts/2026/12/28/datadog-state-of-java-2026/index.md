@@ -1,6 +1,6 @@
 ---
 title: "Datadog State of Java 2026. The Most Important Takeaways"
-date: "2026-01-01"
+date: "2026-12-28"
 description: "Datadog profiled hundreds of thousands of running Java services. What State of Java 2026 says about LTS, latency, traffic and Spring Boot's share."
 authors:
   - "mikhail-polivakha"
