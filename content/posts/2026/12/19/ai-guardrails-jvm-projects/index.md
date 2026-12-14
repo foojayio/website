@@ -1,6 +1,6 @@
 ---
 title: "My AI-guardrails for JVM projects"
-date: "2026-12-17"
+date: "2026-12-19"
 description: "The linters, nullability checkers, coverage and architecture tools I rely on to keep AI assistants from turning a JVM codebase into a mess."
 authors:
   - "nicolas-frankel"
