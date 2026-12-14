@@ -18,6 +18,7 @@ github: "https://github.com/axelixlabs/axelix"
 authors:
   - "mikhail-polivakha"
   - "dmitry-mazurov"
+  - "artemy-degtyarev"
 # Fallback only -- sponsor/section.html derives the topic list from the tags of
 # this sponsor's own articles as soon as there are any, and only falls back to
 # this list while there are none.
