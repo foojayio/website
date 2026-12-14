@@ -1,6 +1,6 @@
 ---
 title: "The Transactional Outbox Solves Data Loss, Not Operations"
-date: "2026-01-01"
+date: "2026-12-29"
 description: "Treat a transactional outbox as a production queue: monitor backlog age, bound retries, preserve ordering, and recover safely from duplicate publication."
 authors:
   - "ishan-shah"
