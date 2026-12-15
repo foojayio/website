@@ -45,7 +45,7 @@ duckdb-hello-plugin/
         └── HelloPluginTest.java
 ```
 
-The `pom.xml` needs one runtime dependency, the DuckDB JDBC driver. Version 2.0.0 includes the Java function API. JUnit is there for step 6.
+The `pom.xml` needs one runtime dependency, the DuckDB JDBC driver. Version 2.0.0.0 includes the Java function API. JUnit is there for step 6.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -67,7 +67,7 @@ The `pom.xml` needs one runtime dependency, the DuckDB JDBC driver. Version 2.0.
         <dependency>
             <groupId>org.duckdb</groupId>
             <artifactId>duckdb_jdbc</artifactId>
-            <version>2.0.0</version>
+            <version>2.0.0.0</version>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
