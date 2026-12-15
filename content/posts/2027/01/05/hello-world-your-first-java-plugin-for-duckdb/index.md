@@ -1,6 +1,6 @@
 ---
 title: "Hello World: Your First Java Plugin for DuckDB"
-date: "2026-01-01"
+date: "2027-01-05"
 description: "Create, load and use a hello world DuckDB plugin written in pure Java: a scalar function, a table function, a JUnit test and automatic loading."
 authors:
   - "geertjan-wielenga"
