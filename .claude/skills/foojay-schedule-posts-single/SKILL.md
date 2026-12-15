@@ -28,7 +28,7 @@ Several posts on one day is normal, so a date that already has posts needs no
 second thought.
 
 **Show the calendar first.** When no date is given, or before proposing one,
-use `foojay-schedule-calendar` and show the table, so the user can pick a date.
+use `foojay-schedule-calendar` and paste the table into your reply text (tool output is not visible to the user), so the user can pick a date.
 Avoid the days it flags as low-read unless the user insists.
 
 ## Steps

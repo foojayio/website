@@ -19,7 +19,7 @@ decides the calendar, runs those steps for each draft, then tells the authors.
 
 ## 0. Show the calendar
 
-Use `foojay-schedule-calendar` and show its table before choosing dates. Skip the
+Use `foojay-schedule-calendar` and paste its table into your reply text (tool output is not visible to the user) before choosing dates. Skip the
 days it flags as low-read unless the user insists.
 
 ## 1. Inventory

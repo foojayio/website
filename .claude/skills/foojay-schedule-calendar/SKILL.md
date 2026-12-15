@@ -11,7 +11,7 @@ From the repo root (after `git pull`, so merged posts are counted):
 jbang --quiet .claude/skills/foojay-schedule-calendar/PostCalendar.java [weeks]
 ```
 
-Show the table to the user as it is, with no extra commentary unless asked. It counts post bundles per day under
+Tool output is not visible to the user: paste the table (and the legend lines) verbatim into your reply text, with no extra commentary unless asked. Never say "see above". It counts post bundles per day under
 `content/posts`, which is what `/today/coming-soon/` lists, without the deploy
 lag. Weeks run Monday to Sunday starting this week (default 4 weeks, more when
 posts are scheduled further out); 🟦 marks the weekend columns.
