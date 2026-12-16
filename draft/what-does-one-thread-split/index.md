@@ -121,3 +121,5 @@ Work splits across parallel threads, wait splits across concurrent strands.
 A CPU profiler samples running threads. In the non-blocking case it sees almost nothing because there's no work on threads. A wall-clock profiler does better: it shows threads parked in `join` and in `epoll_wait`. But it shows threads waiting, not strands: which request or coroutine waited, and how many waited at once, is not in any stack.
 
 [TickSnick](https://ticksnick.com) counts time per operation, not per thread. So it sees the waiting too, and that is what the report above shows: Concurrent 2.0, two requests open at once; Waiting 100%, nothing working the whole time; and all of it off thread.
+
+*Performance, explained*
