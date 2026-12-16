@@ -51,6 +51,18 @@ gh pr list --repo foojayio/website --state open --json number,title,author,isDra
   the "No actionable comments" line, and the **"Review limit reached"** notice).
   The bodies are mostly HTML: strip `<!-- -->` and tags and cut at
   "Prompt to fix" to read them.
+* **New author profile.** When the PR adds `content/authors/<slug>/`, read its
+  `_index.md` and look at the `avatar` / `avatarFull` files. Check that:
+  * at least one social link (`github`, `linkedin`, `mastodon`, `bluesky`,
+    `website`, ...) is filled and can be validated: it resolves (`curl -sIL`,
+    or `gh api users/LOGIN --jq .name` for GitHub) and its name or bio matches
+    the profile `title:`. LinkedIn often blocks automated requests, so a
+    non-200 there is not proof of a bad link: open it only if reachable.
+  * the avatar is a real photo of the author: an actual face, not a logo,
+    cartoon, AI-generated image, stock photo or an empty `avatar: ""`. View
+    the image file to judge it, and compare with the GitHub/LinkedIn photo
+    when one is available.
+
 * **Which commit was reviewed.** Compare the last CodeRabbit review's
   `commit_id` with the PR's head. Authors usually push fixes after the review,
   and CodeRabbit often cannot re-review (limit reached), so a remark may be
@@ -82,6 +94,11 @@ who follows it, and the fix is the author's to make:
 * a security, privacy or compliance claim stated more broadly than is true
 * a failing `build-and-validate`
 * promotional content, or a topic far outside Java for this audience
+* a new author profile with no social link that can be validated, links that
+  do not resolve or belong to someone else, or an avatar that is missing or is
+  not a real photo of the author. Suggest what to add, and say why: readers
+  and the featured-authors pages rely on a real, verifiable person. If a link
+  could not be checked automatically (LinkedIn), ask the maintainer instead.
 
 **Ask the maintainer** when a finding could go either way, the finding
 contradicts the article's own premise, the head has commits you could not
