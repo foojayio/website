@@ -1,6 +1,6 @@
 ---
 title: "Getting Started with Hibernate ORM 7.4 in BoxLang: Your First Entity in Five Minutes"
-date: "2026-12-15"
+date: "2026-12-30"
 description: "The first BxORM 2 tutorial covers Hibernate-powered persistence in BoxLang: datasource configuration, entity mapping, CRUD, transactions, and static entity helpers."
 authors:
   - "luis-majano"
@@ -8,8 +8,13 @@ image: "cover.jpg"
 categories:
   - "BoxLang"
   - "JDK21"
+  - "Databases"
 canonical: "https://www.ortussolutions.com/blog/bxorm-2-in-practice-part-1-your-first-entity-in-five-minutes"
-related_posts: []
+related_posts:
+  - "boxlang-1-18-0-released-every-cloud-every-node-every-agent"
+  - "spring-boot-jpa-vs-jdbc"
+  - "paging-dto-projections-spring-data-jpa"
+  - "jpa-stock-race-spring-tests"
 ---
 
 BxORM 2.0 runs on **Hibernate ORM 7.4**, and you can be productive with it in about five minutes. This is the first post in a five-part series for developers. Over the series we build one small app, an order system with customers, orders and items, and we use every important BxORM 2 feature along the way.
@@ -114,7 +119,9 @@ A few things to notice:
 
 When the app starts, BxORM generates the Hibernate mapping and a Java facade class for the entity, and Hibernate maps it like a regular POJO. You never see any of it.
 
-![BxORM entity mapping at startup and persistence lifecycle from entityNew through save, flush and commit](entity-lifecycle.png)
+{{< gallery cols="1" >}}
+entity-lifecycle.jpg | BxORM entity mapping at startup and persistence lifecycle | Diagram: classes mapped once at startup, then per request entityNew, entitySave, flush and commit, plus static shortcuts
+{{< /gallery >}}
 
 ## Save
 
