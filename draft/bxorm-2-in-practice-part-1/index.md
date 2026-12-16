@@ -158,21 +158,19 @@ var lees = entityLoad( "Customer", { name : "Ann Lee" }, "name asc", { maxResult
 
 ## Update
 
-You don't need to call `entitySave()` to update. Entities you load are tracked, and BxORM writes only the fields that changed when the transaction commits:
+You don't need to call `entitySave()` to update. Loaded entities are tracked by Hibernate, which detects changes and updates the entity when the transaction commits. By default, Hibernate may include unchanged columns in the UPDATE statement. To update only modified columns, enable `@dynamicUpdate`.
+
+You can also inspect pending changes before the transaction commits:
 
 ```js
 transaction {
     var customer = entityLoadByPKOrFail( "Customer", 1 )
     customer.setEmail( "ann.lee@example.com" )
+
+    entityIsDirty( customer )            // true
+    entityGetDirtyProperties( customer ) // [ "email" ]
+    ormIsSessionDirty()                  // true
 } // UPDATE runs here
-```
-
-Want to see what is pending? Ask:
-
-```js
-entityIsDirty( customer )            // true
-entityGetDirtyProperties( customer ) // [ "email" ]
-ormIsSessionDirty()                  // true
 ```
 
 ## Delete
@@ -228,7 +226,9 @@ A few real-world patterns:
 customer = Customer::getOrFail( rc.customerId )
 
 // Find, or create on first use
-tag = Tag::firstOrCreate( { name : rc.tag } )
+transaction {
+    tag = Tag::firstOrCreate( { name : rc.tag } )
+}
 
 // Bulk change in one statement
 transaction {
@@ -248,7 +248,10 @@ Put this in `app.bxs` next to your `Application.bx`:
 import models.Customer
 
 transaction {
-    entitySave( entityNew( "Customer", { name : "Ann Lee", email : "ann@example.com" } ) )
+    Customer::firstOrCreate(
+        { email : "ann@example.com" },
+        { name : "Ann Lee" }
+    )
 }
 
 println( "Customers: " & Customer::count() )
@@ -261,7 +264,7 @@ boxlang app.bxs
 
 ## Coming From BxORM 1.x or CFML?
 
-You change nothing. `entityNew()`, `entitySave()`, `entityLoad()` and `ormExecuteQuery()` behave as before, and persistent CFCs carry over. The [upgrade guide](https://bxorm.ortusbooks.com/release-history/upgrading-to-2.0.0) lists the few behavior changes worth checking.
+Most of your existing ORM code can carry over. Familiar functions such as `entityNew()`, `entitySave()`, `entityLoad()` and `ormExecuteQuery()` remain available. However, BxORM 2.0 introduces some behavioral changes worth reviewing before upgrading. For example, entity event handling is disabled by default and must be explicitly enabled with `eventHandling : true`. Review the [upgrade guide](https://bxorm.ortusbooks.com/release-history/upgrading-to-2.0.0) before upgrading an existing application. Developers migrating from CFML should also consult the BxORM documentation for migration guidance.
 
 ## What's Next
 
