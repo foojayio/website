@@ -60,7 +60,7 @@ Add the Spring Boot starter and the Hibernate module, with the BOM keeping their
     <dependency>
       <groupId>org.jwcarman.bulla</groupId>
       <artifactId>bulla-bom</artifactId>
-      <version>0.3.2</version>
+      <version>0.3.3</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -86,7 +86,7 @@ bulla:
   keys:
     main:
       alg: LOCAL-HKDF-SHA256
-      kid: main-2026                  # stored in every envelope; never change it
+      kid: main-2026                  # never change it
       secret: ${BULLA_MAIN_SECRET}
 ```
 
@@ -205,23 +205,38 @@ for rows nobody writes, the module has a refresh sweep:
 
 ```java
 @Transactional
-public RefreshBatch refresh(int offset) {
-  return sealed.refresh(em, Patient.class, offset, 500);
+public RefreshBatch refresh() {
+  return sealed.refresh(em, Patient.class, 500);
+}
+
+@Transactional
+public RefreshBatch refresh(Object after) {
+  return sealed.refresh(em, Patient.class, after, 500);
 }
 ```
 
+Each batch runs in its own transaction and starts after the last id the one before it read, so
+rows added or deleted while the sweep runs can't make it miss one:
+
 ```java
-OptionalInt next = OptionalInt.of(0);
-while (next.isPresent()) {
-  next = service.refresh(next.getAsInt()).next();
+var batch = service.refresh();
+while (batch.after().isPresent()) {
+  batch = service.refresh(batch.after().get());
 }
 ```
 
 The sweep reads ids and envelopes without loading entities. For a key change it only rewraps each
-envelope's small key layer; the data inside isn't re-encrypted. It replaces a value only if its column still holds the envelope it
-read, so it never overwrites a concurrent update. A value that can't be opened is listed in the
-batch's `refused()` instead of stopping the sweep, so you can look into those rows before you drop
-the old key.
+envelope's small key layer; the data inside isn't re-encrypted. It replaces a value only if its
+column still holds the envelope it read, so it never overwrites a concurrent update.
+
+Two kinds of value stay on the old key, and each batch counts them. `blocked()` counts values that
+couldn't be resealed yet, because a key service was down or the value must be re-endorsed: fix the
+cause and sweep again. `refused()` lists the ids of rows whose value can't be opened at all (moved
+from another row, or tampered with), so one bad row doesn't stop the sweep: look into those rows.
+
+Run the sweep for every tenant, each with an entity manager scoped to that tenant: a sweep of
+`north` leaves `south` alone. Drop `main-2026` only once a sweep of every clinic reports nothing
+blocked or refused, because anything still sealed under it won't open after that.
 
 The same steps move you off the local key altogether: to a post-quantum ML-KEM key pair (on the
 JDK alone, since Java 24), or to a key held in AWS KMS, Google Cloud KMS, Azure Key Vault, OpenBao
