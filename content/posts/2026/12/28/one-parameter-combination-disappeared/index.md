@@ -1,6 +1,6 @@
 ---
 title: "One parameter combination disappeared. Maven still passed."
-date: "2026-01-01"
+date: "2026-12-28"
 description: "A Jackson Avro experiment shows how a passing Maven build can miss a parameterized test case, and how report comparison can identify it."
 authors:
   - "adham-said"
@@ -9,6 +9,10 @@ categories:
   - "Testing"
   - "Maven"
   - "Developer Tools"
+related_posts:
+  - "eliminating-flaky-tests-to-end-world-hunger"
+  - "eval-score-to-release-decision-harness-evals"
+  - "improving-mavens-dependencyanalyze-or-not"
 ---
 
 I removed one parameter combination from a Jackson Avro test and ran it again. Maven reported seven tests, zero failures, and `BUILD SUCCESS`. Before I removed the row, the same class had run eight tests.

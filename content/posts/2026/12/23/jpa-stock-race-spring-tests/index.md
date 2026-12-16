@@ -1,16 +1,18 @@
 ---
 title: "The JPA stock race your Spring test can hide"
-date: "2026-01-01"
-# updated: "2026-01-02"
+date: "2026-12-23"
 description: "A Spring Boot test shows how JPA dirty checking can oversell stock, why test transactions hide fixtures, and how a conditional update fixes this case."
 authors:
   - "mostafa-tavassoli"
 image: "hero.jpg"
 categories:
   - "Java"
-related_posts: []
-# slug: "override-url-slug"
-# canonical: "https://example.com/original/"
+  - "Spring"
+  - "Databases"
+related_posts:
+  - "paging-dto-projections-spring-data-jpa"
+  - "spring-boot-jpa-vs-jdbc"
+  - "the-transactional-outbox-solves-data-loss-not-operations"
 ---
 
 

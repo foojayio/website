@@ -1,21 +1,18 @@
 ---
 title: "Encrypting Hibernate Fields You Can Still Rotate Later, with Bulla"
-
-date: "2026-01-01"
-
+date: "2027-01-04"
 description: "Seal sensitive JPA entity fields with one annotation, bind each value to its row, and rotate keys without re-encrypting your data."
-
 authors:
   - "james-carman"
-
 image: "bulla-hero.jpg"
-
 categories:
   - "Security"
   - "Databases"
   - "Library"
-
-related_posts: []
+related_posts:
+  - "dpop-what-it-is-how-it-works-and-why-bearer-tokens-arent-enough"
+  - "tiberius-a-security-testing-framework-for-llm-applications-in-java"
+  - "spring-boot-jpa-vs-jdbc"
 ---
 
 Encrypting a database column is the easy part. Living with it is harder. A year later the key has
