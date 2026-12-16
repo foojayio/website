@@ -17,7 +17,7 @@ canonical: "https://www.simplex-software.fr/posts-archive/spring-ai-agent-vs-lan
 
 In December 2026, the Spring team published Spring AI Agent 0.8.0, the first agent API of the Spring AI project. LangChain4j has offered an agent module, `langchain4j-agentic`, for several releases already. Java developers now have two libraries, Spring AI Agent and `langchain4j-agentic`, that build agentic workflows on the Spring Boot runtime. `langchain4j-agentic` additionally runs on Quarkus, Micronaut, Helidon and vanilla Java.
 
-This article compares Spring AI Agent and `langchain4j-agentic` by implementing one agentic workflow twice, once with each framework. Both implementations run on Spring Boot 4.2, call the same local model through Ollama, expose the same REST API and pass the same conformance test suite. The agent library is therefore the single variable of the comparison, and every difference that the article reports is a property of a library. The complete source code of the project is available on GitHub, in the repository [java-ai-agentic-rosetta](https://github.com/nicolasduminil/java-ai-agentic-rosetta).
+This article compares Spring AI Agent and `langchain4j-agentic` by implementing one agentic workflow twice, once with each framework. Both implementations run on Spring Boot 4.2, call the same local model through Ollama, expose the same REST API and pass the same conformance test suite. The differences that the article reports therefore come from the two libraries and from the way each implementation uses them. The complete source code of the project is available on GitHub, in the repository [java-ai-agentic-rosetta](https://github.com/nicolasduminil/java-ai-agentic-rosetta).
 
 The article first defines the vocabulary of agentic workflows. It then presents the use case, the structure of the project and the code shared by both implementations. It explains how each library works and walks through each implementation in detail. It closes with the test suite, the configuration and a discussion of the differences.
 
@@ -46,7 +46,7 @@ The two libraries therefore express a workflow in two different programming mode
 
 The project implements a reviewed product note with human approval. A client asks for a short note about a subject, for example a smart thermostat, and a product code, for example `X100`. The workflow then performs the following steps:
 
-- A *writer agent* drafts a note of at most 80 words. Its instructions require it to call the tool `productSpec` with the product code and to quote the specification token returned by the tool. The tool returns `QX7731` for `X100` and `QX7732` for `X200`. These tokens are arbitrary strings that the model cannot know in advance, so a note that contains the token proves that the writer called the tool and used its result.
+- A *writer agent* drafts a note of at most 80 words. Its instructions require it to call the tool `productSpec` with the product code and to quote the specification token returned by the tool. The tool returns `QX7731` for `X100` and `QX7732` for `X200`. These tokens are arbitrary strings that the model cannot know in advance, and the subjects that the tests send are free of any token, so in the tests a note that contains the token shows that the writer called the tool and used its result.
 - A *reviewer agent* scores the draft from 0 to 10 for clarity and accuracy and writes one sentence of feedback. It answers with structured output that the application converts into a `Review` record.
 - A *review policy* then decides whether the loop stops. It accepts the draft when the draft quotes the specification token and the score reaches a threshold, or when the loop has reached its maximum number of iterations. When the policy rejects the draft, the writer drafts the note again with the feedback of the reviewer.
 - When the loop stops, the run pauses and the service answers the first HTTP request with the draft and the status `AWAITING_APPROVAL`. A person reads the draft and sends a second HTTP request with the decision. The run resumes, records the decision and ends with the status `APPROVED` or `REJECTED`.
@@ -199,7 +199,7 @@ public static boolean isQuotedIn(String draft, String productCode) {
 }
 ```
 
-The method `isQuotedIn` is the grounding check of the project. A draft is grounded when it contains the token that only the tool can provide.
+The method `isQuotedIn` is the grounding check of the project. A draft is grounded when it contains the token that only the tool provides, provided that the subject of the request is free of that token.
 
 ### The review policy
 
@@ -555,7 +555,7 @@ Without a store, the registry keeps registered scopes in its own memory, and a s
 
 ### Structured output and tools
 
-An `@Agent` method that returns a record, such as the reviewer method that returns `Review`, receives structured output from `AiServices`. When the chat model declares the capability `RESPONSE_FORMAT_JSON_SCHEMA`, `AiServices` sends the JSON Schema of the record in a dedicated parameter of the request to the model server. For Ollama this parameter is the field named `format`. In our case, for example, the parameter `format` appears in the response to the request to `/api/chat`. The server then constrains the generation of the model so that the answer conforms to that schema. Otherwise, without the capability RESPONSE_FORMAT_JSON_SCHEMA, there's no such field. Then `AiServices` appends format instructions to the prompt. In our project we declare the capability `RESPONSE_FORMAT_JSON_SCHEMA` so LangChain4j uses the response format of Ollama.
+An `@Agent` method that returns a record, such as the reviewer method that returns `Review`, receives structured output from `AiServices`. When the chat model declares the capability `RESPONSE_FORMAT_JSON_SCHEMA`, `AiServices` sends the JSON Schema of the record in a dedicated parameter of the request to the model server. For Ollama this parameter is the field named `format`. In our case, for example, the parameter `format` appears in the body of the request sent to `/api/chat`. The server then constrains the generation of the model so that the answer conforms to that schema. Otherwise, without the capability RESPONSE_FORMAT_JSON_SCHEMA, there's no such field. Then `AiServices` appends format instructions to the prompt. In our project we declare the capability `RESPONSE_FORMAT_JSON_SCHEMA` so LangChain4j uses the response format of Ollama.
 
 A static method annotated with `@ToolsSupplier` in an agent interface returns the tool objects of the agent, which are instances of classes that declare methods annotated with `@Tool`. Each of these methods becomes a tool that the model may call. In our project, the method `tools` of `ReportWorkflow.Writer` returns an instance of `ProductTools`, whose method `productSpec` is the only tool of the writer. The library calls the method once, when it builds the agent. `AiServices` runs the tool calling loop inside the agent, with a limit of 100 round trips by default, and returns the final text.
 
@@ -780,6 +780,8 @@ public ReportRun decide(String runId, ApprovalRequest approval) {
 The scope answers both error cases. An unknown run has no scope, so the method throws `RunNotFoundException`, which the error handler converts into 404. A run already decided has no pending response under `approval`, so `completePendingResponse` returns false and the method throws `RunAlreadyCompletedException`, which the error handler converts into 409. The library keeps the scope of a completed run, so the scope also provides the draft and the iteration count of the response.
 
 The method `decide(...)` resumes the run by calling the root method `run(...)` again with the run identifier as memory identifier. The library finds the registered scope of that identifier and, as at every call, writes the arguments `subject`, `productCode` and `feedback` into the scope under their names. The method `decide(...)` therefore passes the values that it reads from the scope, so that this write leaves the state of the run unchanged. The library then resumes the sequence at `ApprovalGate`, whose method `ask(...)` now finds the `ApprovalRequest` and returns it, and the sequence completes.
+
+The method `completePendingResponse` replaces the pending response with the `ApprovalRequest` in the scope before the second call to `run`. When that call raises an exception, the scope keeps the `ApprovalRequest`, a repeated decision finds the pending response already completed and receives 409, and the run remains unfinished. A production service would recognize this state and call `run` again, so that `ApprovalGate` finds the stored `ApprovalRequest` and the run completes. This project keeps the simpler method, because `ApprovalGate` is the last step of the sequence and the resumed run calls no model.
 
 ### What happens at run time
 
