@@ -46,7 +46,7 @@ The two libraries therefore express a workflow in two different programming mode
 
 The project implements a reviewed product note with human approval. A client asks for a short note about a subject, for example a smart thermostat, and a product code, for example `X100`. The workflow then performs the following steps:
 
-- A *writer agent* drafts a note of at most 80 words. Its instructions require it to call the tool `productSpec` with the product code and to quote the specification token returned by the tool. The tool returns `QX7731` for `X100` and `QX7732` for `X200`. These tokens are arbitrary strings that the model cannot know in advance, and the subjects that the tests send are free of any token, so in the tests a note that contains the token shows that the writer called the tool and used its result.
+- A *writer agent* drafts a note of at most 80 words. Its instructions require it to call the tool `productSpec` with the product code and to quote the specification token returned by the tool. The tool returns `QX7731` for `X100` and `QX7732` for `X200`. These tokens are arbitrary strings that the model cannot know in advance, and the subjects that the tests send are free of any token, so in the tests a note that contains the token shows that the tool was called during the run and that its result reached the draft. In the Spring AI implementation the reviewer also receives the tool, so the token can reach the draft through the feedback of the reviewer, and the check therefore leaves open which agent called the tool.
 - A *reviewer agent* scores the draft from 0 to 10 for clarity and accuracy and writes one sentence of feedback. It answers with structured output that the application converts into a `Review` record.
 - A *review policy* then decides whether the loop stops. It accepts the draft when the draft quotes the specification token and the score reaches a threshold, or when the loop has reached its maximum number of iterations. When the policy rejects the draft, the writer drafts the note again with the feedback of the reviewer.
 - When the loop stops, the run pauses and the service answers the first HTTP request with the draft and the status `AWAITING_APPROVAL`. A person reads the draft and sends a second HTTP request with the decision. The run resumes, records the decision and ends with the status `APPROVED` or `REJECTED`.
@@ -199,7 +199,7 @@ public static boolean isQuotedIn(String draft, String productCode) {
 }
 ```
 
-The method `isQuotedIn` is the grounding check of the project. A draft is grounded when it contains the token that only the tool provides, provided that the subject of the request is free of that token.
+The method `isQuotedIn` is the grounding check of the project. A draft is grounded when it contains the token that only the tool provides, provided that the subject of the request is free of that token. A grounded draft therefore carries a result of the tool, whichever agent called it.
 
 ### The review policy
 
