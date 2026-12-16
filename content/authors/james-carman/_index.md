@@ -9,4 +9,6 @@ bio: "James Carman has been writing Java since 1997. Based in Cincinnati, Ohio, 
 description: ""
 
 github: "https://github.com/jwcarman"
+dailydev: "https://daily.dev/jwcarman"
+twitter: "https://x.com/jwcarman"
 ---
