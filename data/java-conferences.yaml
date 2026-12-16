@@ -1014,6 +1014,7 @@
   city: Seoul
   country: South Korea
   cfp_url: https://docs.google.com/forms/d/e/1FAIpQLSf3h27blnyEaWfL9VgLUKcJw9_I3aPYJ283QtoNQWg733NqWw/viewform
+  cfp_closes: '2026-12-15'
 - slug: devoxx-france-2027
   name: Devoxx France
   url: https://www.devoxx.fr/en
