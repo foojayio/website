@@ -1,6 +1,6 @@
 ---
 title: "What does one thread split?"
-date: "2026-01-01"
+date: "2026-12-30"
 description: "Two tasks at once, but on one thread. What did we actually split? An experiment with TickSnick reports, and where it bites: long tails and deadlocks."
 authors:
   - "andrey-minogin"
