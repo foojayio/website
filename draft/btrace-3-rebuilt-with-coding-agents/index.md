@@ -1,5 +1,5 @@
 ---
-title: "BTrace 3.0: I rebuilt a 17-year-old JVM tracer with coding agents, then handed it to them"
+title: "BTrace 3.0: a 17-year-old JVM tracer, rebuilt with coding agents and now driven by them"
 date: "2026-12-18"
 description: "BTrace 3.0 traces a live JVM with one line, and was built mostly with coding agents. How the guardrails worked, and how agents now drive it over MCP."
 authors:
