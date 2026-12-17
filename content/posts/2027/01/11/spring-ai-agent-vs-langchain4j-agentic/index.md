@@ -1,6 +1,6 @@
 ---
 title: "Agentic Workflows in Java: Spring AI Agent vs LangChain4j Agentic"
-date: "2026-01-01"
+date: "2027-01-11"
 description: "Spring AI Agent and LangChain4j agentic implement the same reviewed workflow with human approval on Spring Boot 4.2, held to one shared test suite."
 authors:
   - "nicolas-duminil"
@@ -12,6 +12,8 @@ categories:
   - "Java"
 related_posts:
   - "spring-ai-langchain4j-three-stacks-one-test"
+  - "building-an-agentic-warehouse-management-system-part-2-java-and-spring-ai"
+  - "building-token-budgets-for-spring-ai-the-problems-i-didnt-expect"
 canonical: "https://www.simplex-software.fr/posts-archive/spring-ai-agent-vs-langchain4j-agentic/"
 ---
 
@@ -53,7 +55,9 @@ The project implements a reviewed product note with human approval. A client ask
 
 The following sequence diagram shows the two HTTP requests and the steps that each request triggers. The diagram is independent of the agent library.
 
-![The use case: a reviewed product note with human approval](01-use-case.png)
+{{< gallery cols="1" >}}
+01-use-case.png | The use case: a reviewed product note with human approval
+{{< /gallery >}}
 
 The REST API consists of two endpoints:
 
@@ -76,7 +80,9 @@ The module `agentic-common` holds everything that is independent of the agent li
 
 The module `agentic-spring-ai-boot` implements `ReportService` with Spring AI Agent. The module `agentic-langchain4j-boot` implements `ReportService` with `langchain4j-agentic`. Each implementation module is a Spring Boot application that scans the package of the shared module, so that the shared controller and error handler serve both implementations.
 
-![The modules of the project](02-module-layout.png)
+{{< gallery cols="1" >}}
+02-module-layout.png | The modules of the project
+{{< /gallery >}}
 
 This layout follows a method called the Rosetta method, after the Rosetta Stone, which carries the same text in three scripts. One use case, one contract and one test suite are implemented with several libraries. Because the contract and the tests are shared, the implementations are comparable line by line, and a test that passes on both implementations demonstrates that both libraries fulfil the same contract.
 
@@ -433,7 +439,9 @@ The method `tools` of the agent builder registers the `@Tool` methods of the bea
 
 The following diagram shows the graph.
 
-![The graph of the Spring AI Agent implementation](03-spring-ai-graph.png)
+{{< gallery cols="1" >}}
+03-spring-ai-graph.png | The graph of the Spring AI Agent implementation
+{{< /gallery >}}
 
 ### Starting a run
 
@@ -499,7 +507,9 @@ The method `replace(runId, pending, decided)` of `ConcurrentHashMap` replaces th
 
 The following sequence diagram shows both requests on the Spring AI Agent side. During the first request, `CheckpointFeature` saves a checkpoint after each execution of `write` and `review`. The interrupt node throws its exception, and the last checkpoint is the one written after `review`. During the second request, the feature loads that checkpoint, the walker evaluates the outgoing edges of `review` again with the restored `Note`, and the interrupt node consumes the decision. The resumed run calls the model zero times.
 
-![The run time behaviour of the Spring AI Agent implementation](04-spring-ai-runtime.png)
+{{< gallery cols="1" >}}
+04-spring-ai-runtime.png | The run time behaviour of the Spring AI Agent implementation
+{{< /gallery >}}
 
 When the walker evaluates the outgoing edges of `review` again, it calls the policy predicate again. The predicate depends only on the restored `Note` and the configuration, so it returns the same answer as before the pause, and the walker reaches `approval` again.
 
@@ -653,7 +663,9 @@ The class `SuspendedResponse` belongs to the package `dev.langchain4j.agentic.in
 
 The following diagram shows the structure of the workflow and the values that the agents exchange through the scope.
 
-![The workflow of the LangChain4j agentic implementation](05-langchain4j-workflow.png)
+{{< gallery cols="1" >}}
+05-langchain4j-workflow.png | The workflow of the LangChain4j agentic implementation
+{{< /gallery >}}
 
 ### The exit condition
 
@@ -787,7 +799,9 @@ The method `completePendingResponse` replaces the pending response with the `App
 
 The following sequence diagram shows both requests on the LangChain4j agentic side. During the first request, the loop runs the writer and the reviewer, the exit condition decides after each iteration, and the approval step suspends the run. During the second request, the library continues at the approval step, and the resumed run calls the model zero times.
 
-![The run time behaviour of the LangChain4j agentic implementation](06-langchain4j-runtime.png)
+{{< gallery cols="1" >}}
+06-langchain4j-runtime.png | The run time behaviour of the LangChain4j agentic implementation
+{{< /gallery >}}
 
 ## Configuration
 
