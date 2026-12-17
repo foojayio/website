@@ -7,6 +7,7 @@ authors:
 image: "header-card.jpg"
 categories:
   - "Java Core"
+  - "JVM"
 related_posts:
   - "boxlang-ai-deep-dive-part-6-of-7-memory-systems-rag-building-ai-that-remembers"
   - "fantastic-jvms-and-where-to-find-them"

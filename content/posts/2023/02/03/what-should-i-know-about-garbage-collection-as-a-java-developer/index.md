@@ -9,6 +9,7 @@ image: "2022-Nov-Performance-GarbageCollection-hero-1024x576-1.jpeg"
 categories:
   - "Java Core"
   - "Performance"
+  - "JVM"
 related_posts:
   - "analyzing-and-tuning-warm-up-of-the-jvm-with-azul-zulu-prime-builds-of-openjdk"
   - "debugging-ram-detect-fix-memory-leaks-in-managed-languages-heap-deep-dive-part-2"

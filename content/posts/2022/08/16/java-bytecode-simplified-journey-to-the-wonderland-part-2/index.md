@@ -7,6 +7,7 @@ authors:
 image: "icon256x256.png"
 categories:
   - "Java Core"
+  - "JVM"
 related_posts:
   - "java-bytecode-simplified-journey-to-the-wonderland-part-1"
   - "what-is-jvm-bytecode"

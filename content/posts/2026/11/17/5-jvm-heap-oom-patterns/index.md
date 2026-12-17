@@ -3,7 +3,7 @@ title: "5 JVM Heap OOM Patterns You Can Reproduce on Your Laptop"
 date: "2026-11-17"
 description: "Five real out-of-memory scenarios across G1, ZGC, and Shenandoah — each with a reproducer script, diagnosis walkthrough, and fix."
 authors: ["amit-sonar"]
-categories: ["Java Core", "Performance"]
+categories: ["Java Core", "Performance", "JVM"]
 image: "preview.jpg"
 related_posts:
   - "jvm-on-unikernel-nanos-gc-trade-offs-and-heap-uncommit"

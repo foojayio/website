@@ -9,6 +9,7 @@ categories:
   - "Kubernetes"
   - "Performance"
   - "OpenJDK"
+  - "JVM"
 related_posts:
   - "java-pod-oomkilled-kubernetes-half-empty-heap"
   - "how-one-large-java-fleet-enabled-transparent-huge-pages-without-the-memory-bloat"

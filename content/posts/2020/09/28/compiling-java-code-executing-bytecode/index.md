@@ -7,6 +7,7 @@ authors:
 image: "SumNumbers.class.png"
 categories:
   - "Performance"
+  - "JVM"
 related_posts:
 ---
 

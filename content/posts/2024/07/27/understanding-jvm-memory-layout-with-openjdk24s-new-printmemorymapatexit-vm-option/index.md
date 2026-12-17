@@ -7,6 +7,7 @@ authors:
 image: "PrintMemoryMapAtExit.jpg"
 categories:
   - "Java Core"
+  - "JVM"
 related_posts:
   - "foojay-podcast-23"
   - "breaking-the-code-how-chris-newland-is-changing-the-game-in-jvm-performance"

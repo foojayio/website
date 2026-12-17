@@ -8,6 +8,7 @@ image: "java4shell-jvm.jpg"
 categories:
   - "Security"
   - "Java Core"
+  - "JVM"
 related_posts:
   - "java4shell-cve-2026-114938-what-it-is-who-is-affected-and-what-to-do-now"
   - "which-java-build-are-you-running"

@@ -7,6 +7,7 @@ authors:
 image: "header-card.jpg"
 categories:
   - "JEPs"
+  - "JVM"
 related_posts:
   - "your-tls-stack-is-lying-about-zero-copy"
   - "banned-threadlocal-java-scoped-values"

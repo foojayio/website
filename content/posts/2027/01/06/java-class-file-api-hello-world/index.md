@@ -1,6 +1,6 @@
 ---
 title: "Java Class-File API Hello World"
-date: "2026-01-01"
+date: "2027-01-06"
 description: "Generate a runnable HelloWorld.class without javac, read it back, then translate it to another language, using the Class-File API that ships with the JDK."
 authors:
   - "james-hamilton"

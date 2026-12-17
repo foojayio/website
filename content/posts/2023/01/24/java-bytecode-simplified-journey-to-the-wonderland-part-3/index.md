@@ -7,6 +7,7 @@ authors:
 image: "header-card.jpg"
 categories:
   - "Java Core"
+  - "JVM"
 related_posts:
   - "java-bytecode-simplified-journey-to-the-wonderland-part-2"
   - "java-bytecode-simplified-journey-to-the-wonderland-part-1"

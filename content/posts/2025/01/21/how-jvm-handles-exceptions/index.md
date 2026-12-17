@@ -8,6 +8,7 @@ authors:
 image: "try-catch-finally-700x506-1.png"
 categories:
   - "Java Core"
+  - "JVM"
 related_posts:
   - "foojay-podcast-64"
   - "understanding-jvm-memory-layout-with-openjdk24s-new-printmemorymapatexit-vm-option"

@@ -8,6 +8,7 @@ authors:
 image: "cover_large-2.jpg"
 categories:
   - "Java Core"
+  - "JVM"
 related_posts:
 ---
 

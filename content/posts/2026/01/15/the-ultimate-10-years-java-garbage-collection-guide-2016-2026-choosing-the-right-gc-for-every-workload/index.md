@@ -7,6 +7,7 @@ authors:
 image: "Gemini_Generated_Image_pa4tufpa4tufpa4t-1024x559.jpg"
 categories:
   - "Java Core"
+  - "JVM"
 related_posts:
   - "optimizing-the-garbage-collector-when-migrating-cloud-workloads"
   - "boxlang-1-15-0-released-blazing-fast-strings-runtime-portability-and-much-more"

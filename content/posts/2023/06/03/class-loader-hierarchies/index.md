@@ -7,6 +7,7 @@ authors:
 image: "classloaderhierarchies.png"
 categories:
   - "Java Core"
+  - "JVM"
 related_posts:
   - "a-short-primer-on-java-debugging-internals"
   - "ap-loader-a-new-way-to-use-and-embed-async-profiler"

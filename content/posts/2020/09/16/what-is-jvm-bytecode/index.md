@@ -7,6 +7,7 @@ authors:
 image: "header-card.jpg"
 categories:
   - "Performance"
+  - "JVM"
 related_posts:
   - "boxlang-1-15-0-released-blazing-fast-strings-runtime-portability-and-much-more"
   - "boxlang-v1-13-0-compatibility-concurrency-and-formatter-maturity"

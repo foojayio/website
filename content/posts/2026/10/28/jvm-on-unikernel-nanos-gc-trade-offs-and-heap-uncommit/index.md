@@ -8,6 +8,7 @@ image: "cover.jpg"
 categories:
   - "OpenJDK"
   - "Performance"
+  - "JVM"
 related_posts:
   - "unikernel-profiling-and-troubleshooting-jvm-on-nanos-unikernel"
   - "aws-nitro-and-cpu-graviton-meets-unikernels"

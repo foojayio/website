@@ -7,6 +7,7 @@ authors:
 image: "Screenshot-2026-07-09-at-15.41.30.jpg"
 categories:
   - "Performance"
+  - "JVM"
 related_posts:
 ---
 

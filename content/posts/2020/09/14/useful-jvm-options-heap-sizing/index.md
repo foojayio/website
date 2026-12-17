@@ -8,6 +8,7 @@ authors:
 image: "header-card.jpg"
 categories:
   - "Performance"
+  - "JVM"
 related_posts:
 ---
 
