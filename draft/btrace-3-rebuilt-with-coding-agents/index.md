@@ -19,6 +19,8 @@ You have a production JVM you'd rather not restart, and you want to know which m
 btrace -n 'com.myapp.**::* @return if duration>100ms { print method, duration }' <pid>
 ```
 
+`com.myapp.**::*` matches every method of every class in `com.myapp` and its subpackages. `@return` runs the probe when a method returns, `if duration>100ms` keeps only the slow calls, and `print method, duration` prints the method and how long it took.
+
 BTrace attaches through the Attach API, rewrites the matching methods to call your probe, and prints the answer as requests come in. Press Ctrl-C and the probe is removed and the original bytecode restored.
 
 BTrace has done this since 2008, when A. Sundararajan wrote the first version at Sun Microsystems. I was at Sun too, and joined the project the minute I saw his first demo. Version 3.0, released on December 17, 2026, is the largest release in its history. Most of it was written with coding agents. Coding agents can now also run BTrace themselves, inside limits set by whoever starts the JVM.
@@ -35,11 +37,11 @@ Because probes are restricted this way, anything richer lives in extensions. An 
 
 3.0 ships as one jar instead of three, with DEB and RPM packages and container images. BTrace's own usage telemetry is off unless you turn it on, and even then it's one startup event with the Java, OS and BTrace versions and no application data.
 
-The license changed too. 3.x is Apache 2.0; 2.x stays GPLv2 with the Classpath Exception. 3.x is a substantial rewrite, and I am an author of every file in it. Apache 2.0 is friendlier to contributors, and three outside contributions arrived recently, more than in the previous ten years.
+The license changed too. 3.x is Apache 2.0; 2.x stays GPLv2 with the Classpath Exception. 3.x is a substantial rewrite, and I am an author of every file in it. Apache 2.0 is friendlier to contributors. Since the first 3.0 release candidate, as many outside contributions have arrived as in the ten years before it.
 
 ## How one person shipped it
 
-I'm BTrace's only maintainer. Until very recently, three or four other people had contributed, most of them a commit or two. Between 2.2.6 and 3.0 there were 583 commits. 251 of them were co-authored by Claude, the first in December 2025.
+I'm BTrace's only maintainer. In the ten years before 3.0, three or four other people contributed, most of them a commit or two. Between 2.2.6 and 3.0 there were 583 commits. 251 of them were co-authored by Claude, the first in December 2025.
 
 Agents turned out to be very good at volume a sole maintainer can't produce: a second instrumentation backend, a binary protocol with V1 fallback, migration tooling. They don't decide what must never happen. Writing those rules down and turning them into deterministic checks, guardrail scripts and tests that fail the build, was most of my work. No model judges another model's output.
 
