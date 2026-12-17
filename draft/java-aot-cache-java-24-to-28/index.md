@@ -29,7 +29,7 @@ The following table lists the JEPs, version by version, with what each of them c
 | Java 24 | [JEP 483](https://openjdk.org/jeps/483) | The cache stores the classes in loaded and linked form. |
 | Java 25 | [JEP 514](https://openjdk.org/jeps/514) | One command creates the cache instead of two. |
 | Java 25 | [JEP 515](https://openjdk.org/jeps/515) | The cache also stores the method profiles. |
-| Java 26 | [JEP 516](https://openjdk.org/jeps/516) | The cache works with any garbage collector. |
+| Java 26 | [JEP 516](https://openjdk.org/jeps/516) | The cache can be stored in a format that works with any garbage collector. |
 | Java 28 | [JEP 544](https://openjdk.org/jeps/544) | The cache also stores native code compiled by C1 and C2. |
 
 Java 28 is scheduled for release on March 9, 2027; JEP 544 is already integrated into the early-access builds.
@@ -96,7 +96,7 @@ If you want to see all measurements and the place in the HotSpot source code whe
 
 Besides the classes, the AOT cache also contains Java objects – for example, the `Class` objects of the cached classes and the strings they refer to. Up to Java 25, it stored these objects exactly in the format in which the garbage collector places them on the heap, and the JVM mapped the cache file directly into the heap. That only works if the format matches the garbage collector – a cache created with G1, the Serial GC, or the Parallel GC could not be used with ZGC, and vice versa.
 
-[JEP 516](https://openjdk.org/jeps/516) adds a GC-independent format: the JVM reads the objects one by one from the file and builds them on the heap in the format of the current garbage collector. This costs a little more time at startup, but the AOT cache now works with any garbage collector, including ZGC.
+[JEP 516](https://openjdk.org/jeps/516) adds a second, GC-independent format: the JVM reads the objects one by one from the file and builds them on the heap in the format of the current garbage collector. This costs a little more time at startup, but a cache in this format works with any garbage collector, including ZGC. The JVM writes it automatically if the training run does not use compressed oops – for example, with ZGC or a heap larger than 32 GB. A cache from a training run with G1 and a smaller heap keeps the mappable format, and ZGC cannot use its objects; the diagnostic option `-XX:+AOTStreamableObjects` forces the GC-independent format.
 
 How the two formats differ in detail is shown in the article [Java 26 Features](https://www.happycoders.eu/java/java-26-features/#ahead-of-time-object-caching-with-any-gc--jep-516).
 
