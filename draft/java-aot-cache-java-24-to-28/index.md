@@ -52,7 +52,7 @@ In the production run, you pass the cache file to the JVM:
 java -XX:AOTCache=AotTest.aot -cp AotTest.jar AotTest
 ```
 
-These two commands produce every layer of the cache: on Java 25, they also store the method profiles, and on Java 28 also the native code – without an additional option.
+These two commands produce every layer of the cache: on Java 25, they also store the method profiles, and on Java 28 also the native code (on x64 and AArch64) – without an additional option.
 
 On Java 24, creating the cache still takes two commands: the training run writes the so-called _AOT configuration_, an intermediate file, and a second command creates the cache from it:
 
@@ -102,7 +102,7 @@ How the two formats differ in detail is shown in the article [Java 26 Features](
 
 ## Java 28: Native Code
 
-With [JEP 544](https://openjdk.org/jeps/544), C1 and C2 compile the methods that ran frequently in the training run when the cache is created – C2 the hottest ones, C1 those that were warm but not hot – and the JVM stores this machine code in the cache. The JEP calls it _AOT code_. You do not need a new option for it: the JVM generates the AOT code by default.
+With [JEP 544](https://openjdk.org/jeps/544), C1 and C2 compile the methods that ran frequently in the training run when the cache is created – C2 the hottest ones, C1 those that were warm but not hot – and the JVM stores this machine code in the cache. The JEP calls it _AOT code_. You do not need a new option for it: the JVM generates the AOT code by default – on x64 and AArch64, the two architectures JEP 544 supports so far.
 
 In my example program, the AOT code brings the largest gain at startup. With the early-access build 28-ea+26, the first round of `AotCompile` takes 514 milliseconds without a cache, 483 ms with a cache without AOT code, and 254 ms with AOT code – 51% less than without a cache. The following chart shows the first 40 rounds of all three variants:
 
