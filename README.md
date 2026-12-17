@@ -56,8 +56,7 @@ A few things worth knowing before you start:
    a minute rather than after review. A maintainer then moves your folder into
    `content/posts/` and it is live.
 
-Ask for write access in the [Foojay Slack](https://foojay.io/today/join-slack-com-t-foojay-signup/) or fork this repo. If a pull request is not your thing at
-all, the guide below covers sending a zip instead.
+Ask for write access in the [Foojay Slack](https://foojay.io/today/join-slack-com-t-foojay-signup/) or fork this repo.
 
 > **📖 Full walkthrough:
 > [How To Submit Your Next Article On Foojay.io](https://foojay.io/today/how-to-submit-your-next-article-on-foojay-io/)**

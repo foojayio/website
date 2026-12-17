@@ -2,7 +2,7 @@
 title: "How To Submit Your Next Article On Foojay.io"
 date: "2022-05-03T18:32:09+00:00"
 updated: "2026-10-29T00:00:00+00:00"
-description: "The complete guide to publishing your article on Foojay.io: prepare a content folder from the template, add your images, and submit it by pull request or email."
+description: "The complete guide to publishing your article on Foojay.io: prepare a content folder from the template, add your images, and submit it by pull request."
 authors:
   - "bazlur-rahman"
   - "frankdelporte"
@@ -87,7 +87,7 @@ In order of preference:
 
 ### Option 1 — Pull request (direct access)
 
-If you have write access to the repository, create your folder under **`draft/your-slug/`**, commit it, and open a pull request. A maintainer reviews it and moves it into place. If you'd like this access, just ask — mention it in your first pull request or in an email to us.
+If you have write access to the repository, create your folder under **`draft/your-slug/`**, commit it, and open a pull request. A maintainer reviews it and moves it into place. If you'd like this access, just ask — mention it in your first pull request or ask in the [Foojay Slack](https://foojay.io/today/join-slack-com-t-foojay-signup/).
 
 You don't need the full 2 GB clone either. Download only the folders an article touches, and push your branch straight to the repository:
 
@@ -145,10 +145,6 @@ git push -u origin my-article
 ```
 
 GitHub prints a link in the output of the push to open the pull request. If you are adding an author profile, `git add content/authors/<your-slug>` as well. Because only some folders are checked out, you cannot run `hugo server` from this clone, which is fine since the pull request check builds the site for you.
-
-### Option 3 — Email us a zip
-
-Not comfortable with Git? No problem. **Zip up your article folder** (the `index.md` and its images) and email it to [hello@foojay.io](mailto:hello@foojay.io). We'll take care of the rest.
 
 ## Code of Conduct
 
