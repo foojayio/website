@@ -198,7 +198,7 @@ Since our Hello World program is very simple we’ll just need a few instruction
 
 A Java virtual machine is a stack-based machine: many of the instructions deal with pushing and popping from the operand stack. For example, the instruction *ldc* is used to load a constant onto the stack and the invoke instructions will pop their operands from the stack.
 
-In order to execute an instance method, such as [*println*](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/io/PrintStream.html#println(java.lang.Object)), we can use the *invokevirtual* instruction. The first value *invokevirtual* takes from the operand stack is a reference to the instance on which the method will be called: in our case a reference to *System.out*. The *System.out* instance and the string “Hello World” will be popped from the stack and the method will be executed.
+In order to execute an instance method, such as [*println*](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/io/PrintStream.html#println(java.lang.Object)), we can use the *invokevirtual* instruction. The first operand for *invokevirtual* is a reference to the instance on which the method will be called: in our case a reference to *System.out*. The *System.out* instance and the string “Hello World” will be popped from the stack and the method will be executed.
 
 In total, for our Hello World program, we’ll need 4 different bytecode instructions:
 
@@ -228,6 +228,8 @@ The final parameter of [withMethodBody](https://docs.oracle.com/en/java/javase/2
 As we learnt in the previous section we’ll need to generate four instructions: *getstatic*, *ldc*, *invokevirtual* and *return*. The [CodeBuilder](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/classfile/CodeBuilder.html "CodeBuilder class documentation") instruction methods closely resemble the JVM instruction set, so our code snippet to print “Hello World” uses 4 methods with familiar names to generate the *getstatic*, *ldc*, *invokevirtual*, and *return* instructions:
 
 ```java
+import static java.lang.classfile.ClassFile.*;
+
 ClassFile.of().buildTo(Path.of("HelloWorld.class"),
     ClassDesc.of("HelloWorld"),
     classBuilder -> classBuilder.withMethodBody(
@@ -436,6 +438,7 @@ That's it! You can now use the HelloWorldTranslator on any class file and it wil
 $ javac HelloWorld.java
 $ java HelloWorld
 Hello World
+$ mkdir original && cp HelloWorld.class original/
 $ javac HelloWorldTranslator.java
 $ java HelloWorldTranslator HelloWorld.class "Hallo Wereld"
 $ java HelloWorld
