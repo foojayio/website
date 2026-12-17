@@ -43,13 +43,13 @@ The license changed too. 3.x is Apache 2.0; 2.x stays GPLv2 with the Classpath E
 
 I'm BTrace's only maintainer. In the ten years before 3.0, three or four other people contributed, most of them a commit or two. Between 2.2.6 and 3.0 there were 583 commits. 251 of them were co-authored by Claude, the first in December 2025.
 
-Agents turned out to be very good at volume a sole maintainer can't produce: a second instrumentation backend, a binary protocol with V1 fallback, migration tooling. What they don't decide is what BTrace must never do, such as fail open or corrupt the target JVM. I decide that, and turning those rules into deterministic checks, guardrail scripts and tests that fail the build was most of my work. None of these checks relies on one model reviewing another model's output.
+Before agents, changes like a second instrumentation backend, a binary protocol with V1 fallback or the migration tooling were too big for the time I could give BTrace on my own. With agents doing most of the writing, they became possible. My time went into deciding what BTrace must never do, such as quietly skip a probe it couldn't install, or break the application it is attached to, and turning each of those rules into something that fails the build: a guardrail script or a test. These checks are deterministic. None of them relies on one model reviewing another model's output.
 
 BTrace runs inside other people's JVMs, often in production, and rewrites their bytecode, so a bug can break the application it is attached to. The agents work under rules written in `AGENTS.md` at the root of the repository:
 
 - A new test or CI gate must fail before it counts. It is run against the unfixed code, or against input it must reject, and the failure must be the expected one. A check that cannot fail reports success whatever the code does.
 - Any change that crosses the client, agent and target-JVM boundary needs an end-to-end test with a real target JVM. Unit tests are not a substitute.
-- BTrace must never fail open: a dropped handler, a failed transform or an ignored option is reported to the client, never silently swallowed. This is one of the project's design principles, and each principle names the script or test that enforces it, or says that none does and it is a judgment call.
+- BTrace must never fail silently. If a probe can't be installed, a class can't be instrumented or an option is ignored, the user is told, never left guessing. This is one of the project's design principles, and each principle names the script or test that enforces it, or says that none does and it is a judgment call.
 - A QE harness feeds BTrace malformed and extreme CLI and agent arguments on every CI run. It checks five invariants: no crash, no hang, no corrupted target, BTrace still usable afterwards, and a clear message instead of a stack trace.
 - In the harness's exploratory mode, agents work as QA engineers: they research new ways to break BTrace, write and validate the cases, and log every idea, kept or rejected, so nothing is tried twice.
 - Parity tests instrument the same probes with ASM and with the ClassFile API and compare the results.
