@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 574" width="720" height="574" role="img">
+<title>The structure of a Java class file</title>
+<style>
+.t{font:13px ui-monospace,Menlo,Consolas,monospace;fill:#6b7a90}
+.n{font:bold 15px ui-monospace,Menlo,Consolas,monospace;fill:#1a2b4c}
+.d{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#2d3748}
+.h{font:bold 18px ui-monospace,Menlo,Consolas,monospace;fill:#ffffff}
+</style>
+<defs><clipPath id="page"><path d="M20 16 H668 L700 48 V558 H20 Z"/></clipPath></defs>
+<g clip-path="url(#page)">
+<rect x="20" y="16" width="680" height="52" fill="#1a2b4c"/>
+<text x="40" y="49" class="h">HelloWorld.class</text>
+<rect x="20" y="68" width="680" height="64" fill="#eef3ff"/>
+<text x="40" y="105.0" class="t">u4</text><text x="170" y="105.0" class="n">magic</text>
+<text x="340" y="94.0" class="d">The magic number 0xCAFEBABE used to identify</text>
+<text x="340" y="116.0" class="d">the file as a Java class file</text>
+<rect x="20" y="132" width="680" height="64" fill="#ffffff"/>
+<line x1="20" y1="132" x2="700" y2="132" stroke="#c9d3e6"/>
+<text x="40" y="158.0" class="t">u2</text><text x="170" y="158.0" class="n">minor_version</text>
+<text x="40" y="180.0" class="t">u2</text><text x="170" y="180.0" class="n">major_version</text>
+<text x="340" y="169.0" class="d">The major and minor version of the class file</text>
+<rect x="20" y="196" width="680" height="64" fill="#eef3ff"/>
+<line x1="20" y1="196" x2="700" y2="196" stroke="#c9d3e6"/>
+<text x="40" y="233.0" class="t">cp_info</text><text x="170" y="233.0" class="n">constant_pool[]</text>
+<text x="340" y="222.0" class="d">A constant pool containing all the literal</text>
+<text x="340" y="244.0" class="d">constants used within the class file</text>
+<rect x="20" y="260" width="680" height="64" fill="#ffffff"/>
+<line x1="20" y1="260" x2="700" y2="260" stroke="#c9d3e6"/>
+<text x="40" y="297.0" class="t">u2</text><text x="170" y="297.0" class="n">access_flags</text>
+<text x="340" y="286.0" class="d">Access flags indicating whether the class is</text>
+<text x="340" y="308.0" class="d">public, abstract etc</text>
+<rect x="20" y="324" width="680" height="64" fill="#eef3ff"/>
+<line x1="20" y1="324" x2="700" y2="324" stroke="#c9d3e6"/>
+<text x="40" y="350.0" class="t">u2</text><text x="170" y="350.0" class="n">this_class</text>
+<text x="40" y="372.0" class="t">u2</text><text x="170" y="372.0" class="n">super_class</text>
+<text x="340" y="361.0" class="d">The name of the class and its superclass</text>
+<rect x="20" y="388" width="680" height="64" fill="#ffffff"/>
+<line x1="20" y1="388" x2="700" y2="388" stroke="#c9d3e6"/>
+<text x="40" y="425.0" class="t">u2</text><text x="170" y="425.0" class="n">interfaces[]</text>
+<text x="340" y="414.0" class="d">The list of interfaces implemented by the</text>
+<text x="340" y="436.0" class="d">class</text>
+<rect x="20" y="452" width="680" height="64" fill="#eef3ff"/>
+<line x1="20" y1="452" x2="700" y2="452" stroke="#c9d3e6"/>
+<text x="40" y="478.0" class="t">field_info</text><text x="170" y="478.0" class="n">fields[]</text>
+<text x="40" y="500.0" class="t">method_info</text><text x="170" y="500.0" class="n">methods[]</text>
+<text x="340" y="489.0" class="d">Fields and methods</text>
+<rect x="20" y="516" width="680" height="42" fill="#ffffff"/>
+<line x1="20" y1="516" x2="700" y2="516" stroke="#c9d3e6"/>
+<text x="40" y="542.0" class="t">attribute_info</text><text x="170" y="542.0" class="n">attributes[]</text>
+<text x="340" y="542.0" class="d">Attributes</text>
+</g>
+<path d="M20 16 H668 L700 48 V558 H20 Z" fill="none" stroke="#1a2b4c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M668 16 V48 H700 Z" fill="#c9d3e6" stroke="#1a2b4c" stroke-width="2" stroke-linejoin="round"/>
+</svg>
