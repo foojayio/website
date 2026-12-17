@@ -37,7 +37,7 @@ Because probes are restricted this way, anything richer lives in extensions. An 
 
 3.0 ships as one jar instead of three, with DEB and RPM packages and container images. BTrace's own usage telemetry is off unless you turn it on, and even then it's one startup event with the Java, OS and BTrace versions and no application data.
 
-The license changed too. 3.x is Apache 2.0; 2.x stays GPLv2 with the Classpath Exception. 3.x is a substantial rewrite, and I am an author of every file in it. Apache 2.0 is friendlier to contributors. Since the first 3.0 release candidate, as many outside contributions have arrived as in the ten years before it.
+The license changed too. 3.x is Apache 2.0; 2.x stays GPLv2 with the Classpath Exception. Apache 2.0 is friendlier to contributors. Since the first 3.0 release candidate, as many outside contributions have arrived as in the ten years before it.
 
 ## How one person shipped it
 
