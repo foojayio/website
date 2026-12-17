@@ -1,6 +1,6 @@
 ---
 title: "BTrace 3.0: an 18-year-old JVM tracer, rebuilt with coding agents and now driven by them"
-date: "2026-12-18"
+date: "2026-12-17"
 description: "BTrace 3.0 traces a live JVM with a one-line probe. Most of it was written with coding agents, and agents can now run it over MCP inside limits you set."
 authors:
   - "jaroslav-bachorik"
@@ -10,7 +10,10 @@ categories:
   - "Observability"
   - "JVM"
   - "AI"
-related_posts: []
+related_posts:
+  - "the-148-ms-was-waiting-not-work"
+  - "ahead-of-time-method-profiling"
+  - "your-java-app-is-full-of-zombies"
 ---
 
 You have a production JVM you'd rather not restart, and you want to know which methods in `com.myapp` take longer than 100 ms. With BTrace 3.0 that is one line:
