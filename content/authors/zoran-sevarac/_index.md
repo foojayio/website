@@ -6,7 +6,7 @@ bio: "Zoran is an artificial intelligence software developer, entrepreneur, Java
 bluesky: ""
 mastodon: ""
 linkedin: "https://www.linkedin.com/in/zoran-sevarac-phd-49a9a411/"
-github: ""
+github: "https://github.com/sevarac"
 youtube: ""
 website: "https://x.com/zsevarac"
 ---
