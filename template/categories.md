@@ -68,6 +68,7 @@ frontmatter.
 - jOOQ
 - JShell
 - JUGs
+- JVM
 - Kafka
 - Kotlin
 - Kubernetes
