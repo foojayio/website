@@ -99,5 +99,6 @@ Upgrading from 2.x: rename `org.openjdk.btrace` to `io.btrace` in sources (`scri
 - [BTrace 3.0.0 release notes](https://github.com/btraceio/btrace/releases/tag/v3.0.0)
 - [btrace-observability MCP plugin](https://github.com/btraceio/agent-plugins)
 - [Migration guide from 2.x to 3.0](https://github.com/btraceio/btrace/blob/v3.0.0/docs/Migration-2.x-to-3.0.md)
+- [My BTrace 3.0.0 release announcement](https://jbachorik.github.io/posts/btrace-3-0-0-released)
 
 If it breaks, [tell me in the BTrace issue tracker](https://github.com/btraceio/btrace/issues).
