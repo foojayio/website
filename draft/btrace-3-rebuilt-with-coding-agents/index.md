@@ -23,7 +23,7 @@ BTrace attaches through the Attach API, rewrites the matching methods to call yo
 
 Since JDK 21 the JVM prints a warning when an agent is loaded at runtime, and OpenJDK plans to disallow it by default in a future release. Add `-XX:+EnableDynamicAgentLoading` to your launch scripts now, or start the JVM in BTrace's prepared mode (`-javaagent:btrace.jar=port=0`), and attaching keeps working. If the JVM refuses, BTrace tells you which of the two to set.
 
-BTrace has done this since 2008, when A. Sundararajan wrote the first version. Version 3.0, released on December 17, 2026, is the largest release in its history. Most of it was written with coding agents, and coding agents can now drive it.
+BTrace has done this since 2008, when A. Sundararajan wrote the first version at Sun Microsystems. Version 3.0, released on December 17, 2026, is the largest release in its history. Most of it was written with coding agents, and coding agents can now drive it.
 
 ## What is new in 3.0
 
