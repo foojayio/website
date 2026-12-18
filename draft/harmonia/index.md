@@ -12,7 +12,7 @@ categories:
 related_posts: []
 ---
 
-Thymeleaf fragments are not components. They don't declare what data they need, what content the caller can inject, or whether any of it is verified before runtime.
+Thymeleaf fragments are not components. They can take named parameters and accept caller-provided markup, but those are conventions, not contracts: parameters are untyped, nothing says which ones are required, and nothing is verified before runtime.
 
 [Harmonia](https://github.com/marccollin/harmonia/tree/v0.5.0) is an open-source, component-based HTML template engine for Java. You declare a component's contract in Java with two annotations, `@Component` and `@Parameter`, write its HTML template, and the build checks every use of it. The syntax is deliberately close to Thymeleaf, and the runtime is framework-neutral, with adapters for Spring Boot, Quarkus and Micronaut (Spring Boot is the most thoroughly tested so far).
 
@@ -63,7 +63,7 @@ Most teams end up between two extremes: simple template engines that render data
 
 ## The gap: fragments are not components
 
-A button, a table or a dialog is an independent template fragment in every page. It has no declared inputs and no declared extension points, so nothing tells the caller what it expects and nothing tells the build when a caller gets it wrong.
+A button, a table or a dialog is a template fragment that every page includes. Thymeleaf fragments can take named parameters and accept caller-provided markup, but the contract is informal: parameters have no declared types, required inputs are not enforced, and extension points are not declared, so nothing tells the build when a caller gets it wrong.
 
 Meanwhile Angular and React turned the component model into the default mental model for frontend developers. Server-side engines have not offered a lightweight equivalent. That gap is why many Spring Boot teams end up adding React or Angular, not because they need client-side state, but because they want components. [Shadleaf](https://foojay.io/today/server-side-ui-components-with-shadleaf/) is a good recent example of the same frustration, tackled with a component library on top of Thymeleaf.
 
