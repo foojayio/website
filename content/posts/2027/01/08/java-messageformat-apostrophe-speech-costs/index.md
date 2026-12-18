@@ -1,6 +1,6 @@
 ---
 title: "The apostrophe that hid a Java MessageFormat argument"
-date: "2026-01-01"
+date: "2027-01-08"
 description: "A museum audio guide loses a room name. Reproduce the bug, fix the pattern and test a speech API estimate at 1,000 and 1,001 characters."
 authors:
   - "zhang-bo"
@@ -8,7 +8,10 @@ image: "boundary.png"
 categories:
   - "Java Core"
   - "Tutorials"
-related_posts: []
+related_posts:
+  - "bound-an-api-response-body-with-java-httpclient"
+  - "building-autopo-an-ai-powered-open-source-application-to-manage-po-files"
+  - "java-whats-old-part-ii-utils"
 ---
 
 A museum audio guide needs to greet visitors with “You're at North Hall.” A Java service takes the room name from a database and the greeting from a resource bundle. Here is the English pattern.
