@@ -7,7 +7,7 @@ description: "Maintainer of QtJambi, the Qt framework for Java and Kotlin on des
 bluesky: ""
 mastodon: ""
 reddit: ""
-linkedin: ""
+linkedin: "https://www.linkedin.com/in/peter-droste-66a11765/"
 github: "https://github.com/omix"
 gitlab: ""
 youtube: ""
