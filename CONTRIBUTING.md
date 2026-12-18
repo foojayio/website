@@ -31,7 +31,7 @@ site itself:
 **→ [How to submit your next article on foojay.io](https://foojay.io/today/how-to-submit-your-next-article-on-foojay-io/)**
 
 It walks through creating your author profile, preparing your post folder, adding
-images, and delivering it (pull request, fork, or zip).
+images, and delivering it via a pull request.
 
 ### In short
 

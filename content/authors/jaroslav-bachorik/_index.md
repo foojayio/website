@@ -6,7 +6,7 @@ bio: "Software engineer at DataDog with eminent interest in Java and its perform
 bluesky: ""
 mastodon: ""
 linkedin: "https://www.linkedin.com/in/jbachorik/"
-github: ""
+github: "https://github.com/jbachorik"
 youtube: ""
 website: ""
 ---
