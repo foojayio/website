@@ -13,7 +13,6 @@ I see dead apps. They're everywhere, and they don't know they're dead.
 
 <aside style="border-left: 4px solid #007aff; padding: 14px 18px; margin: 24px 0; border-radius: 4px; font-size: 0.95em;"><strong>What is Codename One?</strong> Codename One is an open-source framework for building native iOS, Android, desktop, and web apps from a single Java or Kotlin codebase. Learn more at <a href="https://www.codenameone.com/">codenameone.com</a>.</aside>
 
-
 You've seen them too. Scroll any app store category past the first page and you're walking through a graveyard. Beautiful apps with careful animations, thoughtful onboarding and a dark mode, each one built by someone who poured months into it. Each one has four ratings, hasn't been updated in two years and has under a hundred downloads, most of them from the developer's family.
 
 I've buried a few of my own. So has almost every developer I know. And the cause of death is almost never the code.
@@ -40,7 +39,6 @@ So before you write a line of code, or a prompt, decide that you're going to sel
 
 We want your app to make it, and over the past months we've been building the parts of your app that bring users in: [invite a friend with attribution](#turn-users-into-a-channel), [analytics that map every dollar](#stop-buying-ads-blind), and [review prompts](#ask-for-reviews-at-the-right-moment). This week we added [the store listing itself](#your-agent-builds-the-store-listing). More is coming in the weeks ahead.
 
-
 ```mermaid
 flowchart LR
     I[Idea] --> P[Launch page and waitlist]
@@ -50,7 +48,6 @@ flowchart LR
     D --> R[Reviews, invites, updates]
     R --> B
 ```
-
 
 We've walked many developers through launches and watched our own apps die more than once. What follows is the stuff that works.
 
@@ -182,7 +179,6 @@ From then on, every analytics event that user sends carries the campaign, the ch
 
 Here's where most indie developers burn their money. They put $500 into ads, watch the download count go up, and have no idea whether any of those installs ever paid, stayed a week, or opened the app twice. The ad network reports clicks and installs because that's what it sells. It can't tell you what a dollar of ads returned, and that's the only number that matters.
 
-
 ```mermaid
 flowchart LR
     subgraph Blind[Without attribution]
@@ -193,7 +189,6 @@ flowchart LR
       B4 --> B5[Revenue per campaign]
     end
 ```
-
 
 `Analytics` and invites give you that map. Every event carries the platform and your own dimensions, invited users carry their campaign and channel to the purchase, and you can tag the rest yourself:
 
@@ -218,7 +213,6 @@ A smaller crowd means you're on the front page of a category instead of page twe
 
 This is where it gets interesting. Users don't live on one platform. Their friends don't either.
 
-
 ```mermaid
 flowchart LR
     G[GrapheneOS user<br/>finds you in a niche store] -->|invite| I[Friend on iPhone]
@@ -228,7 +222,6 @@ flowchart LR
     S --> R
     A --> R
 ```
-
 
 A privacy-minded GrapheneOS user who finds your app in a niche store, because you're one of the few that works without Google, invites a friend who runs iOS. A Huawei user invites a friend with a Samsung. A team adopts your Windows version, because nobody else made one, and their phones follow. Each of those invites lands as a ranked install, with a rating, in the big store, where you'd never have broken through on ads alone.
 
@@ -426,9 +419,7 @@ Wednesday's [article](https://www.codenameone.com/blog/agentic-photo-and-video-e
 
 Plaza is a complete social network template, app and backend in one project, with four presets: microblog, friends, pin board, and forum. You shape the network from an admin console without code. On a foldable it puts the feed on one side of the hinge and the live activity or the conversation on the other, and moves them as the device folds:
 
-
 <video controls playsinline preload="metadata" poster="https://www.codenameone.com/blog/media-1211/plaza-fold.jpg" style="width:100%;max-width:640px;height:auto;display:block;margin:16px auto" aria-label="Plaza on a foldable, the feed and live activity on either side of the hinge"><source src="https://www.codenameone.com/blog/media-1211/plaza-fold.mp4" type="video/mp4"><a href="https://www.codenameone.com/blog/media-1211/plaza-fold.mp4">Download the Plaza foldable video</a>.</video>
-
 
 That's the new fold-aware layout support. `FoldLayout` puts a primary and a secondary pane on either side of the hinge, side by side on a book fold and above and below on a table-top fold, and falls back to whatever you choose on a regular phone:
 
@@ -455,15 +446,11 @@ Tells is a Texas Hold'em battle royale in a 3D room. Twelve players start, the b
 
 The poker face trainer is the best part. It watches your face through the front camera, on the device, learns your resting expression, then watches the second and a half after you see your cards. Raise an eyebrow at pocket aces and the bots notice, fold, and your grade drops. Nothing from the camera leaves the phone.
 
-
 <video controls playsinline preload="metadata" poster="https://www.codenameone.com/blog/media-1211/tells-phone.jpg" style="width:100%;max-width:360px;height:auto;display:block;margin:16px auto" aria-label="Tells on a phone, a hand of battle royale in a 3D room"><source src="https://www.codenameone.com/blog/media-1211/tells-phone.mp4" type="video/mp4"><a href="https://www.codenameone.com/blog/media-1211/tells-phone.mp4">Download the Tells phone video</a>.</video>
-
 
 The table is a `GameView` with physically based materials, shadows and particles for the cigar smoke, voice chat runs over WebRTC between phones, and the server deals online hands so every phone sees only its own cards. The same game turns its table sideways on the desktop:
 
-
 <video controls playsinline preload="metadata" poster="https://www.codenameone.com/blog/media-1211/tells-desktop.jpg" style="width:100%;height:auto;display:block;margin:16px auto" aria-label="Tells on the desktop with a wide table"><source src="https://www.codenameone.com/blog/media-1211/tells-desktop.mp4" type="video/mp4"><a href="https://www.codenameone.com/blog/media-1211/tells-desktop.mp4">Download the Tells desktop video</a>.</video>
-
 
 It's the "Card game" template in the Initializr.
 
