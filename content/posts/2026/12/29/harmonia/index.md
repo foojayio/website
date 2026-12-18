@@ -1,6 +1,6 @@
 ---
 title: "Harmonia: Bringing Real Components to Server-Side Templating"
-date: "2026-01-01"
+date: "2026-12-29"
 description: "Harmonia is an open-source Java template engine with typed components, slots and build-time checking, using a Thymeleaf-like syntax."
 authors:
   - "marccollin"
@@ -9,7 +9,11 @@ categories:
   - "Java Core"
   - "Library"
   - "Developer Tools"
-related_posts: []
+related_posts:
+  - "server-side-ui-components-with-shadleaf"
+  - "spring-boot-java-template-engine-jte"
+  - "server-side-rendering-with-spring-boot"
+  - "augmenting-the-client-with-htmx"
 ---
 
 Thymeleaf fragments are not components. They can take named parameters and accept caller-provided markup, but those are conventions, not contracts: parameters are untyped, nothing says which ones are required, and nothing is verified before runtime.

@@ -1,17 +1,20 @@
 ---
 title: "Java’s AOT Cache from Java 24 to Java 28: What Each Version Adds"
-date: "2026-01-01"
+date: "2026-12-23"
 description: "Since Java 24, the AOT cache has grown from loaded classes to method profiles and native code. What each version adds and what it brings – measured."
 authors:
   - "sven-woltmann"
 image: "java-aot-cache-java-24-to-28.jpg"
 categories:
-  - "Java"
+  - "Java Core"
   - "JEPs"
   - "Performance"
 related_posts:
   - "ahead-of-time-method-profiling"
   - "how-is-leyden-improving-java-performance-part-1-of-3"
+  - "how-is-leyden-improving-java-performance-part-2-of-3"
+  - "how-is-leyden-improving-java-performance-part-3-of-3"
+  - "aot-cache-sigill"
 ---
 
 Every time a Java application starts, the JVM does the same work all over again: it loads and links thousands of classes, executes the code in the interpreter, collects method profiles, and compiles the frequently called methods – first with the C1 compiler, then with the C2 compiler. Only then does the application run at full speed.
