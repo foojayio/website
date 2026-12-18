@@ -4,6 +4,7 @@ date: "2023-11-06T11:03:48+00:00"
 description: "Once a month we talk about the history of a JUG and the people behind it. Today we travel to the Philippines. Let's talk about the history and future of the Java community in the Philippines!"
 authors:
   - "frankdelporte"
+  - "tristan-mahinay"
 image: "philippines-jug-guests.jpg"
 categories:
   - "Conference"
