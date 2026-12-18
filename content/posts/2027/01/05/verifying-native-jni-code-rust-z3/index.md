@@ -1,9 +1,15 @@
 ---
 title: "Eliminating JNI Memory Bugs: Formally Verified C/C++ to Rust Refactoring for JVM Teams"
+date: "2027-01-05"
 description: "How JVM engineering teams can replace legacy native C/C++ libraries behind JNI/FFM with memory-safe Rust using deterministic Z3 SMT formal verification—100% offline."
 image: "sentinel-2.0.png"
 authors: ["murat-isik"]
-categories: ["Security"]
+categories: ["Security", "Java Core"]
+related_posts:
+  - "the-ffm-api-how-openjdk-changed-the-game-for-native-interactions-and-made-pi4j-better"
+  - "java-native-memory-allocation-ffm-api"
+  - "project-panama-for-newbies-part-1"
+  - "rewrite-everything-in-java-not-rust"
 ---
 
 Many mission-critical Java applications rely on legacy C or C++ libraries via JNI or the Foreign Function & Memory (FFM) API for high-throughput parsing, cryptography, or hardware control. While the JVM itself is memory-safe, these native boundaries remain a primary source of memory-corruption vulnerabilities and hard-to-debug crashes.
