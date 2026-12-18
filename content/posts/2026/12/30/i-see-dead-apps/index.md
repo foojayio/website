@@ -1,14 +1,13 @@
 ---
 title: "I See Dead Apps"
-date: "2026-12-18"
+date: "2026-12-30"
 description: "Most apps die with a handful of downloads because nobody started selling them until launch day."
 authors: ["shai-almog"]
 image: "i-see-dead-apps-758face859.jpg"
-categories: ["Java", "Codename One"]
+categories: ["Java Core", "Codename One"]
 related_posts: ["why-my-kids-are-learning-to-program", "shopify-was-wrong-and-right-to-dump-react-native", "flutter-better-in-java"]
 canonical: "https://www.codenameone.com/blog/i-see-dead-apps/"
 ---
-
 
 I see dead apps. They're everywhere, and they don't know they're dead.
 
@@ -25,7 +24,7 @@ I've buried a few of my own. So has almost every developer I know. And the cause
 - **[A launch playbook that works for indie apps.](#the-indie-launch-playbook)** A launch page, the first three screenshots, localization, reviews, referrals, ads you can measure, niche stores, and a release cadence you don't dread.
 - **[Free apps aren't free.](#sell-before-you-build)** Your users pay with their time and attention. Without a go-to-market plan you have a hobby, not a product.
 - **[Your agent now builds the store listing.](#your-agent-builds-the-store-listing)** Storyboarded screenshots in real device frames, every language, listing copy checked against every field limit, pushed through the build cloud.
-- **[And a big week of code.](#more-this-week)** Mail and chat with ready UI, settings in one annotated class, Google Play's new memory rules, card terminals and POS hardware, agentic photo and video editing, a foldable social network, 3D poker that reads your face, DB Studio and more.
+- **[And a big week of code.](#more-from-this-release)** Mail and chat with ready UI, settings in one annotated class, Google Play's new memory rules, card terminals and POS hardware, agentic photo and video editing, a foldable social network, 3D poker that reads your face, DB Studio and more.
 
 ## Sell before you build
 
