@@ -1,6 +1,6 @@
 ---
 title: "Rethinking Desktop UI in Java: Introducing the Goldberry Framework"
-date: "2026-01-01"
+date: "2027-01-08"
 description: "How Goldberry combines Java 25, KDL, CSS and native rendering for desktop apps, with GPU examples and benchmarks across six UI frameworks."
 authors:
   - "nick-gritsenko"
@@ -9,6 +9,10 @@ categories:
   - "Java Core"
   - "Project Panama"
   - "Performance"
+related_posts:
+  - "interview-with-liban-bande-gonzalez-skinning-javafx-applications"
+  - "java-isnt-slow-three-versions-of-an-io-uring-read"
+  - "lottie4j-1-5-0-from-3-to-60-frames-per-second"
 ---
 
 *What does it take to build a Java desktop application that scrolls smoothly through 10,000 services, can be tested without a display, and ships as a single executable?*
@@ -112,9 +116,9 @@ For Native Image, a build step transforms compiled classes using the JDK Class-F
 
 For example, `items.add(item)` changes a list’s contents without writing to the `items` field. A build step that watches assignments won’t see that call as a field write.
 
-![Binding paths for reflective detection on an unwoven JVM model and direct notifications after build-time weaving.](goldberry-binding.webp)
-
-*Figure 1. The same model source, two binding paths. The animation follows a field change through JVM refresh and through woven notification.*
+{{< gallery cols="1" >}}
+goldberry-binding.webp | Figure 1. The same model source, two binding paths. The animation follows a field change through JVM refresh and through woven notification. | Binding paths for reflective detection on an unwoven JVM model and direct notifications after build-time weaving.
+{{< /gallery >}}
 
 ### Native interoperability through FFM
 
@@ -146,15 +150,17 @@ What if the dialog sits next to a 3D model that the user can rotate? I still wan
 
 The optional `goldberry-gpu` module lets the window use Metal, Vulkan or Direct3D 12. Blend2D still paints the ordinary widgets on the CPU. Goldberry uploads the changed pixels to a texture and can combine them with GPU layers in paint order. That’s how a label can appear on top of a rotating model.
 
-![CPU widget rendering followed by either CPU presentation or optional GPU upload, composition, and display.](goldberry-cpu-gpu.webp)
-
-*Figure 2. Ordinary widgets are rasterized by Blend2D on the CPU. The optional GPU path uploads UI pixels and combines them with GPU content before display.*
+{{< gallery cols="1" >}}
+goldberry-cpu-gpu.webp | Figure 2. Ordinary widgets are rasterized by Blend2D on the CPU. The optional GPU path uploads UI pixels and combines them with GPU content before display. | CPU widget rendering followed by either CPU presentation or optional GPU upload, composition, and display.
+{{< /gallery >}}
 
 The [GPU example](https://goldberry.dev/docs/components/gpu.html) in the Showcase puts two copies of the same cube side by side. Leave the mouse alone for a moment. The left cube keeps spinning. The right one waits for you to move a slider.
 
-![Goldberry GPU demo with a continuously rotating cube on the left and a second cube controlled by a slider on the right.](goldberry-gpu-cubes.png)
+{{< gallery cols="1" >}}
+goldberry-gpu-cubes.jpg | Figure 3. The two canvases use different redraw policies. The label in the lower left is an ordinary UI element painted over the 3D view. | Goldberry GPU demo with a continuously rotating cube on the left and a second cube controlled by a slider on the right.
+{{< /gallery >}}
 
-*Figure 3. The two canvases use different redraw policies. The label in the lower left is an ordinary UI element painted over the 3D view. [Source image](https://github.com/DigitalSmile/goldberry/blob/v2026.3/book/src/images/gallery-gpu.png).*
+[Source image](https://github.com/DigitalSmile/goldberry/blob/v2026.3/book/src/images/gallery-gpu.png).
 
 Here’s the KDL for the continuous version.
 
@@ -248,9 +254,9 @@ The counter says `37 / 100`. One more test finishes, so the UI has to show `38 /
 
 Now suppose the test fails. This time the progress panel gives way to a test name, an error message and a Retry button. The framework may have to create controls, measure text and lay out a new part of the screen before it can paint anything.
 
-![Before-and-after mockups of a test counter update and a transition to a failed-test view.](benchmark-test-panel-mockup.png)
-
-*Figure 4. Two separate test-panel operations. The labels and values illustrate the task. The recorded boundary is a press followed by an observed pixel change in Xvfb.*
+{{< gallery cols="1" >}}
+benchmark-test-panel-mockup.jpg | Figure 4. Two separate test-panel operations. The labels and values illustrate the task. The recorded boundary is a press followed by an observed pixel change in Xvfb. | Before-and-after mockups of a test counter update and a transition to a failed-test view.
+{{< /gallery >}}
 
 The table covers 120 measurements per operation. The timer starts with a press and stops when the observed pixels change in the Xvfb virtual display. That includes the UI work between those events. A physical keyboard, mouse and monitor are outside the measurement. The median is p50. At p95, 95% of observations are at or below the given time. Lower is better.
 
@@ -275,9 +281,11 @@ The [monitoring specification](https://github.com/DigitalSmile/ui-bench/blob/c96
 
 The list is virtualized. There are 10,000 services in memory, but the interface only needs to build or paint the rows in and around the viewport. The screen also has a live filter and a theme switch. I measured scrolling separately.
 
-![Monitoring mockup with a filter, theme toggle, service names, status badges, sparklines, and annotations showing the workload dimensions.](benchmark-monitoring-mockup.png)
+{{< gallery cols="1" >}}
+benchmark-monitoring-mockup.jpg | Figure 5. A schematic view of the monitoring workload, based on the shared specification. The displayed names and chart values are illustrative. | Monitoring mockup with a filter, theme toggle, service names, status badges, sparklines, and annotations showing the workload dimensions.
+{{< /gallery >}}
 
-*Figure 5. A schematic view of the monitoring workload, based on the [shared specification](https://github.com/DigitalSmile/ui-bench/blob/c96872b124d0aecf32c25f49e0879ff2e476967a/spec/SPEC.md). The displayed names and chart values are illustrative.*
+See the [shared specification](https://github.com/DigitalSmile/ui-bench/blob/c96872b124d0aecf32c25f49e0879ff2e476967a/spec/SPEC.md).
 
 You can find the code for the monitoring benchmark in [DigitalSmile/ui-bench](https://github.com/DigitalSmile/ui-bench). Look at how each one handles a row. Swing uses a list cell renderer, JavaFX reuses list cells and SWT uses an owner-drawn virtual table. Compose has a `LazyColumn`, Dear ImGui uses its list clipper, and Goldberry combines a KDL header with Java-built rows and CSS.
 
@@ -317,17 +325,17 @@ All three Helm upgrades have finished. Can I deploy to staging?
 
 Look at the middle column of the screenshot. Only three of six pods are ready. The API has both replicas, the worker has one, and the web application has none. If this screen just said “Deployment complete,” I’d be making a release decision on the wrong information.
 
-![Deploy Orc showing three completed Helm upgrades, three of six Kubernetes pods ready and a queued health check.](deploy-orc-rollout.png)
-
-*Figure 6. The billing release is still rolling out in development. The demo uses simulated GitLab, Kubernetes and Grafana data.*
+{{< gallery cols="1" >}}
+deploy-orc-rollout.jpg | Figure 6. The billing release is still rolling out in development. The demo uses simulated GitLab, Kubernetes and Grafana data. | Deploy Orc showing three completed Helm upgrades, three of six Kubernetes pods ready and a queued health check.
+{{< /gallery >}}
 
 Deploy Orc is a macOS application for coordinating a release across environments. I choose the order, in this case development, staging and production. The application triggers the GitLab jobs for `billing-api`, `billing-worker` and `billing-web`, follows their Kubernetes rollouts and waits for the health checks.
 
 Once all the pods are ready, there’s a five-minute observation period. I can inspect the HTTP 5xx rate, traffic, CPU, memory and alerts while it runs. When development passes, the app asks for approval to move to staging.
 
-![Deploy Orc with every development check complete, the Open gate to staging button enabled, and production still closed.](deploy-orc-staging.png)
-
-*Figure 7. The next action is now mine. “Open gate to staging” starts the staging jobs. Production still requires a separate decision.*
+{{< gallery cols="1" >}}
+deploy-orc-staging.jpg | Figure 7. The next action is now mine. “Open gate to staging” starts the staging jobs. Production still requires a separate decision. | Deploy Orc with every development check complete, the Open gate to staging button enabled, and production still closed.
+{{< /gallery >}}
 
 I like that I can tell at a glance when to put the window aside. While pods are starting, I can read the logs or wait. Once the gate appears, waiting another five minutes won’t move the release forward.
 
@@ -335,9 +343,9 @@ I like that I can tell at a glance when to put the window aside. While pods are 
 
 In this single-player tavern card game, I’m playing against Zyvik. He’s thinking. I’m looking at my hand and wondering how much I’m willing to spend to win the first round.
 
-![Gwent Showcase in round one. The player has five cards in hand and 30 points across two rows. Zyvik has 32 points.](gwent-round-one.jpg)
-
-*Figure 8. My two rows are worth 8 and 22. The totals on the right put me two points behind Zyvik.*
+{{< gallery cols="1" >}}
+gwent-round-one.jpg | Figure 8. My two rows are worth 8 and 22. The totals on the right put me two points behind Zyvik. | Gwent Showcase in round one. The player has five cards in hand and 30 points across two rows. Zyvik has 32 points.
+{{< /gallery >}}
 
 On my turn I can play one card or pass and keep the rest for the next round. Once we both pass, the player with the higher total across both rows wins the round. The first to win two rounds takes the match.
 
@@ -345,9 +353,9 @@ The play log on the left tells me why the board has just changed. Zyvik used Sto
 
 The difference between the board and the match becomes obvious at the end. The board has cleared, but I still want to know how close I came.
 
-![The match result shows losses of 39 to 63 and 13 to 18, a final score of zero rounds to two, and a Play Again button.](gwent-result.jpg)
-
-*Figure 9. Zyvik won both rounds. The second was much closer than the first.*
+{{< gallery cols="1" >}}
+gwent-result.jpg | Figure 9. Zyvik won both rounds. The second was much closer than the first. | The match result shows losses of 39 to 63 and 13 to 18, a final score of zero rounds to two, and a Play Again button.
+{{< /gallery >}}
 
 This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED.
 
@@ -355,9 +363,9 @@ This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED.
 
 Open **Demos → Lookalike** in the [Showcase](https://goldberry.dev/#showcase). Start “Midnight Arcade” by Kilowatt Kids in the Night Drive playlist. The player highlights the third row. The same track appears in the bottom bar and the panel on the right, with “Glasshouse” next in the queue.
 
-![The Night Drive playlist in the Goldberry Showcase. Midnight Arcade is highlighted in the list and appears in the bottom player bar and the Now Playing panel.](showcase-player.png)
-
-*Figure 10. The music player combines standard rows, buttons, icons and sliders with a single stylesheet.*
+{{< gallery cols="1" >}}
+showcase-player.jpg | Figure 10. The music player combines standard rows, buttons, icons and sliders with a single stylesheet. | The Night Drive playlist in the Goldberry Showcase. Midnight Arcade is highlighted in the list and appears in the bottom player bar and the Now Playing panel.
+{{< /gallery >}}
 
 Now open **Weekly Finds**. The list changes, but “Midnight Arcade” keeps playing and “Glasshouse” is still next. The interesting part of the [Java code](https://github.com/DigitalSmile/goldberry/blob/v2026.3/example/src/main/java/dev/goldberry/example/ui/lookalike/player/Session.java) is a pair of fields on the `Session` record. The playlist I’m looking at is `viewing`. The playlist that supplies the next track is `queue`. Opening a playlist changes the first and leaves the second alone. Give them a single field called `selectedPlaylist` and browsing can accidentally change what plays next.
 
@@ -365,9 +373,9 @@ A clock simulates playback in this demo. Its [view code](https://github.com/Digi
 
 For the opposite problem, try **Content → Markdown**. Here I *want* two views to share one value. Type a heading on the left and the preview changes on the right. Tick a task in the preview and the edit goes back into the Markdown source.
 
-![Goldberry’s Markdown example showing editable text on the left and the same document rendered with headings, emphasis and mathematics on the right.](showcase-markdown.png)
-
-*Figure 11. One document feeds both panes. You can also open the larger scrolling example below the editor.*
+{{< gallery cols="1" >}}
+showcase-markdown.jpg | Figure 11. One document feeds both panes. You can also open the larger scrolling example below the editor. | Goldberry’s Markdown example showing editable text on the left and the same document rendered with headings, emphasis and mathematics on the right.
+{{< /gallery >}}
 
 ## 8. How to try Goldberry
 
