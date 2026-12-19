@@ -4,13 +4,16 @@ date: "2027-01-12"
 description: "BTrace 3.0 asks what live instrumentation can do when the diagnostic question arrives after startup—and after the incident begins."
 authors:
   - "jaroslav-bachorik"
-image: "hero.png"
+image: "hero.jpg"
 categories:
   - "Java Core"
   - "Observability"
-related_posts: []
+related_posts:
+  - "btrace-3-rebuilt-with-coding-agents"
+  - "the-148-ms-was-waiting-not-work"
+  - "ahead-of-time-method-profiling"
+  - "btrace-3-interactive-tracing"
 ---
-
 
 ## Which requests, which code, and then nothing
 

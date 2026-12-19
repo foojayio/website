@@ -4,14 +4,17 @@ date: "2027-02-23"
 description: "BTrace’s external MCP plugin lets an AI host deploy live probes; that makes probe scope, output handling, and cleanup part of the trust boundary."
 authors:
   - "jaroslav-bachorik"
-image: "hero.png"
+image: "hero.jpg"
 categories:
   - "AI"
   - "Observability"
   - "Developer Tools"
-related_posts: []
+related_posts:
+  - "btrace-3-instrumentation-safety"
+  - "btrace-3-rebuilt-with-coding-agents"
+  - "btrace-3-interactive-tracing"
+  - "btrace-3-classpath-isolation"
 ---
-
 
 ## "Find out why" is not read-only
 

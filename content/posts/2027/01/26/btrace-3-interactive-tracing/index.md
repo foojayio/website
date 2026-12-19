@@ -4,14 +4,17 @@ date: "2027-01-26"
 description: "Follow a BTrace 3.0 investigation from a short latency question through parsing, probe compilation, bytecode injection, and cleanup."
 authors:
   - "jaroslav-bachorik"
-image: "hero.png"
+image: "hero.jpg"
 categories:
   - "Java Core"
   - "Debugging"
   - "Developer Tools"
-related_posts: []
+related_posts:
+  - "btrace-3-rethinking-jvm-diagnostics"
+  - "btrace-3-rebuilt-with-coding-agents"
+  - "btrace-3-instrumentation-safety"
+  - "the-148-ms-was-waiting-not-work"
 ---
-
 
 ## The command looks too small to be real
 

@@ -4,14 +4,17 @@ date: "2027-03-23"
 description: "BTrace 3.0 keeps its ASM pipeline and adds the JDK Class-File API for class files beyond the version it has validated."
 authors:
   - "jaroslav-bachorik"
-image: "hero.png"
+image: "hero.jpg"
 categories:
   - "Java Core"
   - "OpenJDK"
   - "JEPs"
-related_posts: []
+related_posts:
+  - "btrace-3-classpath-isolation"
+  - "btrace-3-rebuilt-with-coding-agents"
+  - "ahead-of-time-method-profiling"
+  - "btrace-3-rethinking-jvm-diagnostics"
 ---
-
 
 ## Every six months, the format moves
 

@@ -4,14 +4,17 @@ date: "2027-03-09"
 description: "BTrace 3.0 packages the agent, client, and compiler together while keeping most implementation classes out of the target application's loader."
 authors:
   - "jaroslav-bachorik"
-image: "hero.png"
+image: "hero.jpg"
 categories:
   - "Java Core"
   - "Developer Tools"
   - "Observability"
-related_posts: []
+related_posts:
+  - "btrace-3-classfile-api"
+  - "btrace-3-rebuilt-with-coding-agents"
+  - "who-instruments-the-instrumenters"
+  - "ahead-of-time-method-profiling"
 ---
-
 
 ## A guest in someone else's process
 
