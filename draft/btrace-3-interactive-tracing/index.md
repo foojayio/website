@@ -58,7 +58,16 @@ java demos/01-oneliner/OrderServiceApp.java
 jps -l
 ```
 
-Then run the command from the top of the article. Fast calls print nothing. Each slow call prints the order ID it was given and its duration in nanoseconds, the unit BTrace measures in. In a real service this list is the finding: you read down the arguments looking for what the slow calls share. The demo chooses its slow calls at random, so there is nothing to find in its order IDs, but the shape of the output is the same.
+Then run the command from the top of the article. Fast calls print nothing. Each slow call prints the arguments it was given, here a single order ID in brackets, and its duration in nanoseconds, the unit BTrace measures in. One local run of the demo printed lines like these:
+
+```
+[order-87875] 276710300
+[order-76704] 267475700
+[order-64036] 398724400
+[order-77570] 308885900
+```
+
+In a real service this list is the finding: you read down the arguments looking for what the slow calls share. The demo chooses its slow calls at random, so there is nothing to find in its order IDs, but the shape of the output is the same.
 
 Suppose the list does suggest something, say that the slow calls all carry priority orders. A second probe can test that idea from the other direction. Instead of filtering on duration and printing arguments, filter on the argument and print the duration:
 
