@@ -15,7 +15,24 @@ related_posts:
   - "jooq-with-duckdb"
 ---
 
-Anyone who writes analytical SQL knows the routine. You type out every column name in `GROUP BY`, wrap window functions in subqueries just to filter on them, and copy the same `CASE WHEN` once per pivot column. DuckDB, the in-process analytical database, does away with most of that through what it calls *friendly SQL*.
+Anyone who writes analytical SQL knows the routine. You type out every column name in `GROUP BY`, wrap window functions in subqueries just to filter on them, and copy the same `CASE WHEN` once per pivot column. Asking for the top rep in each city, with net sales split by month, looks like this:
+
+```sql
+SELECT city, rep,
+       SUM(CASE WHEN EXTRACT(MONTH FROM sold_on) = 1 THEN sales_net ELSE 0 END) AS jan,
+       SUM(CASE WHEN EXTRACT(MONTH FROM sold_on) = 2 THEN sales_net ELSE 0 END) AS feb
+       -- ...and ten more lines like these for the rest of the year
+FROM (
+    SELECT city, rep, sold_on, sales_net,
+           ROW_NUMBER() OVER (PARTITION BY city ORDER BY sales_net DESC) AS rn
+    FROM sales
+) ranked                -- a subquery only so that rn can be filtered
+WHERE rn = 1
+GROUP BY city, rep      -- every non-aggregated column, typed out again
+ORDER BY city, rep;
+```
+
+DuckDB, the in-process analytical database, does away with most of that through what it calls *friendly SQL*.
 
 This article puts nine of those features next to the standard SQL (ISO SQL:2016) you would have to write without them. Every pair was run against DuckDB 2.0.1, and both versions return the same rows. The difference is how much you have to write to get there.
 
