@@ -1,14 +1,17 @@
 ---
 title: "Your Spring @Async MDC Cleanup Test Can Pass With a Broken Decorator"
-date: "2026-01-01"
+date: "2027-01-13"
 description: "Two requests can log the right IDs while a worker holds a stale one. Catch the leak with a read between tasks, then prove the test works."
 authors:
   - "utkarsh-sinh"
-image: "mdc-probe.png"
+image: "mdc-probe.jpg"
 categories:
   - "Spring"
   - "Testing"
-related_posts: []
+related_posts:
+  - "logging-best-practices-mdc-ingestion-and-scale"
+  - "jpa-stock-race-spring-tests"
+  - "instrumenting-spring-boot-4-opentelemetry-starter-micrometer"
 ---
 
 You can delete the cleanup line from a Spring `TaskDecorator` and still get two correct HTTP responses.
