@@ -1039,6 +1039,7 @@
   latitude: 10.9685
   longitude: -74.7813
   cfp_url: https://sessionize.com/devjvm-2027
+  cfp_closes: '2026-12-18'
 - slug: open-community-experience-2027
   name: Open Community Experience
   url: https://ocxconf.org
