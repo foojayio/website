@@ -89,8 +89,10 @@ def card(title, category, seed, art=None):
     size = 96
     while True:
         f = font(size)
-        lines = wrap(d, title, f, (800 if art else W) - 160)
-        if len(lines) * size * 1.2 <= 460 or size <= 56:
+        box = (800 if art else W) - 160
+        lines = wrap(d, title, f, box)
+        fits = all(d.textlength(l, font=f) <= box for l in lines)
+        if (fits and len(lines) * size * 1.2 <= 460) or size <= 40:
             break
         size -= 4
     y = 330
