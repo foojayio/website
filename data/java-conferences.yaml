@@ -1309,6 +1309,17 @@
   country: Belgium
   latitude: 51.2194
   longitude: 4.4025
+- slug: javacro-2027
+  name: JavaCro
+  url: https://2027.javacro.hr/eng/
+  start: '2027-10-17'
+  end: '2027-10-20'
+  online: false
+  hybrid: false
+  city: Rovinj
+  country: Croatia
+  latitude: 45.081
+  longitude: 13.6385
 - slug: baselone-2027
   name: BaselOne
   url: https://baselone.org/
@@ -1331,3 +1342,14 @@
   country: Portugal
   latitude: 41.1579
   longitude: -8.6291
+- slug: j-fall-2027
+  name: J-Fall
+  url: https://jfall.nl/
+  start: '2027-11-11'
+  end: '2027-11-11'
+  online: false
+  hybrid: false
+  city: Ede
+  country: Netherlands
+  latitude: 52.0333
+  longitude: 5.6667
