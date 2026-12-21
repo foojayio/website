@@ -4,7 +4,7 @@ date: "2026-12-16"
 description: "Follow a low-stock query from a Java reporting node to the node that holds the inventory, then check what each node stores."
 authors:
   - "muharrem-ugurelli"
-image: "stock-cache-cover.jpg"
+image: "header.jpg"
 categories:
   - "Microservices"
   - "Java Core"

@@ -5,7 +5,7 @@ description: "My first steps with Mistral Vibe as a Claude Code replacement: a r
 canonical: "https://blog.frankel.ch/mistral-vibe-first-steps/"
 authors:
   - "nicolas-frankel"
-image: "cover_large.jpg"
+image: "header.jpg"
 categories:
   - "AI"
 related_posts:

@@ -4,7 +4,7 @@ date: "2027-02-09"
 description: "BTrace 3.0 verifies probe code and adds operator-set budgets, but neither mechanism is a sandbox or a CPU-time quota."
 authors:
   - "jaroslav-bachorik"
-image: "hero.jpg"
+image: "header.jpg"
 categories:
   - "Java Core"
   - "Security"

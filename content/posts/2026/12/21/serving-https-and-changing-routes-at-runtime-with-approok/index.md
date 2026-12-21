@@ -4,7 +4,7 @@ date: "2026-12-21"
 description: "Add v2 of an orders API, serve both versions, then retire v1. Six HTTPS requests show which Java handler answers on the same port."
 authors:
   - "muharrem-ugurelli"
-image: "https-live-routes-cover.jpg"
+image: "header.jpg"
 categories:
   - "Tutorials"
   - "Microservices"

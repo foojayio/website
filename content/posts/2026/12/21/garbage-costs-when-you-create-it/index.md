@@ -4,7 +4,7 @@ date: "2026-12-21"
 description: "Removing temporary objects made a hot loop 2.7x faster, and the GC pauses barely moved. Where object creation really costs in Java."
 authors:
   - "andrey-minogin"
-image: "cover.jpg"
+image: "header.jpg"
 categories:
   - "Performance"
   - "Profiler"

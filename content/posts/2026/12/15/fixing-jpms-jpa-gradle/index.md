@@ -4,7 +4,7 @@ date: "2026-12-15"
 description: "Run build-time JPA bytecode enhancement, schema validation, and JPQL linting on modular Java projects without weakening module-info.java."
 authors:
   - "yannick-ebongue"
-image: "cover.jpg"
+image: "header.jpg"
 categories:
   - "Developer Tools"
   - "Gradle"

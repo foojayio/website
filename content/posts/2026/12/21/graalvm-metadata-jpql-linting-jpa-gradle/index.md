@@ -9,7 +9,7 @@ categories:
   - "Gradle"
   - "Jakarta EE"
   - "Java Core"
-image: "cover.jpg"
+image: "header.jpg"
 related_posts:
   - "fixing-jpms-jpa-gradle"
   - "mongodb-extension-for-hibernate-orm-is-now-ga"

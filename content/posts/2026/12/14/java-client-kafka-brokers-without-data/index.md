@@ -4,7 +4,7 @@ date: "2026-12-14"
 description: "Some Kafka-compatible services keep messages in object storage and nothing on the brokers. What a Java producer or consumer keeps, and what changes."
 authors:
   - "williams-penka"
-image: "featured.jpg"
+image: "header.jpg"
 categories:
   - "Kafka"
   - "Streaming"

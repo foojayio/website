@@ -4,7 +4,7 @@ date: "2027-01-26"
 description: "Follow a BTrace 3.0 investigation from a short latency question through parsing, probe compilation, bytecode injection, and cleanup."
 authors:
   - "jaroslav-bachorik"
-image: "hero.jpg"
+image: "header.jpg"
 categories:
   - "Java Core"
   - "Debugging"

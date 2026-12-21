@@ -4,7 +4,7 @@ date: "2026-12-23"
 description: "Since Java 24, the AOT cache has grown from loaded classes to method profiles and native code. What each version adds and what it brings – measured."
 authors:
   - "sven-woltmann"
-image: "java-aot-cache-java-24-to-28.jpg"
+image: "header.jpg"
 categories:
   - "Java Core"
   - "JEPs"

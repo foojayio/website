@@ -4,7 +4,7 @@ date: "2026-12-18"
 description: "Reworked throttling and a hardened AsyncHttpAppender: what changes in more-log4j2-2.2.0."
 authors:
   - "mlangc"
-image: "hero.jpg"
+image: "header.jpg"
 categories:
   - "Library"
   - "Observability"
