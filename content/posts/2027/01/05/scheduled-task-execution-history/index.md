@@ -1,6 +1,6 @@
 ---
 title: "Did Your @Scheduled Task Actually Run? Execution History Across Replicas"
-date: "2026-01-01"
+date: "2027-01-05"
 description: "How to collect @Scheduled task history from several replicas: telling the same task apart from its runs, and why re-sent results don't create duplicates."
 authors:
   - "mikhail-polivakha"
@@ -67,7 +67,9 @@ You can add logs. You can set up metrics yourself and separately store run resul
 
 We wanted this information to appear by itself once Axelix is connected. In the UI, the result looks like this:
 
-![Scheduled Tasks page in the Axelix 1.3 UI for the runTests fixed-rate task: last run, 100% success and 0 failed, a bar chart of run durations, and a table of 30 executions with start time, instance, duration and result](history-ui.jpg)
+{{< gallery cols="1" >}}
+history-ui.jpg | The Scheduled Tasks page in Axelix | Scheduled Tasks page in the Axelix 1.3 UI for the runTests fixed-rate task: last run, 100% success and 0 failed, a bar chart of run durations, and a table of 30 executions with start time, instance, duration and result
+{{< /gallery >}}
 
 To start, let's look at the path that an execution result takes from a particular replica to the shared history.
 
@@ -85,7 +87,9 @@ The record contains the start time, the duration, the result, the run type, and 
 
 **The starter keeps only the last 10 completed executions of each task.** This is a rotating buffer in the service's memory: when a new record is added, the oldest one is evicted. At a certain interval, its contents are passed to the master. For example, in heartbeat mode the default interval is 15 seconds. There is no separate network request for every task run.
 
-![Two ways the history reaches Axelix Master. With self-registration the starter sends an HTTP heartbeat to the master. With discovery the master polls the service and gets the history window in the response. In both cases the master deduplicates and writes new records to its database](delivery-options.jpg)
+{{< gallery cols="1" >}}
+delivery-options.jpg | Two ways the history reaches Axelix Master | Two ways the history reaches Axelix Master. With self-registration the starter sends an HTTP heartbeat to the master. With discovery the master polls the service and gets the history window in the response. In both cases the master deduplicates and writes new records to its database
+{{< /gallery >}}
 
 **The master stores the received results in its DB.** Therefore, evicting a record from the local buffer doesn't remove it from the shared history if the master has already managed to store it. The delivered history also survives a restart of the service itself. How long it is kept is determined by the master's settings.
 
@@ -97,7 +101,9 @@ On every exchange, we send **the entire current window**, including results the 
 
 Let's say one heartbeat didn't get through. On the next exchange, the result will get into the batch again if it's still in the window. And if the master managed to store the batch but the response got lost, the re-delivery must not create duplicates.
 
-![The starter sends window 1 to 5 and the master stores all five. Then it sends window 3 to 7 and the master stores only 6 and 7. The same window sent again adds nothing. The window is not cleared after sending](deduplication.jpg)
+{{< gallery cols="1" >}}
+deduplication.jpg | Deduplication of overlapping history windows | The starter sends window 1 to 5 and the master stores all five. Then it sends window 3 to 7 and the master stores only 6 and 7. The same window sent again adds nothing. The window is not cleared after sending
+{{< /gallery >}}
 
 So it turns out that the master receives results from different replicas, and there are repeats inside the batches. And this raises two questions:
 
@@ -329,7 +335,9 @@ int slot = (int) (sequence % capacity);
 
 When we reach the end of the array, we start again from slot zero. No shifting of elements, no removals from the start of a list.
 
-![A ring array with capacity 5. Before the write, slots 0 to 4 hold sequences 0 to 4 and are read in that order. Writing sequence 5 replaces slot 0, and the read order becomes 1, 2, 3, 4, 5](ring-buffer.jpg)
+{{< gallery cols="1" >}}
+ring-buffer.jpg | A ring array before and after a write | A ring array with capacity 5. Before the write, slots 0 to 4 hold sequences 0 to 4 and are read in that order. Writing sequence 5 replaces slot 0, and the read order becomes 1, 2, 3, 4, 5
+{{< /gallery >}}
 
 For clarity, the capacity in the picture is 5. The record with number 5 goes into slot 0, where the record with number 0 used to be. The physical order of elements in the array already differs from the order in which they were added. That's why each slot stores a `(sequence, value)` pair, and the reader walks through the expected record numbers and checks that the slot contains exactly the number it needs.
 
