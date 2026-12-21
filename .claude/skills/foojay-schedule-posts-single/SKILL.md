@@ -56,6 +56,9 @@ Two things the validator does not check, so check them yourself and propose impr
   renders a plain branded card from the title and first category, and sets
   `image: "header.jpg"`. Mention in the PR comment that the header was generated, so the
   author can supply a better one.
+* Header says something about the topic: open the `image` file (Read shows it) and judge whether it tells a reader what the post is about, e.g. a relevant screenshot, diagram, logo or title text. A generic stock photo, an unrelated picture, a blurry or tiny image, or a bare logo does not. When it is clear, move on. When it is not, **do not decide alone**: show the current image, say in one line why it falls short, then generate a candidate for comparison and show that too:
+  `~/.venvs/foojay-images/bin/python .claude/skills/foojay-schedule-posts-single/generate_header.py --path <bundle> --no-reuse --force`
+  (back up an author's own `header.jpg` first, because `--force` overwrites it, and the script leaves an existing `image:` untouched). Then ask the maintainer which to keep: the original, the generated card, or a header they supply. Keep the original: delete the generated `header.jpg` (restore the backup). Take the card: set `image: "header.jpg"` and leave the author's old file only if the body references it. Mention a replaced header in the PR comment.
 * No duplicate header image: the layout renders `image` as a large hero above the content, so the body must not open with that same image (`![...](same-file)` as the first line, or the first file in a leading gallery). Delete it from the body, but keep any other images.
 * `related_posts`: up to six recent, genuinely related posts reads best. This
   is a house preference, not a rule that blocks a merge. Find related posts if none are included.
