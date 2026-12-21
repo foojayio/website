@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Give a post without a header image one (1600x900 JPEG, header.jpg).
 
-Usage: generate_header.py --path content/posts/Y/M/D/SLUG [--no-reuse] [--force]
+Usage: generate_header.py --path content/posts/Y/M/D/SLUG [--no-reuse] [--embed] [--force]
 
 Reuses the best raster already in the bundle when one is wide enough and close
 to 16:9, otherwise renders a plain branded card from the title and first
-category. Adds `image: "header.jpg"` to the frontmatter when it has none.
+category. --embed renders the card with the frontmatter `image:` inset on the
+right, so an unlabeled illustration keeps its art and gains a title. Adds `image: "header.jpg"` to the frontmatter when it has none.
 Deterministic: the same slug gives the same card.
 """
 import argparse, hashlib, random, re, sys
@@ -62,7 +63,7 @@ def wrap(draw, text, fnt, width):
     return lines + [line]
 
 
-def card(title, category, seed):
+def card(title, category, seed, art=None):
     rnd = random.Random(int(hashlib.sha1(seed.encode()).hexdigest(), 16))
     img = Image.new("RGB", (W, H))
     px = ImageDraw.Draw(img)
@@ -88,7 +89,7 @@ def card(title, category, seed):
     size = 96
     while True:
         f = font(size)
-        lines = wrap(d, title, f, W - 260)
+        lines = wrap(d, title, f, (800 if art else W) - 160)
         if len(lines) * size * 1.2 <= 460 or size <= 56:
             break
         size -= 4
@@ -96,6 +97,15 @@ def card(title, category, seed):
     for line in lines:
         d.text((100, y), line, font=f, fill="white")
         y += int(size * 1.2)
+
+    if art:
+        art = art.copy()
+        art.thumbnail((700, 600), Image.LANCZOS)
+        x, y = 860 + (700 - art.width) // 2, (H - art.height) // 2
+        mask = Image.new("L", art.size, 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, *art.size], radius=24, fill=255)
+        d.rounded_rectangle([x - 4, y - 4, x + art.width + 4, y + art.height + 4], radius=28, outline=ACCENT, width=4)
+        img.paste(art, (x, y), mask)
     return img
 
 
@@ -103,6 +113,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--path", required=True)
     ap.add_argument("--no-reuse", action="store_true", help="always render the card")
+    ap.add_argument("--embed", action="store_true", help="inset the existing `image:` in the card")
     ap.add_argument("--force", action="store_true", help="overwrite an existing header.jpg")
     a = ap.parse_args()
     bundle = Path(a.path)
@@ -118,14 +129,22 @@ def main():
     if out.exists() and not a.force:
         sys.exit(f"{out} exists; use --force")
 
-    src = None if a.no_reuse else reusable(bundle, body)
+    art = None
+    if a.embed:
+        name = field(fm, "image")
+        if not (bundle / name).is_file():
+            sys.exit(f"--embed needs an existing image: file, got {name!r}")
+        with Image.open(bundle / name) as im:
+            art = im.convert("RGB")  # read before header.jpg can overwrite it
+
+    src = None if a.no_reuse or art else reusable(bundle, body)
     if src:
         with Image.open(src) as im:
             img = ImageOps.fit(im.convert("RGB"), (W, H), Image.LANCZOS)
         how = f"reused {src.name}"
     else:
-        img = card(field(fm, "title"), first_category(fm), bundle.name)
-        how = "rendered card"
+        img = card(field(fm, "title"), first_category(fm), bundle.name, art)
+        how = "rendered card with embedded image" if art else "rendered card"
     img.save(out, "JPEG", quality=85, optimize=True)
 
     if not re.search(r"^image:\s*\S", fm, re.M):
