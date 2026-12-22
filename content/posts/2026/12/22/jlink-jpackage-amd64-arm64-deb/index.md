@@ -40,9 +40,9 @@ It should be a [systemd](https://systemd.io/) service that starts after a reboot
 But beware: a Raspberry Pi doesn't have the same processor architecture as a regular laptop! A Pi's CPU is [ARM64](https://en.wikipedia.org/wiki/AArch64) (or [ARM32](https://en.wikipedia.org/wiki/ARM_architecture_family#AArch32) for some models), while my laptop's CPU is [AMD64](https://en.wikipedia.org/wiki/X86-64).
 The installer should be available for AMD64 and for ARM64.
 
-<details>
-<summary>Still want to know what the Java application does? Click here! (Warning: music-nerd stuff 😀)</summary>
-<hr/>
+## What does the Java application do?
+
+Skip ahead to Step 1 if you only care about the packaging. This part is music-nerd stuff.
 
 I'm in a band, and when we do shows we sometimes bring our own lighting equipment.
 These lights are controlled by [DMX](https://en.wikipedia.org/wiki/DMX512). There's a Raspberry Pi hanging in the lighting rig. It's connected to the lights via DMX and runs the [QLC+](https://www.qlcplus.org/) lighting software.
@@ -74,8 +74,6 @@ graph LR
 ```
 
 ...And now back to Java!
-<hr/>
-</details>
 
 ## Step 1: jlink - a runtime with only what you need
 
