@@ -1,10 +1,12 @@
 ---
 title: "Hibernate ORM 7.4 in BoxLang, Part 2: Modeling Entities and Relationships"
-date: "2026-01-01"
+date: "2027-01-07"
 description: "Build a Hibernate-backed domain model in BoxLang with BxORM 2: identifiers, timestamps, soft delete, relationships, cascades and fetch strategies."
 authors: ["luis-majano"]
 image: "cover.jpg"
 categories: ["BoxLang", "JDK21", "Databases"]
+related_posts:
+  - bxorm-2-in-practice-part-1
 canonical: "https://www.ortussolutions.com/blog/bxorm-2-in-practice-part-2-modeling-customers-orders-and-items"
 ---
 
@@ -14,7 +16,9 @@ In [Part 1](https://www.ortussolutions.com/blog/bxorm-2-in-practice-part-1-your-
 
 Here is the model we are building:
 
-![Entity model: Customer has many Orders, Order has many OrderItems, and Product has a many-to-many association with Tag](entity-model.png)
+{{< gallery cols="1" >}}
+entity-model.jpg | Entity model of the shop | Diagram: Customer has many Orders, Order has many OrderItems, Product and Tag are many-to-many
+{{< /gallery >}}
 
 The diagram illustrates the association structure. Because Customer uses soft delete, the Order-to-Customer association in the code below is fetched eagerly rather than using the lazy proxy shown in the diagram.
 
@@ -368,5 +372,3 @@ You now have a full domain model with timestamps, soft delete, relationships and
 
 * Docs: [Entities](https://bxorm.ortusbooks.com/modeling/entities), [Properties](https://bxorm.ortusbooks.com/modeling/properties), [Identifiers](https://bxorm.ortusbooks.com/modeling/identifiers), [Relationships](https://bxorm.ortusbooks.com/modeling/relationships) and [Type Conversion](https://bxorm.ortusbooks.com/modeling/type-conversion)
 * Course: [Learn BxORM](https://bxorm.boxlang.io/course/), lessons 3, 6 and 13
-
-*Originally published on the [Ortus Solutions blog](https://www.ortussolutions.com/blog/bxorm-2-in-practice-part-2-modeling-customers-orders-and-items).*
