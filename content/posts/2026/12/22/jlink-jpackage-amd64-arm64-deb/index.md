@@ -42,7 +42,7 @@ The installer should be available for AMD64 and for ARM64.
 
 ## What does the Java application do?
 
-Skip ahead to Step 1 if you only care about the packaging. This part is music-nerd stuff.
+Skip ahead to Step 1 if you only care about the packaging. This part is music-nerd stuff. 😀
 
 I'm in a band, and when we do shows we sometimes bring our own lighting equipment.
 These lights are controlled by [DMX](https://en.wikipedia.org/wiki/DMX512). There's a Raspberry Pi hanging in the lighting rig. It's connected to the lights via DMX and runs the [QLC+](https://www.qlcplus.org/) lighting software.
