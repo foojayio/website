@@ -155,6 +155,10 @@ test('mermaid diagrams render to SVG, and follow the theme', async ({ page }) =>
   for (const url of pages) {
     await page.goto(url);
     const diagram = page.locator('pre.mermaid').first();
+    // A diagram inside a collapsed <details> is hidden until a reader opens it.
+    await diagram.evaluate((el) => {
+      for (let d = el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+    });
     await expect(diagram.locator('svg'), url).toBeVisible({ timeout: 15_000 });
     await expect(diagram, url).toHaveAttribute('data-processed', /.+/);
     // The source is stashed before rendering precisely so a theme flip can
