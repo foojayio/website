@@ -114,7 +114,7 @@ WHERE rn <= total * 0.5
 ORDER BY sold_on;
 ```
 
-Both return Ann and Ben. One line against ten.
+Both return Ann and Ben. One line against nine.
 
 ## 2. EXCLUDE and REPLACE
 
@@ -201,7 +201,7 @@ ORDER BY city DESC, sales_gross DESC, sales_net DESC, big_deals DESC;
 
 ## 5. UNION BY NAME
 
-`sales_2025` lists its columns in a different order (`city, sales_net, rep`) and is missing three of them. A plain `UNION ALL` matches by position, so it either fails or puts net sales under `rep`. DuckDB matches by name and fills the gaps with `NULL`:
+`sales_2025` lists its columns in a different order (`city, sales_net, rep`) and is missing three of them. A plain `UNION ALL` matches by position and needs the same number of columns on both sides, so here it simply fails. DuckDB matches by name and fills the gaps with `NULL`:
 
 ```sql
 -- DuckDB
@@ -399,4 +399,4 @@ In every one of the nine comparisons, DuckDB gets the same result with less code
 ## Further reading
 
 - [Friendly SQL overview](https://duckdb.org/docs/2.0/sql/dialect/friendly_sql.html) in the DuckDB documentation
-- [DuckDB Java (JDBC) client](https://duckdb.org/docs/2.0/clients/java.html)
+- [DuckDB Java (JDBC) client](https://duckdb.org/docs/2.0/clients/java/overview)
