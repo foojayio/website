@@ -96,6 +96,9 @@ public class CheckQuota {
             System.out.printf("%d %s %d %d%n", n, route, status, left);
             if (n == 22) {
                 shared = status == 429 && left == 0;
+                if (!shared && !(status == 200 && left == 19)) {
+                    throw new IllegalStateException("Unexpected response on request 22");
+                }
             } else if (status != (n <= 20 ? 200 : 429) || left != Math.max(0, 20 - n)) {
                 throw new IllegalStateException("Check the starting quota and refill timing");
             }
@@ -110,7 +113,9 @@ javac --release 17 CheckQuota.java
 java CheckQuota
 ```
 
-Give the test a fresh user's token and run `java CheckQuota reverse` to start on transactions. A starting balance or refill error invalidates the run. The final assertion assumes you want one shared quota. If your contract gives each route its own allowance, check for 200 and 19 on the switch instead.
+Give the test a fresh user's token and run `java CheckQuota reverse` to start on transactions. A starting balance or refill error invalidates the run. On request 22 we expect either 429 with zero left or 200 with 19 left. Any other pair invalidates the run too. For example, a 200 with `-1` left tells us to check Redis before drawing a conclusion about the quota.
+
+The final assertion assumes you want one shared quota. If your contract gives each route its own allowance, check for 200 and 19 on the switch instead.
 
 We ran three sequences in each direction on each build. All 23 requests in each sequence fit inside one Redis clock second. The old gateway blocked request 22 six times out of six. The new gateway let it through six times out of six and failed the shared quota assertion. The stub counted 20 calls per run before the upgrade and 21 after.
 
