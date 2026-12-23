@@ -4,7 +4,7 @@ title: "James Carman"
 avatar: "james-carman.jpg"
 avatarFull: "james-carman-full.jpg"
 
-bio: "James Carman has been writing Java since 1997. Based in Cincinnati, Ohio, he builds open-source libraries for Java and Spring Boot developers: Bulla (envelope encryption you can change by configuration), who (identity, sign-in and permissions for Spring Boot) and nessy (an AI agent harness for Java)."
+bio: "James Carman has been writing Java since 1997. Based in Cincinnati, Ohio, he builds open-source libraries for Java and Spring Boot developers: Clew (MCP servers that survive a crash), Bulla (envelope encryption you can change by configuration), who (identity, sign-in and permissions for Spring Boot) and nessy (an AI agent harness for Java)."
 
 description: ""
 
