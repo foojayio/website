@@ -1,13 +1,12 @@
 ---
 title: "DuckDB's Friendly SQL vs. Standard SQL: Nine Ways DuckDB Wins"
-date: "2026-01-01"
+date: "2027-01-19"
 description: "Nine DuckDB shortcuts, from FROM-first queries to QUALIFY, next to the standard SQL they replace. Same results, far less typing."
 authors:
   - "geertjan-wielenga"
 image: "cover.jpg"
 categories:
   - "Databases"
-  - "DuckDB"
 related_posts:
   - "duckdb-2-0-is-here"
   - "embedding-duckdb-in-a-maven-app-and-using-it-for-things-that-arent-databases"

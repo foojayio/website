@@ -1,6 +1,6 @@
 ---
 title: "Property-based testing (vs. mutation testing)"
-date: "2026-01-01"
+date: "2027-01-21"
 description: "Code coverage can be gamed; mutation testing and property-based testing widen the safety net from two different angles."
 canonical: "https://blog.frankel.ch/property-based-testing-vs-mutation-testing/"
 authors:
@@ -8,7 +8,11 @@ authors:
 image: "cover_large.jpg"
 categories:
   - "Testing"
-related_posts: []
+related_posts:
+  - "pitest-do-you-test-your-tests"
+  - "mutation-testing-in-rust"
+  - "reviewing-ai-generated-code"
+  - "flaky-tests-a-journey-to-beat-them-all"
 ---
 
 I have been a huge proponent of mutation testing for more than a decade. Yet, I have recently been wondering whether property-based testing might be a complementary approach.
@@ -88,4 +92,3 @@ While I have known about formal verification for quite some time, the maths invo
 
 <hr>
 
-_Originally published at [A Java Geek](https://blog.frankel.ch/property-based-testing-vs-mutation-testing/) on December 20<sup>th</sup>, 2026._
