@@ -18,17 +18,17 @@ related_posts:
 Anyone who writes analytical SQL knows the routine. You type out every column name in `GROUP BY`, wrap window functions in subqueries just to filter on them, and copy the same `CASE WHEN` once per pivot column. Asking for the top rep in each city, with net sales split by month, looks like this:
 
 ```sql
-SELECT city, rep,
-       SUM(CASE WHEN EXTRACT(MONTH FROM sold_on) = 1 THEN sales_net ELSE 0 END) AS jan,
-       SUM(CASE WHEN EXTRACT(MONTH FROM sold_on) = 2 THEN sales_net ELSE 0 END) AS feb
-       -- ...and ten more lines like these for the rest of the year
+SELECT city, rep, jan, feb  -- ...and the other ten months
 FROM (
-    SELECT city, rep, sold_on, sales_net,
-           ROW_NUMBER() OVER (PARTITION BY city ORDER BY sales_net DESC) AS rn
+    SELECT city, rep,
+           SUM(CASE WHEN EXTRACT(MONTH FROM sold_on) = 1 THEN sales_net ELSE 0 END) AS jan,
+           SUM(CASE WHEN EXTRACT(MONTH FROM sold_on) = 2 THEN sales_net ELSE 0 END) AS feb,
+           -- ...and ten more lines like these for the rest of the year
+           ROW_NUMBER() OVER (PARTITION BY city ORDER BY SUM(sales_net) DESC) AS rn
     FROM sales
+    GROUP BY city, rep  -- every non-aggregated column, typed out again
 ) ranked                -- a subquery only so that rn can be filtered
 WHERE rn = 1
-GROUP BY city, rep      -- every non-aggregated column, typed out again
 ORDER BY city, rep;
 ```
 
@@ -78,15 +78,23 @@ INSERT INTO sales VALUES
     ('Dublin', 'Ben',  DATE '2026-01-09', 200.0, 150.0, ARRAY['store']),
     ('Cork',   'Cara', DATE '2026-02-11', 90.0,  60.0,  ARRAY['web']),
     ('Cork',   'Dan',  DATE '2026-02-20', 310.0, 210.0, ARRAY['store', 'vip']);
+
+DROP TABLE IF EXISTS sales_2025;
+CREATE TABLE sales_2025 (
+    city      VARCHAR(20),
+    sales_net DECIMAL(12, 2),
+    rep       VARCHAR(20)
+);
+INSERT INTO sales_2025 VALUES ('Galway', 75.0, 'Eve');
 ```
 
-Three statements instead of one, and a type to declare for every column. Even this is generous to the standard: `DROP TABLE IF EXISTS` isn't in the ISO text, and the array type is missing entirely from MySQL and SQL Server.
+Three statements per table instead of one, and a type to declare for every column. Even this is generous to the standard: `DROP TABLE IF EXISTS` isn't in the ISO text, and the array type is missing entirely from MySQL and SQL Server.
 
 ## 1. FROM-first and percentage limits
 
 ```sql
 -- DuckDB
-FROM sales LIMIT 50%;
+FROM sales ORDER BY sold_on LIMIT 50%;
 ```
 
 A query that [starts with `FROM`](https://duckdb.org/docs/2.0/sql/query_syntax/from.html#from-first-syntax) means `SELECT *`. When you're exploring data, "show me this table" is the question you ask most, and now it's two words. Starting with `FROM` also matches how you think about a query: first where the data comes from, then what to do with it.
@@ -259,8 +267,8 @@ FROM sales s;
 
 ```sql
 -- DuckDB
-PIVOT (SELECT *, month: monthname(sold_on) FROM sales)
-ON city USING sum(sales_net) GROUP BY month;
+PIVOT (SELECT *, month_no: month(sold_on) FROM sales)
+ON city USING sum(sales_net) GROUP BY month_no ORDER BY month_no;
 ```
 
 DuckDB works out the output columns from the data, so you get one column per city without naming any of them. Standard SQL has no [`PIVOT`](https://duckdb.org/docs/2.0/sql/statements/pivot.html). You write one filtered aggregate per output column:
@@ -275,7 +283,7 @@ GROUP BY EXTRACT(MONTH FROM sold_on)
 ORDER BY month_no;
 ```
 
-The cost is more than typing. **You have to know the cities in advance**, and every new city in the data means editing the query. DuckDB's version keeps working as the data grows. `monthname()` isn't standard either, so the standard version is stuck with month numbers.
+The cost is more than typing. **You have to know the cities in advance**, and every new city in the data means editing the query. DuckDB's version keeps working as the data grows.
 
 ## 8. QUALIFY
 
