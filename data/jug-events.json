@@ -1,5 +1,5 @@
 {
-  "generatedAt" : "2026-12-21T07:23:06Z",
+  "generatedAt" : "2026-12-23T07:22:39Z",
   "source" : "iCal feeds published by the JUGs themselves (data/jugs.yaml `calendar`) and Meetup's iCal export for the groups that use it; venues from the feed's LOCATION or the schema.org JSON-LD on the event page -- see scripts/fetch/JugEvents.java",
   "groups" : [ {
     "slug" : "almaty-java-user-group",
@@ -59,7 +59,15 @@
     "jug" : "ArnhemJUG",
     "source" : "meetup",
     "url" : "https://www.meetup.com/arnhemjug/",
-    "events" : [ ]
+    "events" : [ {
+      "title" : "ArnhemJUG - January meetup",
+      "url" : "https://www.meetup.com/arnhemjug/events/317918214/",
+      "startTime" : "2027-01-28T17:00:00+01:00",
+      "endTime" : "2027-01-28T20:30:00+01:00",
+      "venue" : "TenneT TSO",
+      "city" : "Arnhem",
+      "online" : false
+    } ]
   }, {
     "slug" : "Athens-Java-User-Group",
     "name" : "Athens Java User Group",
@@ -308,15 +316,7 @@
     "jug" : "BremenOldenburgJUG",
     "source" : "meetup",
     "url" : "https://www.meetup.com/jugbremen/",
-    "events" : [ {
-      "title" : "JUG Bremen-Oldenburg auf dem Lambertimarkt Oldenburg",
-      "url" : "https://www.meetup.com/jugbremen/events/317563433/",
-      "startTime" : "2026-12-22T18:30:00+01:00",
-      "endTime" : "2026-12-22T22:00:00+01:00",
-      "venue" : "Achternstraße 34",
-      "city" : "Oldenburg (Oldb)",
-      "online" : false
-    } ]
+    "events" : [ ]
   }, {
     "slug" : "DarmstadtJUG",
     "name" : "Java User Group Darmstadt",
@@ -384,7 +384,8 @@
     "name" : "Java User Group Göttingen (Java Stammtisch)",
     "jug" : "GoettingenJUG",
     "source" : "calendar",
-    "error" : "calendar feed not found (404): https://java.de/cal/jug-goettingen.ics -- the entry in GlobalWWJugs is out of date"
+    "url" : "https://java.de/stammtisch-goettingen",
+    "events" : [ ]
   }, {
     "slug" : "jug-hamburg",
     "name" : "Java User Group Hamburg",
@@ -507,14 +508,6 @@
     "source" : "meetup",
     "url" : "https://www.meetup.com/jug-oberpfalz/",
     "events" : [ {
-      "title" : "Building a Pub Quiz Master with LangChain4j Agentic and Mario Fusco",
-      "url" : "https://www.meetup.com/jug-oberpfalz/events/317864125/",
-      "startTime" : "2026-12-21T19:00:00+01:00",
-      "endTime" : "2026-12-21T21:00:00+01:00",
-      "venue" : null,
-      "city" : null,
-      "online" : true
-    }, {
       "title" : "Local AI Is 'a Curiosity at Best'. We Make It Read Invoices in Micronaut",
       "url" : "https://www.meetup.com/jug-oberpfalz/events/317557062/",
       "startTime" : "2026-12-23T20:00:00+01:00",
