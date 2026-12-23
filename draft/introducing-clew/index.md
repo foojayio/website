@@ -111,8 +111,7 @@ the form:
 
 ```java
 public record OrderForm(
-    @Schema(title = "Bags") @Min(1) @Max(12) int bags,
-    @Schema(title = "Gift wrap") boolean giftWrap) {}
+    @Schema(title = "Bags") @Min(1) @Max(12) int bags) {}
 
 @ClewTool(description = "Orders a coffee, after asking the user how much they want")
 public String orderCoffee(
@@ -231,6 +230,10 @@ Then that step runs again. No framework can know whether a payment provider acte
 whose reply never arrived. That's what `stepWithKey` is for: the key, shown in brackets in the log
 above, is the same each time the step runs. Pass it to your provider as the idempotency key, and
 the provider can recognize the repeat.
+
+The other steps can run twice too. The example uses a key only for the charge, but in a real
+application I'd do the same for the account, the storefront and the welcome email, or make sure
+each one is safe to repeat.
 
 For the same reason, keep side effects inside steps. Code outside them runs again on every replay.
 
