@@ -1,6 +1,6 @@
 ---
 title: "Property-based testing (vs. mutation testing)"
-date: "2027-01-21"
+date: "2027-01-15"
 description: "Code coverage can be gamed; mutation testing and property-based testing widen the safety net from two different angles."
 canonical: "https://blog.frankel.ch/property-based-testing-vs-mutation-testing/"
 authors:
