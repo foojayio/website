@@ -32,7 +32,7 @@ and in the [idris-spring-boot repository](https://github.com/mmhelloworld/idris-
 In a dependently typed language, a type can mention a value. The standard example is a vector that has its length in
 its type. With that, a function that takes the first element can demand a vector that is not empty:
 
-```
+```idris
 module Main
 
 import Data.Vect
@@ -155,7 +155,7 @@ package becomes an Idris module and each class a namespace in it: `org.apache.co
 
 This is `src/Main.idr`:
 
-```
+```idris
 module Main
 
 import Org.Apache.Commons.Lang3
@@ -232,7 +232,7 @@ can be put into one loop. Idris JVM now compiles tail calls in three ways.
 **Two functions that call each other**, where one of them is small, are fused: the small one is inlined into the
 other, and what is left is a function that calls itself. Take this pair:
 
-```
+```idris
 mutual
   isEven : Nat -> Bool
   isEven Z = True
@@ -306,7 +306,7 @@ result is a normal executable Spring Boot jar.
 
 An application is a list of routes. This is part of the example in the repository:
 
-```
+```idris
 0 PositiveId : Bits64 -> Type
 PositiveId n = So (n > 0)
 
