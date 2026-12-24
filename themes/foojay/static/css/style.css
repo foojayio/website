@@ -2174,6 +2174,9 @@ a.pagination__btn:hover { border-color: var(--ink); text-decoration: none; }
   color: var(--footer-muted); font-size: .87rem;
 }
 
+.footer-legal a[data-ketch-preferences] { display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap; }
+.privacy-icon { height: 1em; width: auto; }
+
 /* ----------------------------------------------------------- responsive -- */
 
 @media (min-width: 80rem) {

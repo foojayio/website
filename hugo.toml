@@ -905,6 +905,13 @@ enableGitInfo = true
   weight = 50
 
 [[menu.legal]]
+  name = "Your Privacy Choices"
+  url = "/privacy-policy/#cookies"
+  weight = 55
+  [menu.legal.params]
+    ketch = true
+
+[[menu.legal]]
   name = "Accessibility"
   url = "/accessibility/"
   weight = 60
