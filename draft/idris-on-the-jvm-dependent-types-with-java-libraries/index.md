@@ -359,7 +359,7 @@ constructors, `Circle` and `Rectangle`.
 
 ![IntelliJ IDEA splitting an Idris function clause into one clause for each constructor of the Shape type](intellij-case-split.gif)
 
-The plugin can also search for an expression that fits a hole, shows compiler errors as you type, navigates to
+The plugin can also search for an expression that fits a hole, shows compiler errors in the editor, navigates to
 definitions, and debugs Idris programs. The
 [IDE support page](https://idris-jvm.readthedocs.io/en/latest/general/ide-support.html) shows each feature with a
 short recording.
