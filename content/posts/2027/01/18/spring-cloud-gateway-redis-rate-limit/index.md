@@ -1,14 +1,19 @@
 ---
 title: "How a Spring Cloud Gateway upgrade gave one user two rate limits"
-date: "2026-01-01"
+date: "2027-01-18"
 description: "Request 21 hit the limit. Request 22 got through. A Java 17 test shows what changed in the Redis keys when we upgraded Spring Cloud Gateway."
 authors:
   - "ken-ahrens"
-image: "gateway.webp"
+image: "gateway.jpg"
 categories:
   - "Spring"
   - "Testing"
 canonical: "https://speedscale.com/blog/ai-agent-spring-boot-rate-limit/"
+related_posts:
+  - "jpa-stock-race-spring-tests"
+  - "async-mdc-cleanup-test"
+  - "when-http-200-lies"
+  - "the-148-ms-was-waiting-not-work"
 ---
 
 Our demo banking app gives a user 20 requests in a burst. What happens if the user spends all 20 looking at accounts, gets a 429 and clicks over to transactions?

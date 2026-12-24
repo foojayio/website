@@ -1,6 +1,6 @@
 ---
 title: "Idris on the JVM: Dependent Types With Your Java Libraries"
-date: "2026-01-01"
+date: "2027-01-20"
 description: "Idris JVM compiles Idris 2, a dependently typed language, to Java bytecode. Version 0.8.8 generates Java bindings and builds with Maven."
 authors:
   - "marimuthu-madasamy"
@@ -10,7 +10,10 @@ categories:
   - "Maven"
   - "Performance"
   - "Release Notes"
-related_posts: []
+related_posts:
+  - "java-class-file-api-hello-world"
+  - "btrace-3-classfile-api"
+  - "java-aot-cache-java-24-to-28"
 ---
 
 [Idris 2](https://www.idris-lang.org/) is a purely functional language with dependent types. [Idris JVM](https://github.com/mmhelloworld/idris-jvm)
@@ -355,13 +358,17 @@ There is an [IntelliJ IDEA plugin for Idris](https://github.com/mmhelloworld/idr
 side: completion after `ArrayList.` offers the methods of the Java class, and choosing one that the program has not
 used yet generates its binding in the background.
 
-![IntelliJ IDEA completing a method of java.util.ArrayList in an Idris file, then showing the Idris binding that was generated for it](intellij-java-completion.gif)
+{{< gallery cols="1" >}}
+intellij-java-completion.webp | IntelliJ IDEA completing a method of java.util.ArrayList in an Idris file, then showing the generated Idris binding | Animated recording of code completion on ArrayList in an Idris file, followed by the generated binding
+{{< /gallery >}}
 
 Idris is designed for writing programs together with the compiler: you write a type, and the editor does part of the
 work from it. Below, the case split action replaces a variable of type `Shape` with one clause for each of its
 constructors, `Circle` and `Rectangle`.
 
-![IntelliJ IDEA splitting an Idris function clause into one clause for each constructor of the Shape type](intellij-case-split.gif)
+{{< gallery cols="1" >}}
+intellij-case-split.webp | IntelliJ IDEA splitting an Idris function clause into one clause for each constructor of the Shape type | Animated recording of the case split action turning one Shape clause into a Circle clause and a Rectangle clause
+{{< /gallery >}}
 
 The plugin can also search for an expression that fits a hole, shows compiler errors in the editor, navigates to
 definitions, and debugs Idris programs. The
