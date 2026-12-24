@@ -48,6 +48,10 @@ Fill the earliest free weekday slots, then apply the spacing rules:
 * Spread rather than cram: leave a day with a free slot empty only when it
   improves the mix.
 
+Keep a one-line reason per post (the related posts and dates that shaped the
+choice): the PR comment tells the author why that date ("Comment on the pull
+request" in `foojay-schedule-posts-single`).
+
 Show the table (date, post, author, PR) in your reply. The user's request is the
 authorisation, so proceed unless something is ambiguous.
 

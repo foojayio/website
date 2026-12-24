@@ -231,6 +231,13 @@ Your author profile: https://foojay.io/today/author/SLUG/
 You may need to wait a few minutes for the profile with the scheduled post to appear, as it takes up to 10 minutes to publish after the commit."
 ```
 
+Also say, in one or two friendly sentences, **why that date**: name the posts
+that shaped it, e.g. "Several Spring posts are scheduled between 4 and 14
+January, so we placed yours on Monday 18 January to give it room." Use the
+real neighbours (same category or topic, the author's other posts, a busy or
+low-read day you avoided), never a generic line. When the date was the
+author's or the maintainer's own pick, skip this.
+
 Also mention here anything you changed beyond the date (generated header,
 replaced `related_posts` slugs, categories added).
 
