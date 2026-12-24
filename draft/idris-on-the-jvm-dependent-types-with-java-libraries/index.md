@@ -180,7 +180,7 @@ main = do
   putStrLn ("sorted first: " ++ first)
   printLn !(ArrayList.size xs)
 
-  -- Methods that can return null come back as Maybe, so a miss is a value.
+  -- Map.get is known to return null, so it comes back as Maybe: a miss is a value.
   stock <- the (IO (HashMap String Int)) HashMap.new
   _ <- HashMap.put stock "apple" 3
   Just n <- HashMap.get stock "apple"
@@ -198,6 +198,10 @@ A few notes for readers who have not seen Idris:
 - `the (IO (ArrayList String)) ArrayList.new` says which type the new list has; `the` is a type annotation.
 - `HashMap.get` returns `Maybe v`. The compiler makes the program handle both `Just` and `Nothing`, so a missing key
   cannot turn into a `NullPointerException` later.
+- The generator does this for methods it knows can return null: those with a `@Nullable` or `@CheckForNull`
+  annotation, and a list of JDK methods, which have no annotations, such as `get`, `put` and `remove` of `Map` and
+  `poll` and `peek` of queues and deques. Any other Java method that returns null still gives a null to the Idris
+  program, so check the documentation of the library for those.
 
 Build and run it:
 
