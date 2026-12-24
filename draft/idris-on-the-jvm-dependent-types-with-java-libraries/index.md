@@ -347,11 +347,21 @@ derives an OpenAPI document from the routes.
 
 ## Editor support
 
-There is an [IntelliJ IDEA plugin for Idris](https://github.com/mmhelloworld/idris-intellij). Idris is designed for
-writing programs together with the compiler: you write a type, and the editor can generate the clauses of a function,
-split a variable into its cases, or search for an expression that fits a hole. The plugin offers those actions, as
-well as completion that includes Java classes, and debugging. The
-[IDE support page](https://idris-jvm.readthedocs.io/en/latest/general/ide-support.html) shows each of them with a
+There is an [IntelliJ IDEA plugin for Idris](https://github.com/mmhelloworld/idris-intellij). It knows about the Java
+side: completion after `ArrayList.` offers the methods of the Java class, and choosing one that the program has not
+used yet generates its binding in the background.
+
+![IntelliJ IDEA completing a method of java.util.ArrayList in an Idris file, then showing the Idris binding that was generated for it](intellij-java-completion.gif)
+
+Idris is designed for writing programs together with the compiler: you write a type, and the editor does part of the
+work from it. Below, the case split action replaces a variable of type `Shape` with one clause for each of its
+constructors, `Circle` and `Rectangle`.
+
+![IntelliJ IDEA splitting an Idris function clause into one clause for each constructor of the Shape type](intellij-case-split.gif)
+
+The plugin can also search for an expression that fits a hole, shows compiler errors as you type, navigates to
+definitions, and debugs Idris programs. The
+[IDE support page](https://idris-jvm.readthedocs.io/en/latest/general/ide-support.html) shows each feature with a
 short recording.
 
 ## Where to go from here
