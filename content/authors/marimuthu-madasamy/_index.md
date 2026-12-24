@@ -6,7 +6,7 @@ bio: "Marimuthu Madasamy is the author of Idris JVM, the JVM backend for the Idr
 description: ""
 bluesky: ""
 mastodon: ""
-linkedin: ""
+linkedin: "https://www.linkedin.com/in/marimuthu-madasamy/"
 github: "https://github.com/mmhelloworld"
 website: "https://mmhelloworld.github.io"
 ---
