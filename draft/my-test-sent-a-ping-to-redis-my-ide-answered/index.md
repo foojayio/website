@@ -61,11 +61,12 @@ then Docker starts nginx on the same port:
 
 ```bash
 python3 -m http.server 55123 --bind 127.0.0.1 --directory "$(mktemp -d)" >/dev/null 2>&1 &
+server=$!
 sleep 1
-docker run -d --rm --name port-test -p 55123:80 nginx:alpine
+container=$(docker run -d --rm -p 55123:80 nginx:alpine)
 sleep 2
 curl -sI http://127.0.0.1:55123 | grep -i server
-docker stop port-test; kill %1
+docker stop "$container"; kill "$server"
 ```
 
 Docker gives no error, and Python answers:
@@ -119,6 +120,10 @@ static boolean isRedis(String host, int port) throws IOException {
 An HTTP server answers with an `H`, so this returns `false`. The time limit matters as well: without it, a program that
 says nothing would block your test. In that case the method throws a `SocketTimeoutException`, which also means "this is
 not my Redis".
+
+One limit: this recognises the service, not the exact container. Another Redis on the same port would answer `+PONG` as
+well. That is much less likely, because a Redis on your Mac normally listens on its own port 6379, and Docker Desktop
+takes the random ports from 49152 up.
 
 Every service has its own hello:
 
