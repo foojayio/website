@@ -159,14 +159,47 @@ It was tested against HSQLDB 2.7 with the full contract suite.
 
 ## Try it
 
-Add the session starter and point your data source at SQL Server or HSQLDB; the dialect is picked for you.
+You need Spring AI 2.1.0 or later for SQL Server and 2.1.1 or later for HSQLDB.
+Import the Spring AI BOM, so that the Spring AI modules need no version of their own:
+
+```xml
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-bom</artifactId>
+            <version>2.1.1</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+```
+
+Then add the session starter and the driver of your database; Spring Boot manages the driver versions:
 
 ```xml
 <dependency>
     <groupId>org.springframework.ai</groupId>
     <artifactId>spring-ai-starter-model-session-jdbc</artifactId>
 </dependency>
+
+<!-- SQL Server -->
+<dependency>
+    <groupId>com.microsoft.sqlserver</groupId>
+    <artifactId>mssql-jdbc</artifactId>
+    <scope>runtime</scope>
+</dependency>
+
+<!-- or HSQLDB -->
+<dependency>
+    <groupId>org.hsqldb</groupId>
+    <artifactId>hsqldb</artifactId>
+    <scope>runtime</scope>
+</dependency>
 ```
+
+Point your data source at the database; the dialect is picked for you.
 
 ```yaml
 spring:
