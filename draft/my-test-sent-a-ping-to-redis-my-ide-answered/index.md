@@ -110,16 +110,17 @@ static boolean isRedis(String host, int port) throws IOException {
         socket.connect(new InetSocketAddress(host, port), 2_000);
         socket.setSoTimeout(2_000);
         socket.getOutputStream().write("PING\r\n".getBytes(US_ASCII));
-        int first = socket.getInputStream().read();
-        // "+PONG", or an error like "-NOAUTH" when Redis needs a password
-        return first == '+' || first == '-';
+        var reader = new BufferedReader(new InputStreamReader(socket.getInputStream(), US_ASCII));
+        String answer = String.valueOf(reader.readLine());
+        // A Redis that needs a password answers "-NOAUTH Authentication required."
+        return answer.equals("+PONG") || answer.startsWith("-NOAUTH");
     }
 }
 ```
 
-An HTTP server answers with an `H`, so this returns `false`. The time limit matters as well: without it, a program that
-says nothing would block your test. In that case the method throws a `SocketTimeoutException`, which also means "this is
-not my Redis".
+An HTTP server answers something like `HTTP/1.0 400 Bad Request`, so this returns `false`. The time limit matters as well:
+without it, a program that says nothing would block your test. In that case the method throws a `SocketTimeoutException`,
+which also means "this is not my Redis".
 
 One limit: this recognises the service, not the exact container. Another Redis on the same port would answer `+PONG` as
 well. That is much less likely, because a Redis on your Mac normally listens on its own port 6379, and Docker Desktop
@@ -129,7 +130,7 @@ Every service has its own hello:
 
 | Service | The test says | The right answer |
 |---|---|---|
-| Redis, Valkey | `PING` | starts with `+` or `-` |
+| Redis, Valkey | `PING` | `+PONG`, or `-NOAUTH` with a password |
 | PostgreSQL | "Can we encrypt?" | `S` or `N` |
 | Kafka | "What can you do?" | the number of my request |
 | Artemis | `AMQP` | `AMQP` |
