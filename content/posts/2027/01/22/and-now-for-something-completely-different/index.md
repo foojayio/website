@@ -1,6 +1,6 @@
 ---
 title: "And Now for Something Completely Different"
-date: "2026-12-25"
+date: "2027-01-22"
 description: "Write an app, a Flask server or a command line tool in Python, and it compiles to a native binary for iOS, Android, desktop, the web and Linux servers."
 authors: ["shai-almog"]
 image: "and-now-for-something-completely-different-bd9c58207f.jpg"
@@ -12,7 +12,6 @@ canonical: "https://www.codenameone.com/blog/and-now-for-something-completely-di
 For fourteen years this blog has been about Java, and for the last few about Kotlin too. So without further ado:
 
 <aside style="border-left: 4px solid #007aff; padding: 14px 18px; margin: 24px 0; border-radius: 4px; font-size: 0.95em;"><strong>What is Codename One?</strong> Codename One is an open-source framework for building native iOS, Android, desktop, and web apps from a single Java or Kotlin codebase. Learn more at <a href="https://www.codenameone.com/">codenameone.com</a>.</aside>
-
 
 ```bash
 pip install codenameone
@@ -87,9 +86,9 @@ hi.add(BorderLayout.CENTER, HiWorld())
 hi.show()
 ```
 
-
-<figure style="margin:24px auto;max-width:260px"><img src="python-hiworld-5161770e02.png" alt="A red screen with the words Hi World drawn by a custom component" loading="lazy" style="width:100%;height:auto" /><figcaption>The component above, filling a form.</figcaption></figure>
-
+{{< gallery cols="1" >}}
+python-hiworld-5161770e02.png | The component above, filling a form. | A red screen with the words Hi World drawn by a custom component
+{{< /gallery >}}
 
 The project is a Python project. You need Python 3.9 or newer and nothing else. The first build fetches its own toolchain into `~/.codenameone` and leaves your `JAVA_HOME` alone. Configuration lives where you expect it:
 
@@ -269,7 +268,6 @@ Your side of the bargain is small. Annotate the hot path (`int`, `float`, `str`,
 
 Now the part that makes compiler people wince.
 
-
 ```mermaid
 flowchart LR
     P[Python source] --> T[Whole program transpiler]
@@ -282,7 +280,6 @@ flowchart LR
     B --> W[JavaScript for the browser]
     B --> S[JVM: simulator and debugger]
 ```
-
 
 Python becomes Java source. Java becomes bytecode. The bytecode becomes C. C becomes your binary. That's four languages for a hello world.
 
@@ -304,14 +301,12 @@ cn1 new mygame --template ledge
 cn1 new --list-templates
 ```
 
-
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;align-items:start;margin:24px 0">
-<figure style="margin:0"><img src="ledge-python-level-b03806ed50.jpg" alt="Ledge, a platform game, running from its Python edition" loading="lazy" style="width:100%;height:auto" /><figcaption>Ledge.</figcaption></figure>
-<figure style="margin:0"><img src="lingo-today-2b9704ea31.jpg" alt="Lingo, a language learning app" loading="lazy" style="width:100%;height:auto" /><figcaption>Lingo.</figcaption></figure>
-<figure style="margin:0"><img src="plaza-feed-latest-05ba1704c0.jpg" alt="Plaza, a social feed" loading="lazy" style="width:100%;height:auto" /><figcaption>Plaza.</figcaption></figure>
-<figure style="margin:0"><img src="slate-book-slots-83af149a2b.jpg" alt="Slate, a booking app showing available slots" loading="lazy" style="width:100%;height:auto" /><figcaption>Slate.</figcaption></figure>
-</div>
-
+{{< gallery cols="2" >}}
+ledge-python-level-b03806ed50.jpg | Ledge. | Ledge, a platform game, running from its Python edition
+lingo-today-2b9704ea31.jpg | Lingo. | Lingo, a language learning app
+plaza-feed-latest-05ba1704c0.jpg | Plaza. | Plaza, a social feed
+slate-book-slots-83af149a2b.jpg | Slate. | Slate, a booking app showing available slots
+{{< /gallery >}}
 
 Not everything moved. It's a lot of code and we ran out of time before we ran out of demos, so the rest is Java only for now. The [Python demos page](https://www.codenameone.com/python/demos/) has the current list.
 
@@ -341,18 +336,14 @@ In any other week this would have been the headline.
 
 Getting an app onto a real iPhone has always started with an Apple developer account, a certificate, a provisioning profile and a wait. **Codename One Instant** removes all four. Install it on the device, run `mvn compile cn1:push -Dcn1.push.lan`, and your project is running on the phone seconds later, over your own Wi-Fi. No account, no certificate, no cable, no build, and nothing touches our cloud. You push from Windows, Linux or a Mac.
 
-
 <video controls playsinline preload="metadata" poster="https://www.codenameone.com/blog/media-1218/instant-computer-push.jpg" style="width:100%;max-width:640px;height:auto;display:block;margin:16px auto" aria-label="A project pushed from a computer starting on an iPhone running Codename One Instant"><source src="https://www.codenameone.com/blog/media-1218/instant-computer-push.mp4" type="video/mp4"><a href="https://www.codenameone.com/blog/media-1218/instant-computer-push.mp4">Download the push video</a>.</video>
-
 
 Edit a screen, push, look at the phone. That loop used to take minutes on a good day, and now it's shorter than reading this paragraph. The app also carries a Java compiler and an editor, so you can write and run code on the device itself, on a train, with no computer at all.
 
-
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px;align-items:start;margin:24px auto;max-width:520px">
-<figure style="margin:0"><img src="instant-editor-phone-ab24972fcb.jpg" alt="The Codename One Instant code editor on a phone" loading="lazy" style="width:100%;height:auto" /><figcaption>A Java compiler on the phone.</figcaption></figure>
-<figure style="margin:0"><img src="instant-pushed-1802f25d8d.png" alt="A program pushed from a computer running inside Codename One Instant" loading="lazy" style="width:100%;height:auto" /><figcaption>A project pushed from a computer.</figcaption></figure>
-</div>
-
+{{< gallery cols="2" >}}
+instant-editor-phone-ab24972fcb.jpg | A Java compiler on the phone. | The Codename One Instant code editor on a phone
+instant-pushed-1802f25d8d.png | A project pushed from a computer. | A program pushed from a computer running inside Codename One Instant
+{{< /gallery >}}
 
 It's a TestFlight beta as of today: [request access](https://cloud.codenameone.com/beta/LY5FvnF3TakTmZ_1POmbISGEbWTzJ28y). Saturday's [article](https://www.codenameone.com/blog/run-your-app-on-an-iphone-in-seconds/) covers pairing, what the interpreter costs and what a guest app can't do.
 
@@ -386,9 +377,9 @@ Monday's [article](https://www.codenameone.com/blog/hand-out-a-link-approve-beta
 
 Agents write 3D quickly because they've read a mountain of three.js. So we built a scene API with the same shape: `Scene`, `PerspectiveCamera`, `BoxGeometry`, `MeshStandardMaterial`, `OrbitControls`, 133 of the names an agent reaches for. The agent leans on what it already knows, and the compiler tells it when it's wrong, which JavaScript never did.
 
-
-<figure style="margin:24px auto;max-width:300px"><img src="scene-gallery-0d19e43542.jpg" alt="A 3D scene with a torus knot, glowing cubes, shadows and bloom rendered on an iPhone" loading="lazy" style="width:100%;height:auto" /><figcaption>Rendered with Metal on an iPhone.</figcaption></figure>
-
+{{< gallery cols="1" >}}
+scene-gallery-0d19e43542.jpg | Rendered with Metal on an iPhone. | A 3D scene with a torus knot, glowing cubes, shadows and bloom rendered on an iPhone
+{{< /gallery >}}
 
 Tuesday's [article](https://www.codenameone.com/blog/vibe-code-3d-apps-that-compile/) has the code and the parity matrix.
 
@@ -396,13 +387,11 @@ Tuesday's [article](https://www.codenameone.com/blog/vibe-code-3d-apps-that-comp
 
 A support chat for your app and your website, like the one you rent from Intercom or Crisp, is now part of Codename One: a chat bubble in the app, a one line script tag for a static site, an agent inbox, and an AI assistant that reads your knowledge base and hands off to a person.
 
-
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:16px;align-items:start;margin:24px auto;max-width:620px">
-<figure style="margin:0"><img src="support-chat-ab08629b7b.png" alt="The support chat inside an app after the assistant handed over to a person" loading="lazy" style="width:100%;height:auto" /><figcaption>In the app.</figcaption></figure>
-<figure style="margin:0"><img src="support-widget-553a56cc11.png" alt="The support chat widget on a website" loading="lazy" style="width:100%;height:auto" /><figcaption>On a website.</figcaption></figure>
-<figure style="margin:0"><img src="support-inbox-647ee33c28.png" alt="The agent inbox listing open conversations" loading="lazy" style="width:100%;height:auto" /><figcaption>The agent inbox.</figcaption></figure>
-</div>
-
+{{< gallery cols="3" >}}
+support-chat-ab08629b7b.png | In the app. | The support chat inside an app after the assistant handed over to a person
+support-widget-553a56cc11.png | On a website. | The support chat widget on a website
+support-inbox-647ee33c28.png | The agent inbox. | The agent inbox listing open conversations
+{{< /gallery >}}
 
 Wednesday's [article](https://www.codenameone.com/blog/your-own-support-chat-in-app-and-on-the-web/) covers the setup and why we built it.
 
@@ -410,12 +399,10 @@ Wednesday's [article](https://www.codenameone.com/blog/your-own-support-chat-in-
 
 An agent can produce a working screen in a minute, and you can usually tell an agent made it. We rewrote the UI skills our projects hand to agents, added a lint that catches what they get wrong, and ran both over our own console. There's also a prompt injection guard for anything you build that puts user text in front of a model. Thursday's [article](https://www.codenameone.com/blog/ai-built-uis-that-dont-look-ai-built/) has the rules and the tools.
 
-
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;align-items:start;margin:24px auto">
-<figure style="margin:0"><img src="tools-gamebuilder-editor-before-6c345e2008.jpg" alt="The Game Builder editor before, with a fixed navy theme and oversized controls" loading="lazy" style="width:100%;height:auto" /><figcaption>Our Game Builder, before.</figcaption></figure>
-<figure style="margin:0"><img src="tools-gamebuilder-editor-after-8f380f1ed4.jpg" alt="The Game Builder editor after, using the native desktop theme" loading="lazy" style="width:100%;height:auto" /><figcaption>And after the same rules were applied.</figcaption></figure>
-</div>
-
+{{< gallery cols="2" >}}
+tools-gamebuilder-editor-before-6c345e2008.jpg | Our Game Builder, before. | The Game Builder editor before, with a fixed navy theme and oversized controls
+tools-gamebuilder-editor-after-8f380f1ed4.jpg | And after the same rules were applied. | The Game Builder editor after, using the native desktop theme
+{{< /gallery >}}
 
 ### Text sits on the baseline everywhere
 
@@ -426,7 +413,6 @@ Text positioning is now consistent across platforms. If you compensated for the 
 ### Google will require credential restore
 
 Google Play is adding a technical quality requirement: a user who moves to a new phone should be signed back into your app with zero taps. It takes effect in April 2027. We're already there:
-
 
 **Java**
 
@@ -471,10 +457,9 @@ def restored(ok):
 RestoreCredentials.restore().ready(restored)
 ```
 
-
 `Login`, `FirebaseAuth` and `OidcClient` report sign-in and sign-out to it by themselves, and the backend has the matching endpoint.
 
-## No new templates this week
+## No new templates this time
 
 For months every one of these posts has announced a new template or demo. This one doesn't, and you'll see fewer from now on.
 

@@ -1,6 +1,6 @@
 ---
 title: "Spring AI Session Memory on SQL Server and HSQLDB: The Problems and the Fixes"
-date: "2026-01-01"
+date: "2027-01-21"
 description: "Spring AI session memory did not run on SQL Server or HSQLDB. What stood in the way, how it was fixed, and what it means for your application."
 authors:
   - "durga-dasepalli"
@@ -9,7 +9,11 @@ categories:
   - "Spring"
   - "AI"
   - "Databases"
-related_posts: []
+related_posts:
+  - "building-token-budgets-for-spring-ai-the-problems-i-didnt-expect"
+  - "spring-ai-agent-vs-langchain4j-agentic"
+  - "the-transactional-outbox-solves-data-loss-not-operations"
+  - "how-to-send-prompts-in-bulk-with-spring-ai-and-java-virtual-threads"
 ---
 
 Spring AI 2.1 introduced a new way to give an AI application memory: the session.
