@@ -1,6 +1,6 @@
 ---
 title: "My test sent a PING to Redis. My IDE answered."
-date: "2026-01-01"
+date: "2027-01-28"
 description: "On a Mac, a Testcontainers test can reach your IDE instead of the container. Why it happens, how to see it in ten seconds, and how to protect your tests."
 authors:
   - "mohamed-ibrahim-ali"
@@ -41,7 +41,9 @@ It wasn't Docker. It was IntelliJ. In a later run I also caught the full answer,
 
 ## Two programs, one port number
 
-![My test connects to localhost:63139. The IDE listens on 127.0.0.1:63139 and gets the request. The Redis container is published on the same port for every address and hears nothing.](two-programs-one-port.png)
+{{< gallery cols="1" >}}
+two-programs-one-port.png | Two programs listening on the same port | My test connects to localhost:63139. The IDE listens on 127.0.0.1:63139 and gets the request. The Redis container is published on the same port for every address and hears nothing.
+{{< /gallery >}}
 
 When you start a container for a test, Docker Desktop gives it a random free port on your Mac. IntelliJ also listens on
 many ports for its own work. On my Mac there were more than 20, in the same range of numbers.
@@ -100,7 +102,9 @@ None of these messages says "you are talking to your IDE".
 The fix is simple. After a container has started, say a short hello and check the answer. When something else answers,
 stop the container and start it again. A new start gets a new port.
 
-![Start the container, say hello and check the answer. If the right service answers, run the tests. If not, start the container again on another port, three times at most.](say-hello-first.png)
+{{< gallery cols="1" >}}
+say-hello-first.png | Say hello first, then run the tests | Start the container, say hello and check the answer. If the right service answers, run the tests. If not, start the container again on another port, three times at most.
+{{< /gallery >}}
 
 For Redis, a few lines of plain Java are enough:
 
