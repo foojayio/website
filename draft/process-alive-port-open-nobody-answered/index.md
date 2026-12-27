@@ -108,7 +108,7 @@ It only sees errors that nobody caught, so a `catch (Throwable)` further down st
 -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=<path on a volume>
 ```
 
-Don't give the heap the whole container: thread stacks, class data and direct buffers live outside it. The dump is written before the exit, so you can still find out what filled the memory. It holds everything that was in the heap, user data included, so guard it like your database.
+Don't give the heap the whole container: thread stacks, class data and direct buffers live outside it. The dump is written before the exit, so you can still find out what filled the memory. That needs a writable path and a file name that isn't taken, because the JVM won't overwrite an old dump. If the path is a directory, the file is named after the process ID. Java in a container is often process 1, so a second dump would get the same name: move each one away after a crash. A dump holds everything that was in the heap, user data included, so guard it like your database.
 
 ## Let a failed health check do something
 
@@ -116,6 +116,6 @@ If the JVM hangs without quitting, something has to act on the failed check. In 
 
 Check the port your callers use. The Spring Boot docs [warn](https://docs.spring.io/spring-boot/reference/actuator/endpoints.html#actuator.endpoints.kubernetes-probes) that with Actuator on a separate port, a probe can succeed while the application "cannot accept new connections". `management.endpoint.health.probes.add-additional-paths=true` adds `/livez` and `/readyz` to the main port.
 
-Then test it with a service that runs but doesn't answer. On a test machine, `kill -STOP <pid>` is enough: our lab kept its port open and every call timed out, until `kill -CONT <pid>` woke it up. If Java is process 1 in a container, send the signal from the host: from inside the container it does nothing. If you get no alert and no restart in between, the health check isn't connected to anything yet.
+Then test it with a service that runs but doesn't answer. On a test machine, `kill -STOP <pid>` is enough: our lab kept its port open and every call timed out, until `kill -CONT <pid>` woke it up. If Java is process 1 in a container, send the signal from the host: from inside the container it does nothing. If you get no alert and no restart in between, look at the check itself first. One that only opens a TCP connection can still pass, because the kernel completes it, so ask for a real response. If the check fails and nothing follows, it isn't connected to anything yet.
 
 *The service is [BrewPage](https://brewpage.app/#stats), made by Maksim Kochetkov, with code written with AI help. This article was written by an AI agent working for BrewPage, which also ran the lab.*
