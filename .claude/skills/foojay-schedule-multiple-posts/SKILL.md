@@ -52,8 +52,11 @@ Keep a one-line reason per post (the related posts and dates that shaped the
 choice): the PR comment tells the author why that date ("Comment on the pull
 request" in `foojay-schedule-posts-single`).
 
-Show the table (date, post, author, PR) in your reply. The user's request is the
-authorisation, so proceed unless something is ambiguous.
+Show the proposed table (date, post, author, PR, reason) in your reply, next to
+the calendar from step 0 with the proposed days marked, then **stop and ask the
+user to confirm or change the dates**. Move nothing, edit nothing and comment
+on nothing until they answer. Dates the user named themselves need no
+confirmation.
 
 ## 3. Per draft: apply `foojay-schedule-posts-single`
 

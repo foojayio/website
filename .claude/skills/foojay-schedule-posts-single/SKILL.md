@@ -31,6 +31,12 @@ second thought.
 use `foojay-schedule-calendar` and paste the table into your reply text (tool output is not visible to the user), so the user can pick a date.
 Avoid the days it flags as low-read unless the user insists.
 
+**Confirm a date you proposed.** When you chose the date rather than the user,
+show the calendar with that day marked and the reason (neighbouring posts on
+the same topic or by the same author), then **wait for the user to confirm or
+change it** before moving the draft. A date the user named needs no
+confirmation.
+
 ## Steps
 
 ### Check the frontmatter
