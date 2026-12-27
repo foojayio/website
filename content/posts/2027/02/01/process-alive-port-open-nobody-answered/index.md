@@ -1,6 +1,6 @@
 ---
 title: "The Process Was Alive, the Port Was Open, and Nobody Answered"
-date: "2026-01-01"
+date: "2027-02-01"
 description: "An OutOfMemoryError killed Tomcat's acceptor thread, the JVM lived on, and no restart came. What the exit flag catches, what it misses, and a lab to try."
 authors:
   - "maksim-kochetkov"
@@ -24,7 +24,9 @@ The container had 1 GB and we had set no memory flags, so the JVM took [its defa
 
 The socket stayed open too, and the kernel kept putting connections in a queue that nobody emptied. We found 101 of them there, which means it was full: Tomcat [asks for 100 by default](https://tomcat.apache.org/tomcat-11.0-doc/config/http.html), and Linux [lets in one more](https://github.com/torvalds/linux/blob/v6.8/include/net/sock.h#L1004-L1007).
 
-![Callers pass the proxy and stop in the kernel queue, full with 101 connections. The acceptor thread behind it is dead. The restart policy sees a running process, and nobody is told that the health check fails.](queue.png)
+{{< gallery cols="1" >}}
+queue.jpg | Why callers hang while the process looks healthy | Callers pass the proxy and stop in the kernel queue, full with 101 connections. The acceptor thread behind it is dead. The restart policy sees a running process, and nobody is told that the health check fails.
+{{< /gallery >}}
 
 Our restart policy was `unless-stopped`. Docker [restarts a container when it exits](https://docs.docker.com/engine/containers/start-containers-automatically/), and ours never did. When we looked, the health check had failed 179 times in a row, but in plain Docker that only marks the container "unhealthy", and we had no alert on it.
 
@@ -68,7 +70,9 @@ Start it with `java -Xmx32m Lab.java` and run `curl -m 2 http://127.0.0.1:8089/`
 
 On a Mac with JDK 21, 25 and 27 we got the same result each time: four answers, one broken connection and then only timeouts, while `lsof -i :8089` still showed Java listening. With `-XX:+ExitOnOutOfMemoryError` added, the first five calls ended the same way, but then the process quit with exit code 3 and the other four were refused at once. A restart policy can act on that.
 
-![Nine calls. Without the flag: four answers, one broken, four timeouts, process alive. With it: four answers, one broken, four refused, process gone with exit code 3.](lab.png)
+{{< gallery cols="1" >}}
+lab.png | The nine-call lab, with and without the exit flag | Nine calls. Without the flag: four answers, one broken, four timeouts, process alive. With it: four answers, one broken, four refused, process gone with exit code 3.
+{{< /gallery >}}
 
 The lab is simpler than our case: its acceptor uses up the memory itself, while in a real service other threads can do that.
 
