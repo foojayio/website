@@ -1,6 +1,6 @@
 ---
 title: "The Process Was Alive, the Port Was Open, and Nobody Answered"
-date: "2027-02-01"
+date: "2027-01-14"
 description: "An OutOfMemoryError killed Tomcat's acceptor thread, the JVM lived on, and no restart came. What the exit flag catches, what it misses, and a lab to try."
 authors:
   - "maksim-kochetkov"
