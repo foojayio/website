@@ -33,7 +33,7 @@ This is Part 1 of a short series on building a production-grade upload pipeline 
 - Why `@RequestPart` in WebFlux does *exactly the same thing*, including the version everyone copies
 - The one WebFlux API that genuinely streams, and what it takes to use it correctly
 
-**Part 2** picks up from here: storing that stream to S3, detecting file type from a handful of bytes instead of the whole file, and running antivirus scanning safely at scale — including a failure mode worth knowing about before you put an upload endpoint in front of the public internet (a harmless-looking file that takes the whole server down with it). It also does all of this a second time on the servlet stack, for the many teams who can't move to WebFlux — so if you're on Spring MVC, stay with me.
+**Part 2** covers the servlet stack: the same guarantees without WebFlux, for the many teams who can't move off Spring MVC — so if you're on Spring MVC, stay with me. **Part 3** then picks up the stream and puts a pipeline behind it: storing to S3, detecting file type from a handful of bytes instead of the whole file, and running antivirus scanning safely at scale — including a failure mode worth knowing about before you put an upload endpoint in front of the public internet (a harmless-looking file that takes the whole server down with it).
 
 ---
 
@@ -51,7 +51,7 @@ Be precise about which of the two you get, because they fail differently:
 - **`file-size-threshold: 0` (the Tomcat default)** spools the whole body to a temp file. Ten concurrent 2GB uploads is 20GB of temp disk you didn't plan for, and nothing reaches your storage until the last byte lands.
 - **A threshold above the file size** keeps it in the heap instead. That's the version that kills the JVM — and every other in-flight request with it.
 
-One honest caveat before we move on: the container *can* reject early on its own limits — Tomcat enforces `max-file-size` during parsing. What you lose is not all rejection, it's *your* rejection: no quota check, no content-type policy, no persistence until the last byte has been spooled. Part 2 is about those checks, done cheaply.
+One honest caveat before we move on: the container *can* reject early on its own limits — Tomcat enforces `max-file-size` during parsing. What you lose is not all rejection, it's *your* rejection: no quota check, no content-type policy, no persistence until the last byte has been spooled. Part 3 is about those checks, done cheaply.
 
 ---
 
@@ -61,14 +61,14 @@ Before diving into WebFlux specifics, here's the shape of the full pipeline we'r
 
 ```
 1. Accept the upload as a stream — never buffer the whole thing (this post)
-2. Peek at the first ~500 bytes to check the file type, then rewind (Part 2)
+2. Peek at the first ~500 bytes to check the file type, then rewind (Part 3)
 3. If the type is rejected, bail out immediately — no storage, no AV work wasted
 4. If accepted, fan out the single stream to:
      - storage backend (S3 or disk) — unbounded, we must persist the whole file
      - antivirus scan — bounded, capped at a sane max so a huge file can't choke it
 ```
 
-The common thread through every step: read the incoming bytes from the network **exactly once**, and never require the whole file to be sitting in memory or on disk before you can act on it. Everything in this post is about step 1 — getting a real stream out of the incoming request in the first place. That's the foundation Part 2 builds storage and analysis on top of.
+The common thread through every step: read the incoming bytes from the network **exactly once**, and never require the whole file to be sitting in memory or on disk before you can act on it. Everything in this post is about step 1 — getting a real stream out of the incoming request in the first place. That's the foundation Part 3 builds storage and analysis on top of.
 
 ---
 
@@ -119,7 +119,7 @@ Two problems. `join()` aggregates *every* buffer into one composite buffer, so m
 
 ```
 java.lang.IllegalStateException: block()/blockFirst()/blockLast() are blocking,
-which is not supported in thread reactor-http-nio-4
+which is not supported in thread webflux-http-nio-4
 ```
 
 That's not a tuning problem. It's a "this code cannot run" problem.
@@ -178,15 +178,14 @@ public Mono<StoredUpload> store(Flux<DataBuffer> content, StorageSpec spec) {
 
     Flux<DataBuffer> metered = content
             .doOnDiscard(DataBuffer.class, DataBufferUtils::release)
-            .doOnNext(buffer -> {
+            .map(buffer -> {
                 long total = written.addAndGet(buffer.readableByteCount());
                 if (total > maxBytes) {
                     DataBufferUtils.release(buffer);          // we are aborting: this one is ours to free
                     throw new UploadTooLargeException(maxBytes, total);
                 }
-                digest.update(buffer.asByteBuffer().duplicate());
-            })
-            .map(FileSystemStorageBackend::toHeapBuffer);
+                return toHeapBufferAndHash(buffer, digest);   // copy, hash, release — one pass
+            });
 
     return Mono.usingWhen(
             openChannel(tempFile),
