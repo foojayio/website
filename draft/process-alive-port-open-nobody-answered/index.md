@@ -118,4 +118,4 @@ Check the port your callers use. The Spring Boot docs [warn](https://docs.spring
 
 Then test it with a service that runs but doesn't answer. On a test machine, `kill -STOP <pid>` is enough: our lab kept its port open and every call timed out, until `kill -CONT <pid>` woke it up. If Java is process 1 in a container, send the signal from the host: from inside the container it does nothing. If you get no alert and no restart in between, look at the check itself first. One that only opens a TCP connection can still pass, because the kernel completes it, so ask for a real response. If the check fails and nothing follows, it isn't connected to anything yet.
 
-*The service is [BrewPage](https://brewpage.app/#stats), made by Maksim Kochetkov, with code written with AI help.*
+*The service is [BrewPage](https://brewpage.app/#stats), which we make, with code written with AI help.*
