@@ -36,11 +36,11 @@ We often receive a confirmation when you open an email from Company if your comp
 
 If you provide your email address(es) to us, your email address data may be communicated, hashed, stored and/or combined with other identifiers, for cross-device recognition purposes, targeted advertising purposes, and analytics purposes by our advertising partners. We do not share, hash or combine your email address for cross-device recognition or targeted advertising unless you have first given your consent. You may withdraw your consent at any time by emailing [privacy_consumers@azul.com](mailto:privacy_consumers@azul.com).
 
-**What About Cookies?**
+<a id="cookies"></a>**What About Cookies?**
 
-Cookies are alphanumeric identifiers that we transfer to your computer's hard drive through your browser to enable our systems to recognize your browser and tell us how and when pages in our site are visited and by how many people. Most browsers have an option for turning off the cookie feature. You can also manage non-essential cookies through our preference center. If you disable cookies you may not be able to log in or use some features of the Website.
+Cookies are alphanumeric identifiers that we transfer to your computer's hard drive through your browser to enable our systems to recognize your browser and tell us how and when pages in our site are visited and by how many people. Most browsers have an option for turning off the cookie feature. You can also manage non-essential cookies through [our preference center](#cookies). If you disable cookies you may not be able to log in or use some features of the Website.
 
-Ads appearing on the Website, if any, may be delivered to users by our advertising partners, who may set cookies. This Privacy Policy covers the use of cookies by Company and does not cover the use of cookies by any advertisers. If you'd like to adjust your tracking preferences, visit our preference center.
+Ads appearing on the Website, if any, may be delivered to users by our advertising partners, who may set cookies. This Privacy Policy covers the use of cookies by Company and does not cover the use of cookies by any advertisers. If you'd like to adjust your tracking preferences, visit [our preference center](#cookies).
 
 **What Cookies Are Used?**
 
@@ -50,7 +50,7 @@ Ads appearing on the Website, if any, may be delivered to users by our advertisi
 
 **Functional Cookies** — These cookies enable the website to provide enhanced functionality and personalisation. They may be set by us or by third party providers whose services we have added to our pages.
 
-**Behavioral Advertising Cookies** — These cookies may be set through our site by our advertising partners. They may be used by those companies to build a profile of your interests and show you relevant adverts on other sites. These cookies are set only after you have given prior opt-in consent through our preference center. They do not store personal information directly but are based on uniquely identifying your browser and internet device.
+**Behavioral Advertising Cookies** — These cookies may be set through our site by our advertising partners. They may be used by those companies to build a profile of your interests and show you relevant adverts on other sites. These cookies are set only after you have given prior opt-in consent through [our preference center](#cookies). They do not store personal information directly but are based on uniquely identifying your browser and internet device.
 
 **WILL COMPANY SHARE ANY OF THE PERSONAL INFORMATION IT RECEIVES?**
 
