@@ -96,7 +96,7 @@ But there is still one more key, second question: *"when to execute?"*
 
 The `Trigger` abstraction is meant to answer the question *"when to execute?"*
 
-It is the `Trigger` that answers the question of **when Quartz should run a specific `Job`.** Let's say the partner prepares the order directory right by 02:00 UTC. We'll give our partners a head start (in case something goes wrong) and start the import at 2:15 a.m.
+It is the `Trigger` that answers the question of **when Quartz should run a specific `Job`.** Let's say the partner prepares the order directory right by 02:00 UTC. We'll give our partners a head start (in case something goes wrong) and start the import at 2:15 a.m. Note that this is a different schedule than in the outage example at the beginning of the article, where the import was set for 02:00.
 
 In that case, we should tell `Quartz`:
 
@@ -117,7 +117,7 @@ Here `withIdentity(...)` gives a name to **the trigger itself**, and `forJob(...
 
 Our `Trigger` is called `orders-nightly`, and by this name the on-call engineer, for example, can pause the schedule. Doing this from the outside is quite hard, but Axelix, by the way, can help with this too:
 
-{{< img src="pause-trigger.jpg" alt="A Quartz job page in the Axelix UI with the dialog 'Pause this trigger? The trigger does not fire until it is resumed.' and Cancel and Confirm buttons. Behind it are the job's trigger, run statistics and a list of executions." caption="Pausing a Trigger in the Axelix UI" >}}
+{{< img src="pause-trigger.jpg" alt="The page of the Quartz job orders in the Axelix UI with the dialog 'Pause this trigger? The trigger does not fire until it is resumed.' and Cancel and Confirm buttons. Behind it are the cron trigger orders-nightly, set for 02:15 AM, run statistics and a list of executions. The sidebar shows the imports group with the customers and orders jobs." caption="Pausing a Trigger in the Axelix UI" >}}
 
 Later, you can also resume the `Trigger` execution either programmatically, by writing this logic yourself, or, again, via the UI/MCP in Axelix.
 
@@ -131,6 +131,16 @@ Logically, it's the same data import into the system, only earlier we were impor
 
 - They are both critical. We must not miss the execution of either of them.
 - They are both set up to integrate with the same external counterparty.
+
+```java
+Trigger customersNightly = TriggerBuilder.newTrigger()
+        .withIdentity("customers-nightly")
+        .forJob("customers", "imports")
+        // 2:30 a.m. is just an example, pick any time that suits you
+        .withSchedule(CronScheduleBuilder.dailyAtHourAndMinute(2, 30)
+                .inTimeZone(TimeZone.getTimeZone("UTC")))
+        .build();
+```
 
 Both imports work with the same partner. Let's combine them into the `imports` group so that, if needed, we can pause both with a single call. We specify the group as the second argument of `withIdentity`, and set the data source separately for each task:
 
@@ -146,6 +156,15 @@ JobDetail customers = JobBuilder.newJob(ImportJob.class)
         .withIdentity("customers", group)
         .usingJobData("feed", "customers")
         .build();
+```
+
+Notice that both tasks point to the same `ImportJob` class. This is quite logical: the work is the same, only the file is different, `orders.csv` or `customers.csv`. So how does the `Job` know which one to fetch?
+
+This is what `usingJobData` is for. It takes a parameter name and its value. The name is the same for both tasks, `feed`, but the value is different: `orders` for the first one and `customers` for the second. Quartz stores this data separately for each task and, on launch, passes it to `execute` inside the context. All that's left is to read the parameter and pass it to `load`, which now takes the feed name:
+
+```java
+String feed = ctx.getMergedJobDataMap().getString("feed");
+partnerImport.load(feed); // "orders" or "customers"
 ```
 
 Why do we need a group at all? There are several reasons.
@@ -193,9 +212,9 @@ One more point that is important to state clearly: **Quartz by itself does not s
 
 ## JobStore. Where is the schedule stored?
 
-How will Quartz at 02:03 know that at 02:00 it was supposed to go fetch the orders? Or maybe someone is in the middle of it right now? In Quartz, the `JobStore` acts as the synchronization point for `Trigger`s and the storage of information about them.
+Let's go back to the outage example. How will Quartz at 02:03 know that at 02:00 it was supposed to go fetch the orders? Or maybe someone is in the middle of it right now? In Quartz, the `JobStore` acts as the synchronization point for `Trigger`s and the storage of information about them.
 
-By default, Quartz uses `RAMJobStore`. For our import, we'll take `JobStoreTX` and a PostgreSQL shared by all replicas. Let's say the Quartz thread pool and the `importsDb` data source are already configured in `Properties props`, and the Quartz tables have been created in the DB. Then the storage configuration looks like this:
+[By default, Quartz uses `RAMJobStore`](https://github.com/quartz-scheduler/quartz/blob/v2.5.2/quartz/src/main/resources/org/quartz/quartz.properties). You can read about the other available options [here](https://www.quartz-scheduler.org/documentation/quartz-2.5.x/tutorials/tutorial-lesson-09.html). For our import, we'll take `JobStoreTX` and a PostgreSQL shared by all replicas. Let's say the Quartz thread pool and the `importsDb` data source are already configured in `Properties props`, and the Quartz tables have been created in the DB. Then the storage configuration looks like this:
 
 ```java
 props.setProperty("org.quartz.jobStore.class", "org.quartz.impl.jdbcjobstore.JobStoreTX");
@@ -209,11 +228,39 @@ props.setProperty("org.quartz.scheduler.instanceId", "AUTO");
 Scheduler scheduler = new StdSchedulerFactory(props).getScheduler();
 ```
 
-That is, if with `RAMJobStore` the schedule lives in the memory of each replica and is lost on restart, with a JDBC JobStore it is stored in the DB.
+That is, if with `RAMJobStore` the schedule lives in the memory of each replica and is lost on restart, with `JobStoreTX` it is stored in the DB.
 
 If we use a DB, then, having come up, Quartz will see the missed firing and apply the *misfire* rule. If several replicas use shared tables and clustering is enabled, a specific firing will be taken by one of them. Here is an example of what this scheduler configuration looks like in Axelix:
 
-{{< img src="scheduler-config.jpg" alt="A details panel for a Quartz scheduler named nightly-import, status Started. It lists version 2.5.2, scheduler class StdScheduler, instance ID NON_CLUSTERED, job store RAMJobStore, persistence false, clustered false, thread pool SimpleThreadPool with 10 threads, and 0 jobs executed." caption="Scheduler configuration in the Axelix UI" >}}
+{{< img src="scheduler-config.jpg" alt="A details panel for a Quartz scheduler named imports, status Started. It lists version 2.5.2, scheduler class StdScheduler, a generated instance ID, job store JobStoreTX, persistence true, clustered true, thread pool SimpleThreadPool with 10 threads, and 8 jobs executed." caption="Scheduler configuration in the Axelix UI" >}}
+
+Storing the schedule in the DB has one nuance. The code with `scheduleJob` runs on every startup, but with `JobStoreTX` the job may already be in the DB: from the previous run or from another replica. In this case, Quartz throws an `ObjectAlreadyExistsException`. There are two ways to avoid this:
+
+- Before registration, ask Quartz via [`checkExists`](https://www.quartz-scheduler.org/api/2.5.x/org/quartz/Scheduler.html#checkExists(org.quartz.JobKey)) whether the job is already in the DB. If it isn't, we register it as usual. If it is, we don't call `scheduleJob` again, and the trigger in the DB stays as it was:
+
+  ```java
+  // instead of scheduler.scheduleJob(orders, ordersNightly),
+  // the same goes for customers
+  if (!scheduler.checkExists(orders.getKey())) {
+      try {
+          scheduler.scheduleJob(orders, ordersNightly);
+      } catch (ObjectAlreadyExistsException e) {
+          // another replica registered the job right after our check
+      }
+  }
+  scheduler.start();
+  ```
+
+- Call the [`scheduleJob` variant](https://www.quartz-scheduler.org/api/2.5.x/org/quartz/Scheduler.html#scheduleJob(org.quartz.JobDetail,java.util.Set,boolean)) where the last argument is the `replace` parameter. With `true`, there will be no exception, but Quartz overwrites the trigger in the DB, including its next fire time:
+
+  ```java
+  // instead of scheduler.scheduleJob(orders, ordersNightly),
+  // the same goes for customers
+  scheduler.scheduleJob(orders, Set.of(ordersNightly), true);
+  scheduler.start();
+  ```
+
+For our import, we'll take `checkExists`. In our outage example, with `replace`, today's missed 02:00 would be overwritten with tomorrow's 02:00, and Quartz would not notice the miss. And if the on-call engineer had paused `orders-nightly`, a restart would resume it.
 
 ## Summing up
 
