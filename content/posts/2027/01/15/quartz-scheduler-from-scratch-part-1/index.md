@@ -1,6 +1,6 @@
 ---
 title: "Quartz Scheduler from Scratch. Part 1. Core Components"
-date: "2026-01-01"
+date: "2027-01-15"
 description: "Based on an end-to-end case (importing a CSV file of orders), in this first part we cover the core concepts of Quartz and how it works."
 authors:
   - "mikhail-polivakha"

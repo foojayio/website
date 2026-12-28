@@ -1,6 +1,6 @@
 ---
 title: "I simulated 2,000 builds of an unchanged LLM app, and 71% failed"
-date: "2026-01-01"
+date: "2027-01-08"
 description: "A benchmark of an LLM regression test on a small demo agent: why it failed when nothing had changed, what brought 71% down to 1.3%, and what it still misses."
 authors:
   - "fabio-kapsahili"
