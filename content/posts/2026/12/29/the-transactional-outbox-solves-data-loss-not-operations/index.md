@@ -4,7 +4,7 @@ date: "2026-12-29"
 description: "Treat a transactional outbox as a production queue: monitor backlog age, bound retries, preserve ordering, and recover safely from duplicate publication."
 authors:
   - "ishan-shah"
-image: "transactional-outbox-operations.jpg"
+image: "header.jpg"
 categories:
   - "Kafka"
   - "Spring"
