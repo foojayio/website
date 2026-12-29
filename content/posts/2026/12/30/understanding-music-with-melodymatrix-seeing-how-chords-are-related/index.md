@@ -12,6 +12,9 @@ categories:
 related_posts:
   - "melodymatrix-v1-0-0-released-shipping-a-javafx-app-with-jdeploy-github-actions-and-auto-update"
   - "debugging-bentofx-in-melodymatrix-with-matt-coley-scenic-view-and-an-honest-look-at-ai-generated-code"
+  - "sheetmusic4j-0-0-5-lilypond-import-and-export"
+  - "sheetmusic4j-0-0-3-abc-notation-guitar-pro-engraving-improvements"
+  - "introducing-sheetmusic4j-a-javafx-library-to-render-and-interact-with-sheet-music"
 ---
 
 Time for a confession: I'm not a musician. I can write an application that talks to a MIDI keyboard, but I can't sit behind a piano and just play something.
