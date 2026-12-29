@@ -8,6 +8,7 @@ authors:
 image: "ai-generated-8709325.jpg"
 categories:
   - "Spring"
+  - "Thymeleaf"
 related_posts:
   - "a-short-history-of-ajax-and-ssr"
   - "eight-debugging-tips-for-intellijidea-users-you-never-knew-existed"

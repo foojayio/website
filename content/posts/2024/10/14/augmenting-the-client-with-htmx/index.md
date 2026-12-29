@@ -8,6 +8,7 @@ authors:
 image: "header-card.jpg"
 categories:
   - "Research"
+  - "Thymeleaf"
 related_posts:
   - "a-short-history-of-ajax-and-ssr"
   - "augmenting-the-client-with-vue-js"
