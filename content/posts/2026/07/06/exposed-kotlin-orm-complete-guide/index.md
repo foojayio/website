@@ -15,6 +15,7 @@ categories:
   - "sql"
   - "Student"
   - "Tutorials"
+  - "Thymeleaf"
 related_posts:
   - "boxlang-1-14-0-query-transformers-take-full-control-of-your-query-results"
   - "crossing-the-river-styx-spring-boot-3-5-and-the-zombie-dependency-problem"
