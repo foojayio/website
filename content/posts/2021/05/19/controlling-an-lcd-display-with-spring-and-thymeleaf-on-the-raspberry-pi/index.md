@@ -9,6 +9,7 @@ authors:
 image: "spring_lcd.jpg"
 categories:
   - "Raspberry Pi"
+  - "Thymeleaf"
 related_posts:
   - "foojay-podcast-55"
   - "blink-a-led-on-raspberry-pi-with-vaadin"

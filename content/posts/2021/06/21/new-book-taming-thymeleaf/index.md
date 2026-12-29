@@ -8,6 +8,7 @@ image: "tamingthymeleaf.png"
 categories:
   - "Book Announcement"
   - "Books"
+  - "Thymeleaf"
 related_posts:
   - "book-review-modern-frontends-with-htmx"
   - "foojay-podcast-67"

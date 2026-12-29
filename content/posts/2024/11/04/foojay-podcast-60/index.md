@@ -12,6 +12,7 @@ image: "podcast-60-belgium-thumbnail.jpg"
 categories:
   - "Conference"
   - "Podcast"
+  - "Thymeleaf"
 related_posts:
   - "foojay-podcast-59"
   - "foojay-podcast-58"

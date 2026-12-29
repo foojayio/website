@@ -8,6 +8,7 @@ image: "shadleaf-hero.jpg"
 categories:
   - "Spring"
   - "Library"
+  - "Thymeleaf"
 related_posts:
   - "build-full-stack-web-app-in-java-with-webforj"
   - "writing-a-java-crud-screen-with-zero-frontend-code-mateu-3"

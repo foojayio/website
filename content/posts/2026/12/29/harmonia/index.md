@@ -9,6 +9,7 @@ categories:
   - "Java Core"
   - "Library"
   - "Developer Tools"
+  - "Thymeleaf"
 related_posts:
   - "server-side-ui-components-with-shadleaf"
   - "spring-boot-java-template-engine-jte"

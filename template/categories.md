@@ -116,6 +116,7 @@ frontmatter.
 - Temporal
 - Testcontainers
 - Testing
+- Thymeleaf
 - Tools
 - TornadoVM
 - Trip Reports
