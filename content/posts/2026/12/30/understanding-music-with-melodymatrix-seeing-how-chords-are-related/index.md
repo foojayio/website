@@ -17,7 +17,7 @@ related_posts:
   - "introducing-sheetmusic4j-a-javafx-library-to-render-and-interact-with-sheet-music"
 ---
 
-Time for a confession: I'm not a musician. I can write an application that talks to a MIDI keyboard, but I can't sit behind a piano and just play something.
+Time for a confession in case you didn't know yet: I'm not a musician ;-). I can write an application that talks to a MIDI keyboard, but I can't sit behind a piano and just play something.
 
 And yes, I'm a bit jealous of people who can. My son [Vik](https://vikdelportemusic.be/) plays a few chords and starts improvising, as if it's nothing. He knows which chord can come next, which one gives tension and which one sounds like coming home. I'm just standing next to him, wondering what's going on in his head.
 
