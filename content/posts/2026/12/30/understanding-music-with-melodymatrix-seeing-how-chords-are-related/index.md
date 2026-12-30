@@ -25,7 +25,7 @@ And yes, I'm a bit jealous of people who can. My son [Vik](https://vikdelportemu
 
 ## Vik's Ideas in Views
 
-Vik learned me something: chords are not random. They are related to each other, and you can use those relations to build a song or to improvise. That's the part I never understood before...
+Vik taught me something: chords are not random. They are related to each other, and you can use those relations to build a song or to improvise. That's the part I never understood before...
 
 MelodyMatrix tries to show exactly that. Based on his ideas, we added views to [MelodyMatrix](https://melodymatrix.rocks/) that make those relations visible. You play a chord, and the application shows its name, where it sits on the circle of fifths, which chords are related to it, and how to finger it on a guitar. Step by step, you see the logic that Vik - and any skilled musician - uses without thinking about it.
 
