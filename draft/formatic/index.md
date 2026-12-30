@@ -116,7 +116,7 @@ Every rendering path in Formatic starts from the same thing: a list of `FormFiel
 
 ### Reflection
 
-The reflection builder scans the fields of the DTO, including nested DTOs marked with `@NestedForm`, asks the handler of each annotation to build its metadata, and caches the result per class. It needs nothing but the library on the classpath.
+The reflection builder scans the fields of the DTO, including nested DTOs marked with `@NestedForm`, asks the handler of each annotation to build its metadata, and caches the result per class. With Spring Boot, nothing else is needed; a plain Java application also adds `org.slf4j:slf4j-api`, which Formatic uses for logging but does not bring itself.
 
 ### Bytecode
 
@@ -199,7 +199,7 @@ Beyond single fields, Formatic covers the structures that kept coming back in th
 - **Form settings**: `@Form` sets the title, the submit button label and the legends of the field groups.
 - **Field groups**: fields with the same `group` are rendered together in a `<fieldset>` with a `<legend>`.
 - **Nested DTOs**: `@NestedForm` includes another DTO, with Spring-compatible names such as `address.street`.
-- **Conditional display**: `displayCondition = "paymentMethod=visa"` shows a field only while another field matches. Hidden fields are disabled, so they are neither submitted nor validated.
+- **Conditional display**: `displayCondition = "paymentMethod=visa"` shows a field only while another field matches. Hidden fields are disabled, so browsers do not submit them, and server-side validation skips them. A client can still send a value for a hidden field directly, so the application should ignore or clear it.
 
 ### Static or dynamic options
 
@@ -273,6 +273,8 @@ A controller then uses the standard `@Valid` and `BindingResult`, and the bundle
 
 New in 0.4.0, each kind of rule can have its own message: `requiredMessage`, `patternMessage`, `lengthMessage`, `rangeMessage`, `formatMessage` and `choiceMessage`, with `errorMessage` as the fallback for a whole field. Plain text is used literally, and a `#{key}` is resolved for the request's locale.
 
+Some controls are not supported by the validation module yet: option providers, file inputs, alpha colors, and patterns outside the portable subset. A DTO that uses one of them cannot use `@FormaticValidated`: validation fails with a `ConstraintDeclarationException` instead of accepting unchecked values, so validate such forms another way, for example with standard Bean Validation annotations.
+
 ## Rendering: engines, CSS frameworks and your own templates
 
 Formatic separates the metadata from the HTML. The same metadata can be rendered by:
@@ -340,7 +342,7 @@ Formatic pays off most when:
 It is probably not the right tool when:
 
 - Each screen is unique and heavily designed, so there is little structure to share
-- You need features that are not there yet: option groups (`<optgroup>`), server-side validation of options returned by a provider, lists of nested objects, and JSON export of patterns, steps and date bounds are on the roadmap
+- You need features that are not there yet: option groups (`<optgroup>`), `@FormaticValidated` support for option providers, file inputs and alpha colors, lists of nested objects, and JSON export of patterns, steps and date bounds are on the roadmap
 
 ## Conclusion
 
