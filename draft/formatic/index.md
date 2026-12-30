@@ -199,7 +199,7 @@ Beyond single fields, Formatic covers the structures that kept coming back in th
 - **Form settings**: `@Form` sets the title, the submit button label and the legends of the field groups.
 - **Field groups**: fields with the same `group` are rendered together in a `<fieldset>` with a `<legend>`.
 - **Nested DTOs**: `@NestedForm` includes another DTO, with Spring-compatible names such as `address.street`.
-- **Conditional display**: `displayCondition = "paymentMethod=visa"` shows a field only while another field matches. Hidden fields are disabled, so browsers do not submit them, and server-side validation skips them. A client can still send a value for a hidden field directly, so the application should ignore or clear it.
+- **Conditional display**: `displayCondition = "paymentMethod=visa"` shows a field only while another field matches. While its condition does not match, the field is disabled, so browsers do not submit it, and server-side validation skips it. A client can still send a value for it directly, so the application should ignore or clear it. This is unrelated to `@HiddenInput`, which renders an `<input type="hidden">`, for example to carry an id, and is always submitted.
 
 ### Static or dynamic options
 
