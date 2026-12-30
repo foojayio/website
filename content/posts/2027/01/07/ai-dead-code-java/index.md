@@ -1,6 +1,6 @@
 ---
 title: "Fewer false positives when an AI looks for dead code in Java"
-date: "2026-01-01"
+date: "2027-01-07"
 description: "Why my AI dead-code skill reported a MyBatis class that was in use, and how a Python script that collects the facts first fixed it."
 authors:
   - "daniel-de-la-concepcion"
