@@ -111,6 +111,8 @@ Query filter = service == null ? null : new TermQuery(new Term("service", servic
 searcher.search(new KnnFloatVectorQuery("vector", query, 40, filter), 40);
 ```
 
+`DOT_PRODUCT` only works as cosine similarity if every vector has length 1, so Lucene requires that for both the indexed vectors and the query. IncidentPilot normalizes embeddings before they reach any store. If yours aren't normalized, call Lucene's `VectorUtil.l2normalize` on both sides first.
+
 ### 4. The test data
 
 The real runbooks are 100 sections, too few to need an index. For scale I generated 100,000 vectors of 768 dimensions, grouped in clusters the way real embeddings are (many incidents about the same few problems) rather than spread evenly. Each row gets one of 50 services, with a few services owning most rows and a long tail owning very few. A real corpus is what you should measure on; this is what fits on a laptop.
@@ -152,6 +154,22 @@ Without iterative scans, pgvector returned 8.2 rows on average when 10 were aske
 ```sql
 SET hnsw.iterative_scan = relaxed_order;
 ```
+
+There's a trade-off. With `relaxed_order`, rows can come back slightly out of distance order, even though the query says `ORDER BY`, so don't assume the first row is the nearest. `PgVectorStore` re-sorts the rows in Java. To do it in SQL, the [pgvector documentation](https://github.com/pgvector/pgvector#iterative-index-scans) wraps the search in a materialized CTE and sorts again outside it:
+
+```sql
+WITH nearest AS MATERIALIZED (
+    SELECT id, embedding <=> ? AS distance
+    FROM runbook_sections
+    WHERE services @> ARRAY[?]
+    ORDER BY distance
+    LIMIT 10
+)
+SELECT id, distance FROM nearest
+ORDER BY distance + 0;   -- the + 0 is needed on PostgreSQL 17 and later
+```
+
+`strict_order` keeps the order exact. In this test it cost 0.1 ms more, with almost the same recall.
 
 Lucene works the other way round. It finds the matching documents first, then walks the graph accepting only those. If too few match, or the search visits too many vectors, it switches to an exact comparison, as described in the [KnnFloatVectorQuery documentation](https://lucene.apache.org/core/10_2_1/core/org/apache/lucene/search/KnnFloatVectorQuery.html). It returned all 10 rows with perfect recall without any tuning.
 
@@ -244,7 +262,7 @@ I measured two options. The market has many more, and [Spring AI's VectorStore a
 pgvector, configured from what this article measured:
 
 - HNSW with `ef_search = 100`: perfect recall here at 2.3 ms.
-- `hnsw.iterative_scan = relaxed_order`, so a service filter never returns short.
+- `hnsw.iterative_scan = relaxed_order`, with the rows re-sorted by distance, so a service filter returns short far less often. A very selective filter can still hit `hnsw.max_scan_tuples` (20,000 by default) or the memory limit, so code that needs a full page should check the row count and have a fallback, such as an exact search.
 - Vectors bound as the vector type, and custom plans for filtered queries.
 - The embedding space recorded in the database and checked on startup.
 
@@ -253,7 +271,7 @@ The deciding reason isn't speed; Lucene was faster. Runbooks, postmortems and in
 ## Production gotchas
 
 - **Measure recall, not just latency.** An approximate index can be fast and wrong. Keep an exact scan, or a labelled question set, to compare against.
-- **Filtered HNSW queries return short by default.** Turn on iterative scans (pgvector 0.8 or later), or use partial indexes or partitions for big tenants.
+- **Filtered HNSW queries return short by default.** Turn on iterative scans (pgvector 0.8 or later), or use partial indexes or partitions for big tenants. Check the row count either way, because an iterative scan can stop early too.
 - **Read the plan.** PostgreSQL may skip the vector index for a selective filter or a small table. That's often right, but `EXPLAIN` is the only way to know.
 - **Check plans from the driver, not from psql.** Prepared statements and generic plans made this query more than a thousand times slower. Bind vectors as their own type.
 - **Memory is about twice the raw vectors.** Table plus index, here 830 MB for 307 MB of floats. `halfvec` halves it.
