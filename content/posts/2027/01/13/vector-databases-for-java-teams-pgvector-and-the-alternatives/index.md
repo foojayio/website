@@ -1,6 +1,6 @@
 ---
 title: "Vector Databases for Java Teams: pgvector and the Alternatives"
-date: "2026-01-01"
+date: "2027-01-13"
 description: "100,000 vectors in pgvector and Lucene, compared on recall, speed, size and filtering, plus a JDBC prepared statement that made one query take 2.5 seconds."
 authors:
   - "abhinav-taduka"
@@ -9,12 +9,17 @@ categories:
   - "AI"
   - "Databases"
   - "Performance"
-related_posts: []
+related_posts:
+  - "jvector-1-0"
+  - "boosting-similarity-search-with-real-time-stream-processing"
+  - "adding-rag-to-jakarta-ee-11-app"
+  - "you-dont-need-python-for-ai-in-java"
+  - "spring-ai-how-to-write-genai-applications-with-java"
 canonical: "https://medium.com/@abhinav.neo/vector-databases-for-java-teams-pgvector-and-the-alternatives-bcf773593604"
 ---
 
 {{< note >}}
-First published [on Medium](https://medium.com/@abhinav.neo/vector-databases-for-java-teams-pgvector-and-the-alternatives-bcf773593604) as part 12 of my [Java to AI series](https://medium.com/@abhinav.neo/list/java-to-ai-70943ef97ee9). IncidentPilot, the running example, is an AI incident copilot built in Java. "Article 5", "Article 7" and so on are earlier parts of the series.
+This is part 12 of my [Java to AI series](https://medium.com/@abhinav.neo/list/java-to-ai-70943ef97ee9). IncidentPilot, the running example, is an AI incident copilot built in Java. "Article 5", "Article 7" and so on are earlier parts of the series.
 {{< /note >}}
 
 Where should IncidentPilot keep its embeddings? I loaded the same 100,000 vectors into PostgreSQL with pgvector and into Lucene, and measured accuracy, speed, size and filtering. The worst slowdown I found had nothing to do with vectors. It was a JDBC prepared statement.

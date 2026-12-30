@@ -1,15 +1,20 @@
 ---
 title: "From Hundreds of Screens to Annotated DTOs: Generating Forms with Formatic"
-date: "2026-01-01"
+date: "2027-01-12"
 description: "Formatic generates HTML forms, JSON Schemas and server-side validation from annotated Java DTOs. It grew out of projects with over a hundred screens."
 authors:
   - "marccollin"
-image: "preview.jpg"
+image: "header.jpg"
 categories:
   - "Library"
   - "Spring"
   - "Thymeleaf"
-related_posts: []
+related_posts:
+  - "harmonia"
+  - "server-side-ui-components-with-shadleaf"
+  - "spring-boot-java-template-engine-jte"
+  - "server-side-rendering-with-spring-boot"
+  - "augmenting-the-client-with-htmx"
 ---
 
 Most business applications are not made of a few clever pages. They are made of dozens, sometimes hundreds, of forms that look almost the same: a title, a few groups of fields, some dates, a couple of drop-down lists, a submit button, and error messages next to the fields. Writing each one by hand is slow, and keeping them consistent is even harder.
@@ -98,7 +103,9 @@ public class InspectionController {
 
 That is the whole screen:
 
-![The inspection request form rendered with Bootstrap in a horizontal layout. Under the title "Inspection request", an Aircraft group holds a registration and a requested date. Below come the inspection type as two radio buttons, a checked Urgent checkbox with its reason text area, a Contact group with an email field and its help text, and a "Send the request" button.](inspection-request.jpg)
+{{< gallery cols="1" >}}
+inspection-request.jpg | The inspection request form rendered with Bootstrap in a horizontal layout | Inspection request form with Aircraft and Contact groups, radio buttons, an Urgent checkbox and a submit button
+{{< /gallery >}}
 
 The page shows the title, the two field groups as `<fieldset>` elements with their legends, a date picker that refuses dates before 2026, a text area that only appears when "Urgent" is checked, help text linked to its field with `aria-describedby`, and a button labeled "Send the request". Returning `tailwind/forms/vertical/form-base` or `bulma/forms/horizontal/form-base` instead changes the CSS framework and the layout without touching the DTO.
 
