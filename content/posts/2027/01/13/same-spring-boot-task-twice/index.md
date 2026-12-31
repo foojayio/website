@@ -1,6 +1,6 @@
 ---
 title: "I gave Claude Code the same Spring Boot task twice, with and without a CLAUDE.md"
-date: "2026-01-01"
+date: "2027-01-13"
 description: "One task on Spring PetClinic, given to Claude Code twice. With eleven lines of CLAUDE.md, the design changed. Two of the lines did nothing."
 authors:
   - "aivo-porkon"
@@ -9,7 +9,12 @@ categories:
   - "AI"
   - "Spring"
   - "Testing"
-related_posts: []
+related_posts:
+  - "context-is-a-budget-ai-coding-agents-team-process"
+  - "green-build-wrong-task-a-working-agreement-for-java-teams-using-ai-coding-agents"
+  - "how-to-create-test-install-agent-skills"
+  - "skills-across-coding-assistants"
+  - "ide-for-coding-agents-netbeans-mcp"
 ---
 
 I gave Claude Code this task twice, on [Spring PetClinic](https://github.com/spring-projects/spring-petclinic):
