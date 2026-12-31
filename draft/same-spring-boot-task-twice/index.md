@@ -111,7 +111,7 @@ After each run, the full test suite ran outside the agent's session, including t
 
 ## Try it on your own project
 
-1. Commit your work. Pick a small task and run it without a CLAUDE.md. Save the result with `git add -A` and `git diff --cached > ../run1.diff`, because a plain `git diff` leaves out new files. Look at which existing code the agent copied.
+1. Commit your work and switch to a new branch. If the project already has a CLAUDE.md, delete it there and commit that. Pick a small task and run it without a CLAUDE.md. Save the result with `git add -A` and `git diff --cached > ../run1.diff`, because a plain `git diff` leaves out new files. Look at which existing code the agent copied.
 2. Reset the project with `git reset --hard`. If you don't want that code copied, write one line in a CLAUDE.md that says what you want instead, and commit it.
 3. Run the same task again and compare the two diffs.
 
