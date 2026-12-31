@@ -10,5 +10,6 @@ linkedin: "https://www.linkedin.com/in/hakdogan/"
 github: "https://github.com/hakdogan"
 youtube: ""
 dailydev: "https://daily.dev/hakdogan"
-website: "https://x.com/hakdoganhoca"
+twitter: "https://x.com/hakdoganhoca"
+website: "https://linktr.ee/hakdogan"
 ---
