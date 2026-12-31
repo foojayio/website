@@ -33,7 +33,7 @@ This is Part 1 of a short series on building a production-grade upload pipeline 
 - Why `@RequestPart` in WebFlux does *exactly the same thing*, including the version everyone copies
 - The one WebFlux API that genuinely streams, and what it takes to use it correctly
 
-**Part 2** covers the servlet stack: the same guarantees without WebFlux, for the many teams who can't move off Spring MVC — so if you're on Spring MVC, stay with me. **Part 3** then picks up the stream and puts a pipeline behind it: storing to S3, detecting file type from a handful of bytes instead of the whole file, and running antivirus scanning safely at scale — including a failure mode worth knowing about before you put an upload endpoint in front of the public internet (a harmless-looking file that takes the whole server down with it).
+**[Part 2](https://denis111.hashnode.dev/streaming-large-file-uploads-on-the-servlet-stack)** covers the servlet stack: the same guarantees without WebFlux, for the many teams who can't move off Spring MVC — so if you're on Spring MVC, stay with me. **Part 3** then picks up the stream and puts a pipeline behind it: storing to S3, detecting file type from a handful of bytes instead of the whole file, and running antivirus scanning safely at scale — including a failure mode worth knowing about before you put an upload endpoint in front of the public internet (a harmless-looking file that takes the whole server down with it).
 
 ---
 
@@ -263,7 +263,7 @@ Also worth knowing if you're on Boot 4: `spring.codec.max-in-memory-size` no lon
 
 ## What's Next
 
-Next comes the servlet-stack version of everything above — `request.getInputStream()`, keeping the multipart resolver away from your upload, bounded buffers, and the thread-pool policy that stops a fast client from exhausting a slow disk. If you're on Spring MVC and you've been reading this thinking "none of this applies to my application", that one's for you: you don't have to move to WebFlux to stop buffering uploads.
+Next comes the [servlet-stack version](https://denis111.hashnode.dev/streaming-large-file-uploads-on-the-servlet-stack) of everything above — `request.getInputStream()`, keeping the multipart resolver away from your upload, bounded buffers, and the thread-pool policy that stops a fast client from exhausting a slow disk. If you're on Spring MVC and you've been reading this thinking "none of this applies to my application", that one's for you: you don't have to move to WebFlux to stop buffering uploads.
 
 After that, the pipeline those uploads feed into:
 
@@ -283,4 +283,4 @@ The full source code, including the tests that pin every claim in this post, is 
 
 ---
 
-*Found this useful? Next up: the same pattern implemented on the servlet stack, for those who can't move to WebFlux — followed by streaming storage to S3, tika-server, and bounded antivirus scanning.*
+*Found this useful? Next up: [the same pattern implemented on the servlet stack](https://denis111.hashnode.dev/streaming-large-file-uploads-on-the-servlet-stack), for those who can't move to WebFlux — followed by streaming storage to S3, tika-server, and bounded antivirus scanning.*
