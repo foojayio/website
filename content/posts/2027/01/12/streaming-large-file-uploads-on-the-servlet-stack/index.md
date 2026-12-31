@@ -474,7 +474,7 @@ One measurement worth repeating, because it is a trap for anyone benchmarking th
 
 ## What's Next
 
-Next comes the paid follow-up: the pipeline those uploads feed into, built on the same single-read discipline.
+Next comes the follow-up: the pipeline those uploads feed into, built on the same single-read discipline.
 
 - **Storage**: streaming the same bytes to S3 via multipart upload, still without buffering — using `AsyncRequestBody.fromPublisher()` rather than dropping back to an `InputStream` bridge
 - **Type detection**: reading ~500 bytes instead of the whole file to decide whether you accept it at all, and why running Apache Tika as an embedded library is a liability against hostile input (and how `tika-server` fixes it)
