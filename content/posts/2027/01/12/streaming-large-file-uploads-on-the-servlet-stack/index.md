@@ -501,4 +501,4 @@ The full source code for both parts, including the tests that pin every claim in
 
 ---
 
-*Found this useful? [Part 1](https://foojay.io/today/streaming-large-file-uploads/) covers the WebFlux side (`Flux<PartEvent>`), and the paid Part 3 picks up the stream with S3 multipart upload, tika-server, bounded antivirus scanning and the Quarkus implementation.*
+*Found this useful? [Part 1](https://foojay.io/today/streaming-large-file-uploads/) covers the WebFlux side (`Flux<PartEvent>`), and the part 3 will pick up the stream with S3 multipart upload, tika-server, bounded antivirus scanning and the Quarkus implementation.*
