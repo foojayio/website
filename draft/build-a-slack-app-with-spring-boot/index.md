@@ -144,7 +144,7 @@ Slack sends the priority as text, and the library turns it into the enum. `ackWi
 
 A submitted modal doesn't say which channel it came from, so the app posts every ticket to one channel, which you set with the `tickets.channel` property.
 
-If Slack refuses the post, the handler discards the ticket, so the user can send it again. A timeout is harder: the call throws, the ticket stays in the map, and the post may or may not have arrived. A real app should save that state and retry.
+If Slack refuses the post, the handler discards the ticket, so the user can send it again. Some failures are harder to judge. Slack says that after an `internal_error` or a `fatal_error`, part of the work may have been done, so the message may be in the channel without a ticket behind it. After a timeout, the call throws, the ticket stays in the map, and the post may or may not have arrived. A real app should save that state and retry.
 
 ## Claim the ticket
 
