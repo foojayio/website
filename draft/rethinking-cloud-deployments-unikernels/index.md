@@ -41,12 +41,14 @@ The application is [AliFaces](https://github.com/AngeloRubens/alifaces), a web s
 
 The **Docker** deployment runs on an Ubuntu VM, with the application reached through the default Docker bridge network and a published port. The **Nanos** deployment is a VM booting an application-specific unikernel packaged with the JVM and its required files using [OPS](https://github.com/nanovms/ops). The JVM is its only process, but remains multithreaded.
 
-Both targets use the OCI VM.Standard.A1.Flex shape, based on Ampere Arm processors, where one OCPU corresponds to one physical core. For each comparison, allocated CPU and memory are identical. This means the **same cloud instance shape and CPU family**, not necessarily the same physical host.
+Both targets use the VM.Standard.A1.Flex shape on [OCI Ampere A1 Compute](https://docs.oracle.com/en-us/iaas/Content/Compute/References/arm.htm), where one OCPU corresponds to one physical Arm core. For each comparison, allocated CPU and memory are identical. This means the **same cloud instance shape and CPU family**, not necessarily the same physical host.
 
 | Role | OCI shape | CPU | RAM |
 |:--|:--|--:|--:|
 | Application target | VM.Standard.A1.Flex | 1 or 2 OCPUs | 2 GB |
 | Load generator | VM.Standard.A1.Flex | 4 OCPUs | 8 GB |
+
+If you plan to try this setup on the [Oracle Cloud Free Tier](https://www.oracle.com/cloud/free/), check the [Always Free limits for Ampere A1](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) against the combined CPU and memory usage of the targets and the load generator.
 
 The load generator runs in its own OCI VM and reaches the target VMs over private IP addresses. The tests use two target VMs, with 30-second warm-up stages. The comparison covers two complete deployment stacks, including their different networking paths, memory visibility and JVM ergonomics. It is not a controlled measurement of Linux kernel overhead or Docker bridge overhead in isolation.
 
@@ -222,7 +224,9 @@ Real capacity planning needs a representative traffic mix, latency and availabil
 
 **Docker baseline.** The container ran Ubuntu 24.04 with the Temurin JRE and Open Liberty. Java started the Liberty server directly, with JVM options passed through `JAVA_TOOL_OPTIONS`. The one-OCPU and later Python runs also used the `-server` switch. Docker used bridge networking and published port 8080.
 
-**Load generator.** These examples show how I tested the shopping cart endpoint with wrk and Vegeta. Replace `TARGET_PRIVATE_IP` with the private IP address of each deployment and test them separately.
+**Nanos.** I used OPS to package the Java application and its runtime into a bootable Nanos image. The OPS documentation explains how to [build a bootable image](https://github.com/nanovms/ops#build-a-bootable-image) and [inspect its contents](https://docs.ops.city/ops/images).
+
+**Load generator.** These examples show how I tested the shopping cart endpoint with [wrk](https://github.com/wg/wrk) and [Vegeta](https://github.com/tsenart/vegeta). Replace `TARGET_PRIVATE_IP` with the private IP address of each deployment and test them separately.
 
 ```bash
 BASE="http://TARGET_PRIVATE_IP:8080/alifaces"
