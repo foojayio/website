@@ -35,7 +35,7 @@ These are throughput and derived capacity results, not claims about security, la
 
 ## 2. Same application, different software stack
 
-The application is [AliFaces](https://github.com/AngeloRubens/alifaces), a web shop built with Jakarta Faces. Both deployments run the same WAR on Open Liberty 26.0.0.8 with Eclipse Temurin 25.0.1+8. Java remains Java: a full JVM with JIT compilation and garbage collection, the same Jakarta EE application server, and the same application code.
+The application is [AliFaces](https://github.com/AngeloRubens/alifaces), a web shop built with Jakarta Faces. Both deployments run the same application build on Open Liberty 26.0.0.8 with Eclipse Temurin 25.0.1+8. Java remains Java: a full JVM with JIT compilation and garbage collection, the same Jakarta EE application server, and the same application code.
 
 ![Figure 1. The same application, application server and JVM run on different deployment stacks. Schematic, not a component-by-component timing model.](fig-architecture.png)
 
@@ -86,7 +86,7 @@ Both JVM command lines also carried the Open Liberty Java agent (`-javaagent:/wl
 -Duser.timezone=Europe/Rome
 ```
 
-The reproducibility notes in Section 8 describe the build and benchmark commands.
+Section 8 includes sample wrk and Vegeta commands for the shopping cart endpoint.
 
 ## 3. Benchmarking methodology
 
@@ -98,9 +98,9 @@ There is an important distinction between how many connections a service handles
 | [Vegeta](https://github.com/tsenart/vegeta) 12.13.0 | Offers a fixed request rate | Does the application keep up with demand? |
 | Custom Python asyncio client | Logs requests on persistent HTTP connections | Does an independent client show a similar direction? |
 
-The Nanos measurements were taken on 30 December 2026 using the public ARM64 nightly build of 29 December 2026 (kernel SHA-256 prefix `74503ca9…`), packaged with OPS. The Docker baseline was measured between 11 and 19 December on VMs of the same shape. The two sets of measurements were not collected side by side, so small differences should not be overinterpreted.
+The Nanos measurements were taken on 30 December 2026 using the 29 December 2026 ARM64 build of Nanos, packaged with OPS. The Docker baseline was measured between 11 and 19 December on VMs of the same shape. The two sets of measurements were not collected side by side, so small differences should not be overinterpreted.
 
-Each reported throughput is the median of individual passes for that configuration. wrk and Vegeta passes ran for 15 seconds; Python passes ran for 30 seconds. The archived Docker campaign used four wrk threads, a 10-second request timeout, a Vegeta limit of 2,000 workers and, in the asyncio campaign, four client processes sharing the requested number of connections.
+Each reported throughput is the median of individual passes for that configuration. wrk and Vegeta passes ran for 15 seconds; Python passes ran for 30 seconds. The Docker campaign used four wrk threads, a 10-second request timeout, a Vegeta limit of 2,000 workers and, in the asyncio campaign, four client processes sharing the requested number of connections.
 
 Each client measures throughput according to its own reporting method; numerical comparisons are within the same client and load level. In particular, wrk's requests/s should not be treated as proof that every response met an application's success or latency criteria. This article deliberately focuses on throughput rather than tail latency, errors or SLA compliance.
 
@@ -218,34 +218,11 @@ For example, a hypothetical fleet of 100 identical two-OCPU Docker VMs operating
 
 Real capacity planning needs a representative traffic mix, latency and availability targets, load balancing, safety headroom, redundancy, actual pricing, memory demands, and operational costs. The throughput measurements do not establish that the same SLA would be satisfied after downsizing. The economic opportunity is to test whether a less complex deployment can do more useful work from the infrastructure already purchased.
 
-## 8. Reproducibility and scope
+## 8. Test setup and scope
 
-Reproducing the experiment means matching the application payload, the JVM configuration, the cloud instance shape, the exact kernel and the client workload.
+**Docker baseline.** The container ran Ubuntu 24.04 with the Temurin JRE and Open Liberty. Java started the Liberty server directly, with JVM options passed through `JAVA_TOOL_OPTIONS`. The one-OCPU and later Python runs also used the `-server` switch. Docker used bridge networking and published port 8080.
 
-**Docker baseline.** The archived December Dockerfile uses Ubuntu 24.04, copies the Temurin JRE and the Open Liberty distribution with the deployed WAR into the image, and starts the same Liberty server directly using Java. JVM settings are supplied through `JAVA_TOOL_OPTIONS` at runtime. The one-OCPU and later Python campaign Dockerfiles also include the `-server` switch. The image is run with bridge networking and a published port 8080.
-
-```dockerfile
-FROM ubuntu:24.04
-COPY jre /jdk-25.0.1+8-jre
-COPY wlp /wlp
-ENV JAVA_HOME=/jdk-25.0.1+8-jre
-EXPOSE 8080
-ENTRYPOINT ["/jdk-25.0.1+8-jre/bin/java", "-jar", "/wlp/bin/tools/ws-server.jar", "alifacesServer"]
-```
-
-The archived Dockerfiles and runtime option lists distinguish the four benchmark campaigns.
-
-**Nanos / OPS.** The earlier ARM64 build workflow used the Temurin package `AngeloRubens/TemurinJREarm64Linux_25.0.1`, UEFI boot, a pinned nightly ARM64 kernel and OPS image creation. The following command is adapted from that archived workflow; it requires the matching application-specific OPS JSON, Liberty files and pinned kernel artifacts.
-
-```bash
-ops image create --package AngeloRubens/TemurinJREarm64Linux_25.0.1 \
-  -c configArm64.json -i alifaces-arm64 --arch arm64 \
-  --nanos-version nightly -t onprem
-```
-
-The historical build workflow converted the resulting raw image to QCOW2 for OCI using qemu-img. The precise OPS JSON, full kernel SHA-256, WAR digest and raw startup logs for the **29 December nightly** should be retained separately; the earlier kernels must not be substituted for it. The public [ARM64 nightly archive](https://storage.googleapis.com/nanos/release/nightly/nanos-nightly-linux-virt.tar.gz) changes over time.
-
-**Load generator.** Examples below use the commands from the archived Docker baseline and the same durations and load levels as the reported tests. Substitute the actual private target IP and run against each deployment separately.
+**Load generator.** These examples show how I tested the shopping cart endpoint with wrk and Vegeta. Replace `TARGET_PRIVATE_IP` with the private IP address of each deployment and test them separately.
 
 ```bash
 BASE="http://TARGET_PRIVATE_IP:8080/alifaces"
@@ -265,20 +242,7 @@ printf 'GET %s\n' "$BASE/api/cart" | vegeta attack \
 vegeta report -type=json result.bin
 ```
 
-Repeat for `/health/ready` and the complete load ladders. For Python, the archived client interface is:
-
-```bash
-# Four processes, 3,000 configured connections in total
-TARGET=TARGET_PRIVATE_IP
-C=3000
-for P in 0 1 2 3; do
-  python3 client.py "$TARGET" 8080 /alifaces/api/cart \
-    "$((C/4))" 30 "cart-c${C}-p${P}" "$((P*C/4))" &
-done
-wait
-```
-
-Appendix A reports the complete set of 55 median throughput comparisons. The original Docker-side scripts, Python client and historical OPS build examples are separate reproducibility materials.
+To test the health endpoint, replace `/api/cart` with `/health/ready`. Appendix A lists the connection counts and request rates for each endpoint, along with all 55 median throughput comparisons.
 
 This is a throughput-focused comparison of two configured deployment stacks. The same shape does not guarantee the same host; the measurement dates differ; the JVM's effective maximum heap differs, and THP is enabled by default on Nanos and explicitly on Docker. The measurements do not establish long-duration production stability, latency equivalence, or SLA compliance. They should be a starting point for application-specific capacity tests rather than a universal benchmark of Docker and unikernels.
 
@@ -297,7 +261,7 @@ The next step for any architect is to take a representative service, run it on t
 
 ## Appendix A. Complete reported median throughput results
 
-All rates are median requests per second, rounded to the nearest whole request/s, as reported in the supplied results. Differences are relative to Docker. The original measurements are preserved; the CSV includes each endpoint and load in a separate row.
+Each row shows the median throughput in requests per second, rounded to the nearest whole number. Percentage differences are relative to Docker.
 
 ### A.1. Vegeta — 1 OCPU
 
