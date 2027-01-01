@@ -75,6 +75,8 @@ Both sides ran the same JVM build. The following values were reported by the JVM
 
 The same 80% maximum RAM setting results in about **4.5% more maximum Java heap on Nanos**, because the JVM sees different available memory. We did not force identical absolute heap sizes. THP was enabled by default on Nanos and explicitly enabled on Docker. These are characteristics of the tested configurations, not evidence that either setting caused the throughput differences.
 
+Both deployments used G1 throughout these tests. In my earlier Foojay article, [JVM on Unikernel Nanos — GC trade-offs and heap uncommit](https://foojay.io/today/jvm-on-unikernel-nanos-gc-trade-offs-and-heap-uncommit/), I compared five garbage collectors on Eclipse Temurin 25 and tested how G1, ZGC and Shenandoah return unused heap memory to Nanos.
+
 Both JVM command lines also carried the Open Liberty Java agent (`-javaagent:/wlp/bin/tools/ws-javaagent.jar`), its module-access options (`--add-opens` and `--add-exports`), and the following system properties:
 
 ```text
