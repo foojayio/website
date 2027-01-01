@@ -1,6 +1,6 @@
 ---
 title: "Building and Testing a Multi-Release JAR in a Single Maven Module"
-date: "2026-01-01"
+date: "2027-01-22"
 description: "How Vibur DBCP shares JDBC proxy logic across three Java source directories and tests both implementations in one Maven build."
 authors:
   - "simeon-malchev"
@@ -9,6 +9,11 @@ categories:
   - "Java Core"
   - "Maven"
   - "Testing"
+related_posts:
+  - "trading-maintenance-branches-build-complexity"
+  - "btrace-3-classpath-isolation"
+  - "java-class-file-api-hello-world"
+  - "creating-self-contained-executable-jars"
 ---
 
 *How Vibur DBCP splits its JDBC proxy code across three source directories (`java`, `java10`, and `java24`) to ship

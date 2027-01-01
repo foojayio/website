@@ -1,14 +1,19 @@
 ---
 title: "Rethinking Application Cloud Deployments: The Unikernel Promise Meets Reality"
-date: "2026-01-01"
+date: "2027-01-19"
 description: "Benchmarking the same Jakarta Faces application on Docker and the Nanos unikernel on OCI ARM64, exploring throughput and theoretical compute efficiency."
 authors: ["angelo-rubini"]
 image: "cover.jpg"
 categories: ["Cloud", "Arm", "Performance", "FinOps", "Jakarta EE"]
+related_posts:
+  - "jvm-on-unikernel-nanos-gc-trade-offs-and-heap-uncommit"
+  - "aws-nitro-and-cpu-graviton-meets-unikernels"
+  - "unikernel-profiling-and-troubleshooting-jvm-on-nanos-unikernel"
+  - "java-jakarta-ee-and-the-evolution-of-the-cloud-with-nanos-unikernel"
+  - "jakarta-faces-java-web-framework-stateless-edition-marketplace-alifaces"
 ---
 
 *From Docker to Nanos: Same Java Application, Same Cloud Resources, Less OS, More Requests.*
-
 
 ## 1. The unikernel promise
 
@@ -37,7 +42,9 @@ These are throughput and derived capacity results, not claims about security, la
 
 The application is [AliFaces](https://github.com/AngeloRubens/alifaces), a web shop built with Jakarta Faces. Both deployments run the same application build on Open Liberty 26.0.0.8 with Eclipse Temurin 25.0.1+8. Java remains Java: a full JVM with JIT compilation and garbage collection, the same Jakarta EE application server, and the same application code.
 
-![Figure 1. The same application, application server and JVM run on different deployment stacks. Schematic, not a component-by-component timing model.](fig-architecture.png)
+{{< gallery cols="1" >}}
+fig-architecture.png | Figure 1. The same application, application server and JVM run on different deployment stacks. Schematic, not a component-by-component timing model.
+{{< /gallery >}}
 
 The **Docker** deployment runs on an Ubuntu VM, with the application reached through the default Docker bridge network and a published port. The **Nanos** deployment is a VM booting an application-specific unikernel packaged with the JVM and its required files using [OPS](https://github.com/nanovms/ops). The JVM is its only process, but remains multithreaded.
 
@@ -112,7 +119,9 @@ Each client measures throughput according to its own reporting method; numerical
 
 With one OCPU and 2 GB RAM, I used Vegeta to offer a sequence of increasing request rates. The diagonal line represents the offered rate being fully delivered.
 
-![Figure 2. Vegeta fixed-rate test on one OCPU. Each panel has its own vertical scale.](fig-vegeta.webp)
+{{< gallery cols="1" >}}
+fig-vegeta.webp | Figure 2. Vegeta fixed-rate test on one OCPU. Each panel has its own vertical scale.
+{{< /gallery >}}
 
 At modest demand, both stacks deliver the requested rate. Their behavior diverges as traffic increases.
 
@@ -139,7 +148,9 @@ For an architect, the most useful observation is the difference in the measured 
 
 The closed-loop wrk test keeps connections busy with requests. This answers a different question from the rate-controlled test: how much work can the deployment complete under sustained concurrency?
 
-![Figure 3. One-OCPU wrk throughput from 1,000 to 15,000 concurrent connections, with separate scales for the two endpoints.](fig-1ocpu.png)
+{{< gallery cols="1" >}}
+fig-1ocpu.jpg | Figure 3. One-OCPU wrk throughput from 1,000 to 15,000 concurrent connections, with separate scales for the two endpoints.
+{{< /gallery >}}
 
 At every recorded level, Nanos reports more throughput than Docker. The shopping-cart gain ranges from approximately **10% to 28%**; the health-check gain ranges from **74% to 86%**. At 15,000 configured concurrent connections, the cart still reaches 1,798 requests/s on Nanos and 1,521 on Docker. These figures describe configured concurrency and achieved throughput, not verified error-free acceptance of every connection.
 
@@ -147,7 +158,9 @@ At every recorded level, Nanos reports more throughput than Docker. The shopping
 
 A second allocated OCPU provides additional compute capacity for the multithreaded workload. The most useful comparison is still between deployments within the same shape.
 
-![Figure 4. Two-OCPU wrk comparison. Shopping-cart and health-check panels have different scales.](fig-2ocpu.webp)
+{{< gallery cols="1" >}}
+fig-2ocpu.webp | Figure 4. Two-OCPU wrk comparison. Shopping-cart and health-check panels have different scales.
+{{< /gallery >}}
 
 At 200 connections, the cart reaches 5,685 requests/s on Nanos vs 4,347 on Docker (+31%). Across this sweep, Nanos improves cart throughput by approximately 12–31% and health throughput by 72–98%.
 
@@ -155,7 +168,9 @@ The separate high-concurrency cart result at 4,000 connections is more modest: 4
 
 For the lightweight health endpoint, the additional sweep between 3,000 and 5,000 connections still shows substantially higher throughput on Nanos, although the gain varies with load.
 
-![Figure 5. Health-check throughput at 3,000, 4,000 and 5,000 concurrent connections on two OCPUs.](fig-health.webp)
+{{< gallery cols="1" >}}
+fig-health.webp | Figure 5. Health-check throughput at 3,000, 4,000 and 5,000 concurrent connections on two OCPUs.
+{{< /gallery >}}
 
 ### An independent client: Python asyncio
 
@@ -173,7 +188,9 @@ The direction is similar at 3,000 connections, but the advantage narrows as conc
 
 The most interesting observation is not simply that Nanos achieves greater throughput. It is that the magnitude of the improvement changes significantly depending on the endpoint.
 
-![Figure 6. Relative throughput gain versus Docker in the two-OCPU, 100–2,000-connection wrk sweep. Both workloads use the same percentage scale; percentages are calculated from the rounded throughput values.](fig-workload-gain.png)
+{{< gallery cols="1" >}}
+fig-workload-gain.jpg | Figure 6. Relative throughput gain versus Docker in the two-OCPU, 100–2,000-connection wrk sweep. Both workloads use the same percentage scale; percentages are calculated from the rounded throughput values.
+{{< /gallery >}}
 
 For the shopping cart, whose request path includes more application logic and serialization, the advantage is moderate. For the readiness endpoint, which performs very little application work, the improvement is considerably larger.
 
@@ -209,7 +226,9 @@ The two-OCPU cart result at 200 connections gives a complementary example:
 
 That is **30.8% greater throughput at equal allocated resources**, or **23.5% lower theoretical compute cost per request** at equal hourly price.
 
-![Figure 7. Theoretical VM-seconds required to process one million cart requests from the two measured operating points. Compare only within each shape.](fig-finops.png)
+{{< gallery cols="1" >}}
+fig-finops.png | Figure 7. Theoretical VM-seconds required to process one million cart requests from the two measured operating points. Compare only within each shape.
+{{< /gallery >}}
 
 The calculation is straightforward:
 
@@ -263,7 +282,6 @@ Containers have become a standard deployment unit in modern cloud computing. Tha
 The next step for any architect is to take a representative service, run it on the same cloud instance shape using both deployment models, test the endpoints that users actually call, and evaluate throughput alongside the service's latency and availability requirements.
 
 **Perhaps the next step in cloud efficiency is not always adding more resources, but reconsidering how much software we need between our applications and the hardware.**
-
 
 ## Appendix A. Complete reported median throughput results
 

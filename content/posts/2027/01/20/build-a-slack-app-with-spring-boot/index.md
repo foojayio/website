@@ -1,6 +1,6 @@
 ---
 title: "Build and Test a Slack App with Spring Boot"
-date: "2026-01-01"
+date: "2027-01-20"
 description: "Build a Slack app in Java with Spring Boot: a slash command, a form, a button, and tests that run without Slack. No public URL needed."
 authors:
   - "james-carman"
@@ -11,11 +11,15 @@ categories:
   - "Testing"
 related_posts:
   - "introducing-clew"
+  - "video-spring-boot-testcontainers-support-for-local-development"
+  - "testing-spring-boot-jms-with-activemq-artemis-and-testcontainers"
 ---
 
 Somebody types `/ticket Printer is on fire` in Slack. A form opens with the title filled in, they pick a priority, and the ticket appears in the support channel with a **Claim** button. The first person to press it gets the ticket, and everybody can see who that was.
 
-![The ticket in Slack: "Printer is on fire", URGENT, opened by @james.carman, with a Claim button](ticket-message.png)
+{{< gallery cols="1" >}}
+ticket-message.png | The ticket message in Slack with its Claim button | Slack message with the ticket Printer is on fire, marked URGENT, opened by a user, with a Claim button
+{{< /gallery >}}
 
 We're going to build that app, test it without Slack, and then connect it to a workspace. If you know Spring Boot, you know most of this already. I'll explain the Slack parts as we need them.
 
@@ -101,7 +105,9 @@ return view(
 
 Type `/ticket Printer is on fire`, and this is what opens:
 
-![The New ticket form in Slack, with the title "Printer is on fire" filled in, a Priority menu, and a Create button](ticket-form.png)
+{{< gallery cols="1" >}}
+ticket-form.png | The New ticket form in Slack | Slack modal form with a filled-in title, a Priority menu and a Create button
+{{< /gallery >}}
 
 Remember three names: the callback ID `create-ticket`, and the block IDs `title` and `priority`.
 
@@ -140,7 +146,9 @@ public Response create(@UserId String userId, TicketForm form, ViewSubmissionCon
 
 Slack sends the priority as text, and the library turns it into the enum. `ackWithErrors` keeps the modal open and shows the message next to the field with that block ID, much like a validation error on a web page.
 
-![The same form with the error "There is already an open ticket with this title" under the Title field](ticket-form-error.png)
+{{< gallery cols="1" >}}
+ticket-form-error.png | The form with a duplicate title error | The same Slack form with the error There is already an open ticket with this title under the Title field
+{{< /gallery >}}
 
 A submitted modal doesn't say which channel it came from, so the app posts every ticket to one channel, which you set with the `tickets.channel` property.
 

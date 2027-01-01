@@ -1,6 +1,6 @@
 ---
 title: "Your Tests Passed, but Is the JAR Right?"
-date: "2026-01-01"
+date: "2027-01-18"
 description: "Five mistakes that made it into real library releases on Maven Central, and how to catch them in your own JAR before publishing."
 authors:
   - "sepuri-sai-krishna"
@@ -8,7 +8,11 @@ image: "header.jpg"
 categories:
   - "Maven"
   - "Developer Tools"
-related_posts: []
+related_posts:
+  - "multi-release-jar-single-maven-module"
+  - "how-to-publish-a-java-maven-project-to-the-maven-central-repository"
+  - "how-to-release-a-java-module-with-jreleaser-to-maven-central-with-github-actions"
+  - "trading-maintenance-branches-build-complexity"
 ---
 
 In a normal Maven build, unit tests run against the classes in `target/classes`. But your users don't get that folder. They get the JAR, which is packaged after the tests have passed.
