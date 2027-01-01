@@ -1,6 +1,6 @@
 ---
 title: "And Now for Something Completely Different"
-date: "2027-01-22"
+date: "2027-01-06"
 description: "Write an app, a Flask server or a command line tool in Python, and it compiles to a native binary for iOS, Android, desktop, the web and Linux servers."
 authors: ["shai-almog"]
 image: "and-now-for-something-completely-different-bd9c58207f.jpg"
