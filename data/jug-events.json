@@ -1,5 +1,5 @@
 {
-  "generatedAt" : "2026-12-30T08:06:04Z",
+  "generatedAt" : "2027-01-01T08:33:30Z",
   "source" : "iCal feeds published by the JUGs themselves (data/jugs.yaml `calendar`) and Meetup's iCal export for the groups that use it; venues from the feed's LOCATION or the schema.org JSON-LD on the event page -- see scripts/fetch/JugEvents.java",
   "groups" : [ {
     "slug" : "almaty-java-user-group",
@@ -374,7 +374,15 @@
     "jug" : "FrankfurtMainJUG",
     "source" : "calendar",
     "url" : "http://jugf.de/",
-    "events" : [ ]
+    "events" : [ {
+      "title" : "AI Hacking with MCP: Hacking AI and Hacking with AI (Zack)",
+      "url" : "",
+      "startTime" : "2027-01-27T18:30:00+01:00",
+      "endTime" : "2027-01-27T20:00:00+01:00",
+      "venue" : "online",
+      "city" : null,
+      "online" : null
+    } ]
   }, {
     "slug" : "Java-User-Group-Freiburg",
     "name" : "Java User Group Freiburg",
@@ -596,7 +604,7 @@
     "name" : "Java User Group Switzerland",
     "jug" : "SwitzerlandJUG",
     "source" : "calendar",
-    "error" : "HTTP connect timed out"
+    "error" : "not an iCal feed (no VCALENDAR) at http://www.jug.ch"
   }, {
     "slug" : "jugthde",
     "name" : "Java User Group Thüringen",
@@ -623,31 +631,31 @@
     "name" : "JUG CH Basel",
     "jug" : "BaselJUG",
     "source" : "calendar",
-    "error" : "HTTP connect timed out"
+    "error" : "not an iCal feed (no VCALENDAR) at https://www.jug.ch/events/basel/"
   }, {
     "slug" : "BernJUG",
     "name" : "JUG CH Bern",
     "jug" : "BernJUG",
     "source" : "calendar",
-    "error" : "HTTP connect timed out"
+    "error" : "not an iCal feed (no VCALENDAR) at https://www.jug.ch/events/bern/"
   }, {
     "slug" : "LuzernJUG",
     "name" : "JUG CH Luzern",
     "jug" : "LuzernJUG",
     "source" : "calendar",
-    "error" : "HTTP connect timed out"
+    "error" : "not an iCal feed (no VCALENDAR) at https://www.jug.ch/events/luzern/"
   }, {
     "slug" : "StGallenJUG",
     "name" : "JUG CH St. Gallen",
     "jug" : "StGallenJUG",
     "source" : "calendar",
-    "error" : "HTTP connect timed out"
+    "error" : "not an iCal feed (no VCALENDAR) at https://www.jug.ch/events/stgallen/"
   }, {
     "slug" : "ZurichJUG",
     "name" : "JUG CH Zürich",
     "jug" : "ZurichJUG",
     "source" : "calendar",
-    "error" : "HTTP connect timed out"
+    "error" : "not an iCal feed (no VCALENDAR) at https://www.jug.ch/events/zurich/"
   }, {
     "slug" : "jug-nicaragua",
     "name" : "JUG Nicaragua",
