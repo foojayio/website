@@ -119,6 +119,14 @@ grep -ao 'GLIBC_[0-9.]*' libdemo.so | sort -Vu | tail -1
 
 Compare the result with your previous release.
 
+Some requirements have a name instead of a number, so this command doesn't show them. You can list them with:
+
+```bash
+grep -ao 'GLIBC_ABI_[A-Z0-9_]*' libdemo.so | sort -u
+```
+
+For example, `GLIBC_ABI_DT_RELR` means the library needs glibc 2.36 or newer, even if the first command shows an older version. If you see a name that your previous release didn't have, the new library may no longer load on some older systems.
+
 ## What these problems have in common
 
 In all five cases, the problem wasn't the Java code itself. It was something about the packaged release that the unit tests didn't catch.
@@ -136,7 +144,7 @@ Before publishing, make two checks:
 
 It's easy to forget these checks when preparing a release. That's why I built a small open source tool called [jarsound](https://github.com/Diafyx/jarsound).
 
-It checks for all five problems during `mvn verify` and automatically finds your previous release on Maven Central.
+It checks for all five problems during `mvn verify` and automatically finds your previous release on Maven Central. If it can't find or download that release, it says so in the build log and skips the comparison.
 
 ```xml
 <plugin>
