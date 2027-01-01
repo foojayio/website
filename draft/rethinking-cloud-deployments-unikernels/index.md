@@ -98,7 +98,7 @@ There is an important distinction between how many connections a service handles
 | [Vegeta](https://github.com/tsenart/vegeta) 12.13.0 | Offers a fixed request rate | Does the application keep up with demand? |
 | Custom Python asyncio client | Logs requests on persistent HTTP connections | Does an independent client show a similar direction? |
 
-The Nanos measurements were taken on 30 December 2026 using the 29 December 2026 ARM64 build of Nanos, packaged with OPS. The Docker baseline was measured between 11 and 19 December on VMs of the same shape. The two sets of measurements were not collected side by side, so small differences should not be overinterpreted.
+I measured Nanos on 30 December 2026. The Docker baseline was measured between 11 and 19 December on VMs of the same shape. The two sets of measurements were not collected side by side, so small differences should not be overinterpreted.
 
 Each reported throughput is the median of individual passes for that configuration. wrk and Vegeta passes ran for 15 seconds; Python passes ran for 30 seconds. The Docker campaign used four wrk threads, a 10-second request timeout, a Vegeta limit of 2,000 workers and, in the asyncio campaign, four client processes sharing the requested number of connections.
 
