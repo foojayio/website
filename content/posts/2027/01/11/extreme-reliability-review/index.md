@@ -1,26 +1,18 @@
 ---
-# Foojay article frontmatter. The folder name (extreme-reliability-review) is the URL slug.
-# Author profile already exists upstream at content/authors/steve-poole/, so it is not part of the PR.
 title: "Book Review: Extreme Reliability – A Lifetime of Learning Things the Hard Way"
-
-date: "2027-01-01"
-
+date: "2027-01-11"
 description: "Reflections on Jules May's book, the enduring skills of programming, and why writing software that actually works still matters."
-
 authors:
   - "steve-poole"
-
-# Required 16:9 hero image (1600x900, JPEG, under 300 KB). Drop the file in THIS folder as hero.jpg.
-# The Foojay PR check fails without it.
 image: "hero.jpg"
-
-# From Foojay's template/categories.md. "Book Review" is the right fit; "Opinion" matches the angle.
 categories:
   - "Book Review"
   - "Opinion"
-
 related_posts:
   - "java4shell-are-we-exposed"
+  - "reviewing-ai-generated-code"
+  - "introduction-to-error-prone-how-to-catch-bugs-at-compile-time"
+  - "book-review-writing-for-developers"
 ---
 
 ## Software has a purpose
