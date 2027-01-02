@@ -62,9 +62,16 @@ public class XmlResourceBundle extends ResourceBundle
     }
 
     @Override
+    protected Set<String> handleKeySet()
+    {
+        return props.stringPropertyNames();
+    }
+
+    @Override
     public Enumeration<String> getKeys()
     {
-        return Collections.enumeration(props.stringPropertyNames());
+        // keySet() adds the keys of the parent bundles, as the getKeys contract requires.
+        return Collections.enumeration(keySet());
     }
 }
 ```
@@ -133,8 +140,10 @@ The JDK's replacement for a control in a named module is a provider interface.
 A provider interface is a service interface, named after the bundle, that extends
 `java.util.spi.ResourceBundleProvider`. For the base name `com.example.app.Messages`, the JDK looks for the
 interface `com.example.app.spi.MessagesProvider`: the bundle's package, then `spi`, then the simple name followed
-by `Provider`. It declares no methods of its own, because it inherits `getBundle(String, Locale)` from
-`ResourceBundleProvider`. Its only job is to give the JDK a name to look up:
+by `Provider`. A base name without a package, such as a bundle named just `Messages` at the root of the jar, has
+no provider interface, so such a bundle has to move into a package first. The interface declares no methods of its
+own, because it inherits `getBundle(String, Locale)` from `ResourceBundleProvider`. Its only job is to give the JDK
+a name to look up:
 
 ```java
 package com.example.app.spi;
@@ -167,7 +176,8 @@ public class MessagesProviderImpl extends AbstractResourceBundleProvider impleme
         }
         catch (IOException e)
         {
-            throw new UncheckedIOException(e);
+            // As on the class path, a file that can't be read is skipped, and the parent bundle is used.
+            return null;
         }
     }
 }
@@ -176,7 +186,9 @@ public class MessagesProviderImpl extends AbstractResourceBundleProvider impleme
 `AbstractResourceBundleProvider` supplies `toBundleName`, which turns the base name and locale into a name such
 as `com.example.app.Messages_fr`. Its own `getBundle` reads only classes and `.properties` files, and its
 constructor rejects any other format name with an `IllegalArgumentException`, so the XML reading has to go in an
-override like this one.
+override like this one. When a file can't be read, the override returns `null` rather than throwing. The JDK then
+uses the parent bundle, as it does on the class path when a control's `newBundle` throws, whereas an exception
+thrown by a provider would escape `getBundle`.
 
 The module declares both sides of the service:
 
@@ -285,15 +297,18 @@ jlink --module-path jars --add-modules com.example.app --output image
 To keep XML or JSON bundles that a control used to read working in a named module, with the same jar still
 usable on the class path:
 
-1. Move the reading code into a class both paths can call, like `XmlResourceBundle` here.
-2. Add the provider interface `<package>.spi.<Name>Provider`, extending `ResourceBundleProvider`.
-3. Implement it by reading the file through `getClass().getModule().getResourceAsStream`.
-4. Declare `uses` and `provides` for it in `module-info.java`.
-5. Keep the control for the class path, registered through `ResourceBundleControlProvider` or passed by a method
+1. Give every bundle a base name with a package, moving any bundle at the root of the jar into a package and
+   changing the calls that load it.
+2. Move the reading code into a class both paths can call, like `XmlResourceBundle` here.
+3. Add the provider interface `<package>.spi.<Name>Provider`, extending `ResourceBundleProvider`.
+4. Implement it by reading the file through `getClass().getModule().getResourceAsStream`, returning `null` when the
+   file is missing or can't be read.
+5. Declare `uses` and `provides` for it in `module-info.java`.
+6. Keep the control for the class path, registered through `ResourceBundleControlProvider` or passed by a method
    that checks `Module.isNamed()`.
-6. Replace calls that pass the control unconditionally.
+7. Replace calls that pass the control unconditionally.
 
-Each bundle name needs its own provider interface, so an application with many bundles repeats steps 2 to 4 for
+Each bundle name needs its own provider interface, so an application with many bundles repeats steps 3 to 5 for
 each of them.
 
 ## Letting a library do it
