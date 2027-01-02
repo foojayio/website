@@ -1,6 +1,6 @@
 ---
 title: "We Looked at 116 Competitors and Here's Why We're Better"
-date: "2027-01-01"
+date: "2027-01-14"
 description: "We lead on more rows than we trail against all 116, and 99 of them don't beat us on a single row."
 authors: ["shai-almog"]
 image: "we-looked-at-116-competitors-9344325713.jpg"
@@ -13,13 +13,12 @@ A Codename One app on Android is 2.0 MB. The same app in Flutter is 15.7 MB, in 
 
 <aside style="border-left: 4px solid #007aff; padding: 14px 18px; margin: 24px 0; border-radius: 4px; font-size: 0.95em;"><strong>What is Codename One?</strong> Codename One is an open-source framework for building native iOS, Android, desktop, and web apps from a single Java or Kotlin codebase. Learn more at <a href="https://www.codenameone.com/">codenameone.com</a>.</aside>
 
-
 Those are four rows out of 1,751. Over the past few weeks we compared Codename One with **116** frameworks, engines, languages and platforms, everything we could think of that you might pick instead of us. We're ahead on 1,063 rows, level on 663 and behind on 25.
 
 **We lead on more rows than we trail against every one of the 116. Against 99 of them, we don't trail on any.**
 
 {{< gallery cols="1" >}}
-verdicts-by-group-e8674a99a8.jpg | Verdicts by group: Codename One ahead, level or behind in each of ten groups of competitors
+verdicts-by-group-e8674a99a8.jpg | Verdicts by group: Codename One ahead, level or behind in each of ten groups of competitors | Stacked bars per competitor group, mostly ahead with small level and behind parts
 {{< /gallery >}}
 
 And that's only the half of the job the others do too. The second half starts when the code works: finding out who wants the app, getting it seen, getting it into stores, getting paid, and getting users to bring their friends. None of the 116 takes you through it.
@@ -51,7 +50,7 @@ One reason explains most of the results. We compile the **whole program**, your 
 ## Mobile
 
 {{< gallery cols="1" >}}
-mobile-a5a57b060c.jpg | Six mobile measurements of the same list app: size, start, memory and scrolling on Android, size and start on iOS
+mobile-a5a57b060c.jpg | Six mobile measurements of the same list app: size, start, memory and scrolling on Android, size and start on iOS | Six bar charts comparing Codename One with Flutter and React Native on size, start time, memory and scrolling
 {{< /gallery >}}
 
 This is the group with the famous names, so here are the details for one app, a list with 1,000 rows, built in each toolkit.
@@ -71,7 +70,7 @@ You might say we wrote a bad Flutter app. So we took one Google wrote. We compil
 Then there's what you get before you add a package:
 
 {{< gallery cols="1" >}}
-capabilities-be9a34e9af.jpg | A grid of 26 features against ten other frameworks, showing which are built in, official packages, third party or missing
+capabilities-be9a34e9af.jpg | A grid of 26 features against ten other frameworks, showing which are built in, official packages, third party or missing | Feature grid where Codename One has all 26 features built in and other frameworks have far fewer
 {{< /gallery >}}
 
 All 26 are built in on our side. The closest framework, Qt, has 12, Electron has 9, and Flutter has 1. Every square that isn't built in is a package you choose and keep up to date, code you write for each platform, or something you can't get.
@@ -81,7 +80,7 @@ All 26 are built in on our side. The closest framework, Qt, has 12, Electron has
 Everyone hates how heavy desktop apps got. We built the same window, with 1,000 records, in nine toolkits:
 
 {{< gallery cols="1" >}}
-desktop-a886fcc68b.png | Installed size and idle memory of one desktop app in nine toolkits
+desktop-a886fcc68b.jpg | Installed size and idle memory of one desktop app in nine toolkits | Bar charts of disk size and idle memory where Electron and Tauri are far larger than Codename One
 {{< /gallery >}}
 
 **Electron** needs 276.5 MB of disk and 260.4 MB of memory to show a list. We need 7.9 and 40.4. Cold, it starts in 973 ms and we start in 189.
@@ -95,7 +94,7 @@ desktop-a886fcc68b.png | Installed size and idle memory of one desktop app in ni
 ## Servers
 
 {{< gallery cols="1" >}}
-server-load-e39747df32.jpg | Requests per second and idle memory for the same service on eight server stacks
+server-load-e39747df32.jpg | Requests per second and idle memory for the same service on eight server stacks | Bar charts of requests per second and idle memory, with Codename One first on throughput and lowest on memory
 {{< /gallery >}}
 
 Start with the Java stacks. For one small service we answered 112,587 requests a second. Micronaut, the fastest of the others here, answered 55,450 and Spring Boot 27,136. We idle at 6.2 MB. The best of the native images needs 38.0, and Spring Boot on the JVM needs 161.7. We start in 34 ms, and it takes 4.9 seconds.
@@ -105,7 +104,7 @@ The Java server that gave us a real fight is **Vert.x**. In a separate test we r
 So we went looking for a harder fight. This is an orders service that keeps its orders in memory, on two cores and 128 MB, against Rust, Go and .NET compiled ahead of time:
 
 {{< gallery cols="1" >}}
-server-orders-65361f7efe.jpg | Reading, listing and creating orders against Actix, Go and ASP.NET Core, and creating them again with a third core
+server-orders-65361f7efe.jpg | Reading, listing and creating orders against Actix, Go and ASP.NET Core, and creating them again with a third core | Bar charts of read, list and create throughput for Codename One, Actix, Go and ASP.NET Core
 {{< /gallery >}}
 
 At 8 connections we read an order 252,772 times a second. Actix, in Rust, manages 151,403, ASP.NET Core 120,014 and Go 100,170. We list 100 orders faster than all three. Against Go's Gin, in a separate run, we were ahead in all nine cells.
@@ -133,7 +132,7 @@ The test moves 1,000, 5,000 and 20,000 rectangles, and finds the ones that touch
 That was a run of its own, on a different day, so its numbers differ from the chart below. For the chart we ran the engines with no frame cap, in interleaved rounds:
 
 {{< gallery cols="1" >}}
-game-b4cd0d7149.png | Median step, slowest step, cold start and size against libGDX, Godot and Bevy
+game-b4cd0d7149.jpg | Median step, slowest step, cold start and size against libGDX, Godot and Bevy | Four bar charts comparing Codename One with libGDX, Godot and Bevy on step time, cold start and size
 {{< /gallery >}}
 
 **Our median step was the fastest of the four at every size and in every round**, ahead of Bevy, which is Rust, and well ahead of libGDX and Godot with C#. We used 37 to 43 MB of memory, a third of the lightest rival's or less. The game is 7.1 MB. Bevy's is 40.0.
@@ -199,7 +198,6 @@ Some of our competitors cover a piece. Expo uploads to the App Store and Google 
 
 **Not one of the 116 takes you the whole way**, from a page that tests the idea to a friend's invite three months after launch. We do, in one place, on one account, from the command line:
 
-
 ```mermaid
 flowchart TB
     A[Test the idea: launch page and prototype] --> B[Build it: one codebase, every platform]
@@ -211,7 +209,6 @@ flowchart TB
     G --> H[Grow: invites, push and reviews]
     H --> E
 ```
-
 
 | The job | What you'd usually add | With Codename One |
 |---|---|---|
@@ -246,7 +243,7 @@ mvn cn1:launchpad-publish
 Here's [a live one](https://cloud.codenameone.com/launch/quantum-office):
 
 {{< gallery cols="1" >}}
-launch-quantum-desktop-32c41efda6.jpg | A live launch page made with Launchpad
+launch-quantum-desktop-32c41efda6.jpg | A live launch page made with Launchpad | Launch page with the headline An office suite that works on your phone and a Get early access button
 {{< /gallery >}}
 
 Saturday's post has the full recipe, including how to launch a second and a fifth time: [Find Out Who Wants Your App Before You Build It](https://www.codenameone.com/blog/find-out-who-wants-your-app/). It continues where [I See Dead Apps](https://www.codenameone.com/blog/i-see-dead-apps/) stopped.
@@ -256,7 +253,7 @@ Saturday's post has the full recipe, including how to launch a second and a fift
 The cloud checks your search rank on the App Store and Google Play each day, and draws one funnel from the store impression to the purchase inside your app.
 
 {{< gallery cols="1" >}}
-aso-funnel-chart-c88b38946c.jpg | The store funnel from impressions to a purchase
+aso-funnel-chart-c88b38946c.jpg | The store funnel from impressions to a purchase | Funnel from 136,065 store impressions to 1,990 downloads, 1,672 first opens and 60 purchases
 {{< /gallery >}}
 
 ```text
@@ -281,7 +278,7 @@ Being the only good app in a small store beats any ad you can afford, and four u
 You can write a browser extension in Codename One now. The popup is an ordinary `Form`, the background code is Java, and one project covers Chrome, Edge, Firefox, and Safari on the Mac and the iPhone. An extension can do what no web app can: read another tab, point at a button on it, and walk the user through a process.
 
 {{< gallery cols="1" >}}
-extension-guide-2-3beee918ae.png | A guide from a browser extension walks the user through a page
+extension-guide-2-3beee918ae.png | A guide from a browser extension walks the user through a page | Browser popup guiding a developer portal page, at step 2 of 2 to collect a push notification key
 {{< /gallery >}}
 
 This wasn't on my list for the year, or the next one. How we ended up here: [Build a Browser Extension That Runs in Safari Too](https://www.codenameone.com/blog/build-a-browser-extension/).
@@ -291,7 +288,7 @@ This wasn't on my list for the year, or the next one. How we ended up here: [Bui
 `mvn cn1:ui-diff` captures your screens before and after a change and names the CSS rule or class behind a change. There are no reference images to maintain.
 
 {{< gallery cols="1" >}}
-ui-diff-screens-f705f4ecbc.jpg | UI diff with both versions of a screen and the list of changes
+ui-diff-screens-f705f4ecbc.jpg | UI diff with both versions of a screen and the list of changes | UI diff tool showing a restaurant list screen before and after, with a list of changes at the right
 {{< /gallery >}}
 
 With the Code Visualizer for the code and DB Studio for the database and the ORM, it answers the three questions you have about work you didn't type yourself. It also writes a page you can attach to each pull request: [See Every Screen Your Agent Broke](https://www.codenameone.com/blog/see-every-screen-your-agent-broke/), with a video.
@@ -323,7 +320,6 @@ Data classes, `suspend` handlers and `Flow`, compiled into one native executable
 
 An app can now find out that a newer version is live, and ask or require the user to install it. You set the policy in the console, for each store, without a new build:
 
-
 **Java**
 
 ```java
@@ -347,8 +343,7 @@ def on_update_info(info):
 AppUpdates.check(on_update_info)
 ```
 
-
-Or call `AppUpdates.enforce()` and let it show the prompts. Analytics shows which store each install came from, so you can see where your best users find you. Monday's post covers both.
+Or call `AppUpdates.enforce()` and let it show the prompts. Analytics shows which store each install came from, so you can see where your best users find you.
 
 ### Apple's new age questions
 
@@ -387,7 +382,7 @@ The framework is free and open source, and a project from the [Initializr](https
 ## All 116, one by one
 
 {{< gallery cols="1" >}}
-scorecard-116-f2a9e6cb25.jpg | One bar for each of the 116 competitors, showing the rows where Codename One is ahead, level and behind
+scorecard-116-f2a9e6cb25.jpg | One bar for each of the 116 competitors, showing the rows where Codename One is ahead, level and behind | Stacked horizontal bars for 116 competitors showing rows ahead, level and behind
 {{< /gallery >}}
 
 Each name links to a page with the rows, the sources and the benchmarks. The [comparison hub](https://www.codenameone.com/vs/) lets you search them.
